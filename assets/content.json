@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.90",
+  "version": "0.0.91",
   "entries": [
     {
       "id": "miasto-calion",
@@ -281,7 +281,8 @@
         "daren-velk",
         "geran-voss",
         "straz-miejska"
-      ]
+      ],
+      "portrait": "assets/images/portraits/leoryk-0744c94de673e484.webp"
     },
     {
       "id": "elmera-valen",
@@ -796,7 +797,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "d4d006a5-aef0-4739-a708-3b52214b69cf",
-    "entryId": "ralfor"
+    "requestId": "3239b6cf-e439-425a-a47a-bd3b9a155dff",
+    "entryId": "leoryk"
   }
 }
