@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.107",
+  "version": "0.0.108",
   "entries": [
     {
       "id": "miasto-calion",
@@ -644,15 +644,15 @@
       "tag": "Postacie Calionu",
       "teaser": "Była związana z Noktusem. W aktach widnieje jako osoba zaginiona.",
       "body": [
-        "**Odnotowane powiązania.** Kanarek była związana z Noktusem. Z dostępnych informacji wynika, że próbowała opuścić organizację.",
-        "**Znane kontakty.** Przyjęła pod opiekę młodego Darena Velka i przekazała mu własne umiejętności.",
-        "**Stan akt.** Miejsce pobytu Kanarka pozostaje nieznane. W rejestrze figuruje jako zaginiona."
+        "**Odnotowane powiązania.** \nKanarek była związana z Noktusem. Z dostępnych informacji wynika, że próbowała opuścić organizację.",
+        "**Znane kontakty.** \nPrzyjęła pod opiekę młodego Darena Velka i przekazała mu własne umiejętności.",
+        "**Stan akt.** \nMiejsce pobytu Kanarka pozostaje nieznane. W rejestrze figuruje jako zaginiona."
       ],
       "characterGroup": "polswiatek",
+      "portrait": "assets/images/portraits/kanarek-ba67dcdcb7b5c982.webp",
       "related": [
         "daren-velk"
-      ],
-      "portrait": "assets/images/portraits/kanarek-ba67dcdcb7b5c982.webp"
+      ]
     },
     {
       "id": "kael-dravos",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "1b073f1e-c10b-4761-82df-ac8985de40e1",
-    "entryId": "daren-velk"
+    "requestId": "0b4fe76b-6cfe-4f7f-8fb8-32547cd0b474",
+    "entryId": "kanarek"
   }
 }
