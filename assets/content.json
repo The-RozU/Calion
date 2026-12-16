@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.88",
+  "version": "0.0.89",
   "entries": [
     {
       "id": "miasto-calion",
@@ -347,11 +347,11 @@
         "**Stan kartoteki.** W dostępnych zapisach brak informacji wystarczających do sporządzenia wiarygodnej noty o Lokarze. Kartę pozostawiono do uzupełnienia po uzyskaniu potwierdzonych danych."
       ],
       "characterGroup": "pozostali",
+      "portrait": "assets/images/portraits/lokar-c5b0204ef2d4e9cf.webp",
       "related": [
         "daren-velk",
         "orki"
-      ],
-      "portrait": "assets/images/portraits/lokar-c5b0204ef2d4e9cf.webp"
+      ]
     },
     {
       "id": "wargi",
@@ -795,7 +795,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "5fae8673-a1dd-4016-9626-3ab2a7cb8a90",
+    "requestId": "fd962e1e-cb45-4e16-aae9-3ba4ab5c0d23",
     "entryId": "lokar"
   }
 }
