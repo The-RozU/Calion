@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.125",
+  "version": "0.0.126",
   "entries": [
     {
       "id": "miasto-calion",
@@ -781,13 +781,13 @@
       "tag": "Noktus",
       "teaser": "Dorian Flinch, nazywany Mr. Foxem, jest magiem związanym z Noktusem. Zachowało się niewiele pewnych wiadomości na jego temat.",
       "body": [
-        "**Tożsamość.** Dorian Flinch występuje w aktach również pod pseudonimem *Mr. Fox*. Dostępne informacje wiążą go z **Noktusem** oraz praktykami magicznymi określanymi mianem magii krwi.",
-        "**Ustalenia dotyczące przeszłości.** Według skąpych materiałów, jakie dotarły do Gildii, w dzieciństwie przebywał jako niewolnik w kopalni kryształów niedaleko **Durnhollow**.",
-        "**Stan akt.** Dalszy przebieg jego losów jest niedostatecznie udokumentowany. Kartoteka wymaga uzupełnienia na podstawie wiarygodnych relacji."
+        "### **Tożsamość.** \nDorian Flinch występuje w aktach również pod pseudonimem *Mr. Fox*. Dostępne informacje wiążą go z **Noktusem** oraz praktykami magicznymi określanymi mianem magii krwi.",
+        "### **Ustalenia dotyczące przeszłości.** \nWedług skąpych materiałów, jakie dotarły do Gildii, w dzieciństwie przebywał jako niewolnik w kopalni kryształów niedaleko **Durnhollow**.",
+        "### **Stan akt.** \nDalszy przebieg jego losów jest niedostatecznie udokumentowany. Kartoteka wymaga uzupełnienia na podstawie wiarygodnych relacji."
       ],
       "characterGroup": "polswiatek",
-      "related": [],
-      "portrait": "assets/images/portraits/dorian-flinch-ad08468eab93a3b8.webp"
+      "portrait": "assets/images/portraits/dorian-flinch-ad08468eab93a3b8.webp",
+      "related": []
     },
     {
       "id": "lusianne-aerinvale",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "c89db3c3-f469-451e-a4c1-9f74c4d72308",
-    "entryId": "varek-czysty"
+    "requestId": "4d209521-1288-4536-8352-08483e6fa389",
+    "entryId": "dorian-flinch"
   }
 }
