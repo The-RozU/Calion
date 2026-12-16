@@ -17,9 +17,9 @@
   <script src="./assets/portraits.js?v=0.0.82" defer></script>
   <script src="./assets/rich-text.js?v=0.0.82" defer></script>
   <script src="./assets/character-sheet.js?v=0.0.84" defer></script>
-  <link rel="stylesheet" href="./assets/book.css?v=0.0.87">
+  <link rel="stylesheet" href="./assets/book.css?v=0.0.88">
   <script src="./assets/ambience.js?v=0.0.86" defer></script>
-  <script src="./assets/book.js?v=0.0.87" defer></script>
+  <script src="./assets/book.js?v=0.0.88" defer></script>
   <script src="./assets/app.js?v=0.0.86" defer></script>
   <script src="./assets/calion-auth.js?v=0.0.86" defer></script>
   <script src="./assets/game-hub.js?v=0.0.82" defer></script>
@@ -63,7 +63,7 @@
       <a href="#/gry" data-nav="gry">Gry</a>
     </nav>
     <div class="book-tools">
-    <button id="book-open" type="button" aria-label="Moja księga" title="Moja księga" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-book"/></svg></button>
+    <button id="book-open" hidden type="button" aria-label="Moje postacie" title="Moje postacie" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-book"/></svg></button>
     <button class="calion-account-button" id="calion-account-open" type="button">♜ Zaloguj / Załóż konto</button></div>
   </div>
 </header>
@@ -245,14 +245,9 @@
   <div class="map-dialog-scroll"><img src="./assets/images/mapa-przypieta.webp" width="1536" height="1024" alt="Powiększona, szczegółowa mapa okolic Calionu"></div>
 </dialog>
 <dialog id="book" aria-labelledby="book-title">
-  <header><h2 id="book-title">Moja księga</h2><button id="book-close" type="button" aria-label="Zamknij księgę">✕</button></header>
+  <header><h2 id="book-title">Moje postacie</h2><button id="book-close" type="button" aria-label="Zamknij moje postacie">✕</button></header>
   <div class="book-page">
-    <p id="book-account"></p>
-    <p id="book-sync" role="status"></p>
-    <label id="book-progress-label" for="book-progress"></label><progress id="book-progress"></progress>
-    <nav id="book-tabs" aria-label="Karty księgi"></nav>
-    <section id="book-list"></section>
-    <section id="book-authors" hidden></section>
+    <section id="book-authors" aria-live="polite"></section>
   </div>
 </dialog>
 <dialog id="world-index" aria-labelledby="index-title">
@@ -287,7 +282,7 @@
   <p>Możesz grać bez konta. Rejestracja jest potrzebna wyłącznie do zapisywania wyników online.</p>
  </div>
  <div id="calion-auth-member" hidden>
-  <button type="button" id="book-member">Moja księga i moje postacie</button>
+  <button type="button" id="book-member">Moje postacie</button>
   <p>Witaj, <strong id="calion-member-name"></strong>!<br><small id="calion-member-email"></small></p>
   <form id="calion-name-form" class="calion-account-form">
    <label for="calion-name-input">Nick widoczny w rankingach</label>

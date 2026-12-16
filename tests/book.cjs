@@ -20,7 +20,7 @@ const document={createElement:node,
   const nodes=[...(root.textNodes||[])];
   return {nextNode(){return this.currentNode=nodes.shift();}};
  },querySelector:$,querySelectorAll:()=>controls.filter(x=>x.dataset.bookKey)};
-let user=null,request,cloud={},local=new Map();
+let user=null,request,local=new Map();
 const window={addEventListener(k,f){listeners[k]=f},CalionPortraits:{source:()=>""},
   CalionAuth:{getUser:()=>user,getAccessToken:async()=>user.id,base:"",key:"test"}};
 const storage={getItem:k=>local.get(k),setItem:(k,v)=>local.set(k,v)};
@@ -30,10 +30,6 @@ const fetch=async(url,opts)=>{
  let result;
  if(url.endsWith("my_cards"))result=[{character_id:"lokar",revision:"one"}];
  if(url.endsWith("submit"))result="two";
- if(url.endsWith("book")){
-  if(payload.payload)cloud={book:payload.payload,revision:"saved"};
-  result=cloud;
- }
  return {ok:true,json:async()=>result};
 };
 vm.runInNewContext(fs.readFileSync(__dirname+"/../assets/book.js","utf8"),{document,window,NodeFilter:{SHOW_TEXT:4},localStorage:storage,fetch,setTimeout,clearTimeout});
@@ -57,22 +53,19 @@ const tick=()=>new Promise(r=>setImmediate(r));
  assert.deepEqual(links("thane-runehart","Darena Velka"),[["Darena Velka","#/postacie/daren-velk"]]);
  for(const e of data)for(const [,href] of links(e.id,e.body.join(" ")))assert.notEqual(href,"#/"+e.cat+"/"+e.id);
  const host=node();api.decorate(index.get("lokar"),host);
- const actions=host.children[0].children[0].children;
- actions[0].onclick();actions[1].onclick();
- $("#book-open").onclick();
- assert.equal($("#book-list").children[0].textContent,"Lokar");
- assert.equal($("#book-progress").value,1);
- user={id:"player"};listeners["calion:authchange"]();await tick();
- assert.equal($("#book-progress").value,0);
- actions[1].onclick();$("#book-close").onclick();$("#book-open").onclick();await tick();
- assert.deepEqual(cloud.book.read,["lokar"]);
- $("#book-tabs").children[4].onclick();await tick();
+ assert.equal(host.children.length,0);
+ assert.equal($("#book-open").hidden,true);
+ $("#book-open").onclick();assert(!$("#book").open);assert(!request);
+ user={id:"player"};listeners["calion:authchange"]();
+ assert.equal($("#book-open").hidden,false);
+ $("#book-open").onclick();await tick();
+ assert($("#book").open);assert.equal(request.url,"/rest/v1/rpc/calion_my_cards");
  const authors=$("#book-authors");
  assert.equal(authors.children.length,1);authors.children[0].onclick();
  const form=authors.children[2];form.oninput();await form.onsubmit({preventDefault(){}});
  assert.equal(request.url,"/rest/v1/rpc/calion_submit");assert.equal(request.payload.card,"lokar");
  assert.deepEqual(Object.keys(request.payload).sort(),["card","expected","paragraphs","subtitle","summary"]);
  user=null;listeners["calion:authchange"]();
- assert.equal(authors.children.length,0);assert.equal($("#book-list").children[0].textContent,"Lokar");
- console.log("OK · references, guest, account sync, author form, logout");
+ assert.equal(authors.children.length,0);assert.equal($("#book-open").hidden,true);assert(!$("#book").open);
+ console.log("OK · references, guest, login, author form, logout");
 })();

@@ -1,8 +1,7 @@
 (function(){
   "use strict";
-  const $=s=>document.querySelector(s), dialog=$("#book"), list=$("#book-list"), authors=$("#book-authors");
-  const tabs={stars:"Ulubione",recent:"Historia",read:"Przeczytane",awards:"Osiągnięcia",authors:"Moje postacie"};
-  let entries=[], index=new Map(), tab="stars", user, account, page=0;
+  const $=s=>document.querySelector(s), dialog=$("#book"), authors=$("#book-authors");
+  let entries=[], index=new Map(), userId=null, page=0;
   function element(tag,text){
     const el=document.createElement(tag);
     if(text!=null)el.textContent=text;
@@ -27,100 +26,20 @@
     if(!r.ok)throw Error(result.message==="conflict"?"conflict":"Nie udało się wykonać operacji. Odśwież dane i sprawdź dostęp.");
     return result;
   }
-  function clean(raw){
-    const book={};
-    for(const k of ["stars","recent","read"]){
-      const ids=Array.isArray(raw?.[k])?raw[k]:[];
-      book[k]=[...new Set(ids.filter(id=>index.has(id)))].slice(0,k==="recent"?30:500);
-    }
-    return book;
-  }
-  function apply(book,{key,id,set}){
-    if(!["stars","read","recent"].includes(key)||!index.has(id))return;
-    book[key]=book[key].filter(x=>x!==id);
-    if(set)book[key].unshift(id);
-    if(key==="recent")book.recent=book.recent.slice(0,30);
-  }
-  function change(key,id,set=true){
-    const a=account,op={key,id,set};
-    apply(a.book,op);
-    if(a.uid){
-      a.queue.push(op);store(a.key,a.queue);
-      clearTimeout(a.timer);a.timer=setTimeout(()=>sync(a),250);
-    }else if(!store(a.key,a.book))a.message="Zapis lokalny jest niedostępny.";
-    refresh();
-  }
-  // Reapply only this device's pending actions if another device wrote first.
-  async function sync(a,retry=true){
-    if(!a.uid||a.busy||account!==a)return;
-    a.busy=true;
-    try{
-      if(!a.loaded){
-        const remote=await rpc("book",{},a.uid);
-        if(account!==a)return;
-        a.book=clean(remote.book);a.rev=remote.revision;a.loaded=true;
-        for(const op of a.queue)apply(a.book,op);
-      }
-      while(a.queue.length&&account===a){
-        const n=a.queue.length;
-        const saved=await rpc("book",{payload:clean(a.book),expected:a.rev},a.uid);
-        if(account!==a)return;
-        a.rev=saved.revision;a.queue.splice(0,n);store(a.key,a.queue);
-      }
-      a.message="Księga zsynchronizowana.";
-    }catch(error){
-      a.loaded=false;
-      if(error.message==="conflict"&&retry){setTimeout(()=>sync(a,false),0);return;}
-      a.message="Brak synchronizacji. Otwórz księgę ponownie, by spróbować jeszcze raz.";
-    }finally{a.busy=false;if(account===a)refresh();}
-  }
   function switchAccount(){
-    if(!entries.length)return;
-    user=window.CalionAuth?.getUser();
-    const uid=user?.id||null;
-    if(account?.uid===uid){refresh();return;}
-    const key="calion-book-1:"+(uid||"guest");
-    const queue=uid?read(key,[]):[];
-    account={uid,key,book:clean(uid?null:read(key,null)),queue:Array.isArray(queue)?queue:[],message:uid?"Synchronizowanie…":"Księga gościa jest zapisana na tym urządzeniu."};
-    page++;authors.replaceChildren();tab="stars";
-    refresh();if(uid)sync(account);
+    const uid=window.CalionAuth?.getUser()?.id||null;
+    $("#book-open").hidden=!uid||!entries.length;
+    $("#book-member").hidden=!uid||!entries.length;
+    if(userId===uid)return;
+    userId=uid;
+    page++;
+    if(dialog.open)dialog.close();
+    authors.replaceChildren();
   }
   function link(e){
     const a=element("a",e.title);
     a.href="#/"+e.cat+"/"+encodeURIComponent(e.id);
-    a.onclick=()=>{if(dialog.open)dialog.close();};
     return a;
-  }
-  function refresh(){
-    if(!account)return;
-    const b=account.book;
-    for(const control of document.querySelectorAll("[data-book-key]")){
-      const {bookKey:key,entryId:id}=control.dataset,on=b[key].includes(id);
-      control.setAttribute("aria-pressed",String(on));
-      control.textContent=key==="stars"?(on?"★ W ulubionych":"☆ Do ulubionych"):(on?"✓ Przeczytano":"Oznacz jako przeczytane");
-    }
-    if(!dialog.open)return;
-    $("#book-account").textContent=user?"Księga gracza · "+(user.nickname||"Moje konto"):"Czytasz jako gość";
-    $("#book-sync").textContent=account.message;
-    const progress=$("#book-progress");progress.max=entries.length;progress.value=b.read.length;
-    $("#book-progress-label").textContent="Poznano "+b.read.length+" z "+entries.length+" wpisów · "+Math.floor(100*b.read.length/entries.length)+"%";
-    for(const btn of $("#book-tabs").children)btn.setAttribute("aria-pressed",String(btn.dataset.tab===tab));
-    authors.hidden=tab!=="authors";list.hidden=!authors.hidden;
-    if(!authors.hidden)return;
-    list.replaceChildren();
-    if(tab==="awards"){
-      for(const [name,goal,done] of [
-        ["Pierwszy zwój","Przeczytaj pierwszy wpis",b.read.length>0],
-        ["Bywalec karczmy","Poznaj pięć postaci",b.read.filter(id=>index.get(id).cat==="postacie").length>=5],
-        ["Kronikarz","Przeczytaj wszystkie wpisy",b.read.length===entries.length]
-      ])list.append(element("p",(done?"✦ ":"◇ ")+name+" · "+goal));
-    }else{
-      for(const id of b[tab])list.append(link(index.get(id)));
-      if(!list.children.length)list.append(element("p",({stars:"Dodaj wpis do ulubionych przyciskiem z gwiazdką.",recent:"Tu pojawi się 30 ostatnio otwartych wpisów.",read:"Na końcu wpisu możesz oznaczyć go jako przeczytany."})[tab]));
-      if(tab==="recent"&&b.recent.length)list.append(button("Wyczyść historię",()=>{
-        for(const id of [...b.recent])change("recent",id,false);
-      }));
-    }
   }
   // Only match complete words. Short forms depend on the editor's relationships.
   const forms=new Map(Object.entries({
@@ -183,30 +102,20 @@
       if(parts.length)node.replaceWith(...parts,text.slice(offset));
     }
   }
-  function decorate(e,target,record=true){
-    if(!account)return;
+  function decorate(e,target){
     target.querySelector(".book-extra")?.remove();
-    const area=element("section");area.className="book-extra";
     if(e.spoiler){
-      const hidden=element("details");hidden.append(element("summary","Pokaż spoiler"),element("p",e.spoiler));area.append(hidden);
+      const area=element("section");area.className="book-extra";
+      const hidden=element("details");
+      hidden.append(element("summary","Pokaż spoiler"),element("p",e.spoiler));
+      area.append(hidden);target.append(area);
     }
-    const actions=element("div");
-    for(const key of ["stars","read"]){
-      const b=button("",()=>change(key,e.id,!account.book[key].includes(e.id)));
-      b.dataset.bookKey=key;b.dataset.entryId=e.id;actions.append(b);
-    }
-    area.append(actions);
-    target.append(area);
     linkMentions(e,target);
-    if(record&&account.book.recent[0]!==e.id)change("recent",e.id);else refresh();
   }
   async function myCards(){
-    const seq=++page,uid=account.uid;
+    const seq=++page,uid=userId;
+    if(!uid)return;
     authors.replaceChildren();
-    if(!uid){
-      authors.append(element("p","Zaloguj się na konto gracza, któremu redaktor przypisał postać."),button("Zaloguj się",()=>{dialog.close();window.CalionAuth.open();}));
-      return;
-    }
     authors.textContent="Sprawdzanie przypisań…";
     try{
       const data=await rpc("my_cards",{},uid);
@@ -259,20 +168,17 @@
       finally{submit.disabled=false;}
     };
   }
-  function select(name){page++;tab=name;refresh();if(tab==="authors")myCards();}
-  function open(name){
-    if(!account)return;
-    document.querySelector("#main-nav")?.classList.remove("open");$("#menu-toggle").setAttribute("aria-expanded","false");
-    dialog.showModal();select(name);sync(account);
+  function open(){
+    if(!userId||!entries.length||window.CalionAuth?.getUser()?.id!==userId)return;
+    document.querySelector("#main-nav")?.classList.remove("open");
+    $("#menu-toggle").setAttribute("aria-expanded","false");
+    dialog.showModal();
+    myCards();
   }
-  for(const [id,title] of Object.entries(tabs)){
-    const b=button(title,()=>select(id));b.dataset.tab=id;$("#book-tabs").append(b);
-  }
-  $("#book-open").onclick=()=>open("stars");
-  $("#book-member").onclick=()=>{$("#calion-account-dialog").close();open("authors");};
+  $("#book-open").onclick=open;
+  $("#book-member").onclick=()=>{$("#calion-account-dialog").close();open();};
   $("#book-close").onclick=()=>dialog.close();
   window.addEventListener("calion:authchange",switchAccount);
-  window.addEventListener("online",()=>{if(account)sync(account);});
   window.CalionBook={
     init(data){entries=data;index=new Map(data.map(e=>[e.id,e]));switchAccount();},
     decorate,route(){if(dialog.open)dialog.close();window.CalionAmbience?.stop();},
