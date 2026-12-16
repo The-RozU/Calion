@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.102",
+  "version": "0.0.103",
   "entries": [
     {
       "id": "miasto-calion",
@@ -767,9 +767,11 @@
         "**Wzmianka ze Straży Miejskiej.** Z dostępnych zapisów wynika, że Varek został w przeszłości zatrzymany przez sierżanta **Rendala Korra**, lecz zwolniono go z powodu niewystarczających dowodów. Nie należy przedstawiać wysuwanych wobec niego oskarżeń jako prawomocnego wyroku."
       ],
       "characterGroup": "polswiatek",
+      "related": [],
       "rumors": [
         "W półświatku przypisuje mu się udział w brutalnych zleceniach Noktusa. Wiele z tych relacji nie zostało potwierdzonych."
-      ]
+      ],
+      "portrait": "assets/images/portraits/varek-czysty-e70c90cfd73f8b70.webp"
     },
     {
       "id": "dorian-flinch",
@@ -808,7 +810,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "630f442c-5d89-4f84-bb80-cc0b8d54a940",
-    "entryId": "matthew-corven"
+    "requestId": "b23ea9c2-b7a0-4d56-b9c6-6b06dd60cd85",
+    "entryId": "varek-czysty"
   }
 }
