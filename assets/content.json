@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.106",
+  "version": "0.0.107",
   "entries": [
     {
       "id": "miasto-calion",
@@ -224,11 +224,12 @@
       "tag": "Postacie Calionu",
       "teaser": "W aktach odnotowany w związku ze śledztwem dotyczącym Noktusa. Po zawaleniu jednego z domów zniknął.",
       "body": [
-        "**Tożsamość.** Daren Velk, nazywany *Czarnym Lisem*, jest bestioludem o lisich cechach. Według posiadanych informacji należał wcześniej do organizacji zwanej **Noktusem**.",
-        "**Przebieg sprawy.** Podczas dochodzenia dotyczącego Noktusa współpracował z sierżantem **Loranem Daskiem** oraz Poszukiwaczem **Thanem Runehartem**. Gdy w wyniku uruchomienia pułapki zawalił się dom, Daren uratował Runeharta. Sam zniknął po zdarzeniu.",
-        "**Stan akt.** Straż Calionu rozpoczęła poszukiwania Darena Velka. Według dostępnych wiadomości Noktus uznał go za zdrajcę. Jego dalsze losy pozostają nieustalone."
+        "**Tożsamość.** \nDaren Velk, nazywany *Czarnym Lisem*, jest bestioludem o lisich cechach. Według posiadanych informacji należał wcześniej do organizacji zwanej **Noktusem**.",
+        "**Przebieg sprawy.** \nPodczas dochodzenia dotyczącego Noktusa współpracował z sierżantem **Loranem Daskiem** oraz Poszukiwaczem **Thanem Runehartem**. Gdy w wyniku uruchomienia pułapki zawalił się dom, Daren uratował Runeharta. Sam zniknął po zdarzeniu.",
+        "**Stan akt.** \nStraż Calionu rozpoczęła poszukiwania Darena Velka. Według dostępnych wiadomości Noktus uznał go za zdrajcę. Jego dalsze losy pozostają nieustalone."
       ],
       "characterGroup": "polswiatek",
+      "portrait": "assets/images/portraits/daren-velk-abe915455f110e09.webp",
       "related": [
         "bestioludzie",
         "kanarek",
@@ -239,8 +240,7 @@
         "ralfor",
         "slumsy",
         "thane-runehart"
-      ],
-      "portrait": "assets/images/portraits/daren-velk-abe915455f110e09.webp"
+      ]
     },
     {
       "id": "ralfor",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "a8fcb5b7-bbd7-46ca-b1ba-8bb890c6575f",
-    "entryId": "lusianne-aerinvale"
+    "requestId": "1b073f1e-c10b-4761-82df-ac8985de40e1",
+    "entryId": "daren-velk"
   }
 }
