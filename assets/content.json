@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.110",
+  "version": "0.0.111",
   "entries": [
     {
       "id": "miasto-calion",
@@ -797,9 +797,9 @@
       "tag": "Mieszkańcy",
       "teaser": "Lusianne „Lusia” Aerinvale, elfka i zielarka związana ze szpitalem Calionu.",
       "body": [
-        "**Dane z rejestru.** \nLusianne Aerinvale, zwana *Lusią*, jest elfką zajmującą się zielarstwem i przygotowywaniem medykamentów. Początkowo handlowała własnymi mieszankami ziołowymi, później podjęła stałą pracę w **szpitalu Calionu**.",
-        "**Działalność w mieście.** \nW szpitalu pomaga przy sporządzaniu mikstur i opatrywaniu rannych. Odnotowano również jej pomoc mieszkańcom portu. Wśród sprzedawanych przez nią preparatów szczególną popularność zdobyła mieszanka łagodząca dolegliwości po nadmiernym piciu.",
-        "**Ustalenia urzędowe.** \nWedług informacji Straży Portowej mieszanka została sprawdzona, a Lusianne otrzymała zgodę na sprzedaż preparatu z warsztatu przy szpitalu oraz przez upoważnionych pośredników. Dokładne miejsce jej pochodzenia pozostaje w miejskich aktach nieustalone."
+        "### **Dane z rejestru.** \nLusianne Aerinvale, zwana *Lusią*, jest elfką zajmującą się zielarstwem i przygotowywaniem medykamentów. Początkowo handlowała własnymi mieszankami ziołowymi, później podjęła stałą pracę w **szpitalu Calionu**.",
+        "### **Działalność w mieście.** \nW szpitalu pomaga przy sporządzaniu mikstur i opatrywaniu rannych. Odnotowano również jej pomoc mieszkańcom portu. Wśród sprzedawanych przez nią preparatów szczególną popularność zdobyła mieszanka łagodząca dolegliwości po nadmiernym piciu.",
+        "### **Ustalenia urzędowe.** \nWedług informacji Straży Portowej mieszanka została sprawdzona, a Lusianne otrzymała zgodę na sprzedaż preparatu z warsztatu przy szpitalu oraz przez upoważnionych pośredników. Dokładne miejsce jej pochodzenia pozostaje w miejskich aktach nieustalone."
       ],
       "characterGroup": "mieszkancy",
       "portrait": "assets/images/portraits/lusianne-aerinvale-bb8b621691a19a19.webp",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "1ee4760c-131b-4fbd-be95-6722c52d8f32",
-    "entryId": "leoryk"
+    "requestId": "42d58ade-ab2a-49e4-b4b5-7dc4b4b0e32e",
+    "entryId": "lusianne-aerinvale"
   }
 }
