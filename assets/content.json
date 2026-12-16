@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.104",
+  "version": "0.0.105",
   "entries": [
     {
       "id": "miasto-calion",
@@ -802,17 +802,18 @@
         "**Ustalenia urzędowe.** Według informacji Straży Portowej mieszanka została sprawdzona, a Lusianne otrzymała zgodę na sprzedaż preparatu z warsztatu przy szpitalu oraz przez upoważnionych pośredników. Dokładne miejsce jej pochodzenia pozostaje w miejskich aktach nieustalone."
       ],
       "characterGroup": "mieszkancy",
+      "related": [
+        "elfy"
+      ],
       "rumors": [
         "Wśród mieszkańców portu Lusianne nazywana bywa *dobrym duchem portu* albo *zieloną czarownicą*.",
         "Na targu można usłyszeć, że elfka rozumie mowę drzew. Doniesień tych nie potwierdzono."
       ],
-      "related": [
-        "elfy"
-      ]
+      "portrait": "assets/images/portraits/lusianne-aerinvale-3bb58c9114558df0.webp"
     }
   ],
   "lastSave": {
-    "requestId": "6b53bea3-24e4-4b97-8bee-ae965b9c1ad0",
-    "entryId": "dorian-flinch"
+    "requestId": "87721c26-ccc3-43d3-95d7-363b27c1a364",
+    "entryId": "lusianne-aerinvale"
   }
 }
