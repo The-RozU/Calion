@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.118",
+  "version": "0.0.119",
   "entries": [
     {
       "id": "miasto-calion",
@@ -644,9 +644,9 @@
       "tag": "Postacie Calionu",
       "teaser": "Była związana z Noktusem. W aktach widnieje jako osoba zaginiona.",
       "body": [
-        "**Odnotowane powiązania.** \nKanarek była związana z Noktusem. Z dostępnych informacji wynika, że próbowała opuścić organizację.",
-        "**Znane kontakty.** \nPrzyjęła pod opiekę młodego Darena Velka i przekazała mu własne umiejętności.",
-        "**Stan akt.** \nMiejsce pobytu Kanarka pozostaje nieznane. W rejestrze figuruje jako zaginiona."
+        "### **Odnotowane powiązania.** \nKanarek była związana z Noktusem. Z dostępnych informacji wynika, że próbowała opuścić organizację.",
+        "### **Znane kontakty.** \nPrzyjęła pod opiekę młodego Darena Velka i przekazała mu własne umiejętności.",
+        "### **Stan akt.** \nMiejsce pobytu Kanarka pozostaje nieznane. W rejestrze figuruje jako zaginiona."
       ],
       "characterGroup": "polswiatek",
       "portrait": "assets/images/portraits/kanarek-ba67dcdcb7b5c982.webp",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "1d6cca84-287f-4e16-96d7-55071b1ec9ba",
-    "entryId": "olshia-thornclaw"
+    "requestId": "bcb4cb3f-c986-4f62-b292-091862c315f8",
+    "entryId": "kanarek"
   }
 }
