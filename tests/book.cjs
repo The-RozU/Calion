@@ -15,7 +15,11 @@ function node(tag){
  return el;
 }
 const listeners={},nodes={},$=sel=>nodes[sel]??=node(sel);
-const document={createElement:node,querySelector:$,querySelectorAll:()=>controls.filter(x=>x.dataset.bookKey)};
+const document={createElement:node,
+ createTreeWalker(root){
+  const nodes=[...(root.textNodes||[])];
+  return {nextNode(){return this.currentNode=nodes.shift();}};
+ },querySelector:$,querySelectorAll:()=>controls.filter(x=>x.dataset.bookKey)};
 let user=null,request,cloud={},local=new Map();
 const window={addEventListener(k,f){listeners[k]=f},CalionPortraits:{source:()=>""},
   CalionAuth:{getUser:()=>user,getAccessToken:async()=>user.id,base:"",key:"test"}};
@@ -32,10 +36,26 @@ const fetch=async(url,opts)=>{
  }
  return {ok:true,json:async()=>result};
 };
-vm.runInNewContext(fs.readFileSync(__dirname+"/../assets/book.js","utf8"),{document,window,localStorage:storage,fetch,setTimeout,clearTimeout});
+vm.runInNewContext(fs.readFileSync(__dirname+"/../assets/book.js","utf8"),{document,window,NodeFilter:{SHOW_TEXT:4},localStorage:storage,fetch,setTimeout,clearTimeout});
 const tick=()=>new Promise(r=>setImmediate(r));
 (async()=>{
  const api=window.CalionBook;api.init(data);
+ function links(id,text){
+   const el=node(),parts=[];
+   el.textNodes=[{data:text,parentElement:{closest:()=>false},replaceWith(...items){parts.push(...items);}}];
+   api.decorate(index.get(id),el,false);
+   if(parts.length)assert.equal(parts.map(x=>typeof x==="string"?x:x.textContent).join(""),text);
+   return parts.filter(p=>p.tag==="a").map(a=>[a.textContent,a.href]);
+ }
+ const url="#/postacie/thane-runehart";
+ for(const name of ["Thane Runehart","Thanem Runehartem","Thane’a Runeharta","Thane'a","Runeharta"]){
+   assert.deepEqual(links("daren-velk","„"+name+"”."),[[name,url]]);
+ }
+ const daren=index.get("daren-velk").body[1].replaceAll("**","");
+ assert.deepEqual(links("daren-velk",daren),[["Loranem Daskiem","#/postacie/loran-dask"],["Thanem Runehartem",url],["Runeharta",url]]);
+ assert.deepEqual(links("daren-velk","Daren Velk i Noktus. XThane Runehartowy"),[]);
+ assert.deepEqual(links("thane-runehart","Darena Velka"),[["Darena Velka","#/postacie/daren-velk"]]);
+ for(const e of data)for(const [,href] of links(e.id,e.body.join(" ")))assert.notEqual(href,"#/"+e.cat+"/"+e.id);
  const host=node();api.decorate(index.get("lokar"),host);
  const actions=host.children[0].children[0].children;
  actions[0].onclick();actions[1].onclick();

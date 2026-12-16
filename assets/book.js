@@ -122,6 +122,67 @@
       }));
     }
   }
+  // Only match complete words. Short forms depend on the editor's relationships.
+  const forms=new Map(Object.entries({
+    "thane-runehart":["Thane'a Runeharta","Thanea Runeharta","Thanem Runehartem","Thane'em Runehartem","Thane'owi Runehartowi","Thanie Runeharcie","Thane'a","Thane'em","Thanem","Runeharta","Runehartem","Szym","Szyma","Szymem"],
+    "daren-velk":["Darena Velka","Darenowi Velkowi","Darenem Velkiem","Darenie Velku","Darena","Darenowi","Darenem","Velka"],
+    "loran-dask":["Lorana Daska","Loranem Daskiem","Loranowi Daskowi","Loranie Dasku","Lorana","Loranem","Daskiem"],
+    "geran-voss":["Gerana Vossa","Geranowi Vossowi","Geranem Vossem","Geranie Vossie","Gerana","Geranowi","Vossem"],
+    leoryk:["Leoryka Thalborna","Leorykiem Thalbornem","Leorykowi Thalbornowi","Leoryka"],
+    ralfor:["Ralfora Żelaznobrodego","Ralforem Żelaznobrodym","Ralfora","Ralforem"],
+    "olshia-thornclaw":["Olshii Thornclaw","Olshię Thornclaw","Olshią Thornclaw","Olshii","Olshię","Olshią"],
+    "rendal-korr":["Rendala Korra","Rendalem Korrem","Korra","Korrem"],
+    "varek-czysty":["Vareka Czystego","Varekiem Czystym","Vareka"],
+    lokar:["Lokara","Lokarowi","Lokarem","Lokarze"],
+    gildia:["Gildii Poszukiwaczy","Gildią Poszukiwaczy","Gildię Poszukiwaczy","Gildii","Gildią"],
+    "straz-miejska":["Straży Miejskiej Calionu","Strażą Miejską Calionu","Straż Miejska","Straży Miejskiej","Straż Calionu"],
+    "miasto-calion":["Calionu","Calionie"],elderon:["Elderonu","Elderonie"],
+    bestioludzie:["bestiolud","bestioludem","bestioludów","bestioludka"],
+    krasnoludy:["krasnolud","krasnoludem"],elfy:["elf","elfka","elfką"],orki:["ork","orkiem"]
+  }));
+  function mentionMatcher(current){
+    const lookup=new Map();
+    const key=s=>s.replaceAll("’","'").toLocaleLowerCase("pl");
+    for(const entry of entries){
+      const linked=current.related?.includes(entry.id)||entry.related?.includes(current.id);
+      const names=[entry.title,...(forms.get(entry.id)||[])];
+      if(entry.cat==="postacie"&&entry.title.includes(" "))names.push(...entry.title.split(" "));
+      for(const name of names){
+        if(!name.trim())continue;
+        if(!linked&&entry!==current&&!(entry.cat==="postacie"&&name.includes(" ")))continue;
+        const k=key(name);
+        lookup.set(k,lookup.has(k)&&lookup.get(k)!==entry?null:entry);
+      }
+    }
+    const escaped=[...lookup.keys()].sort((a,b)=>b.length-a.length)
+      .map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replaceAll("'","['’]"));
+    const pattern=new RegExp("(?<![\\p{L}\\p{M}\\p{N}_-])(?:"+escaped.join("|")+")(?![\\p{L}\\p{M}\\p{N}_-])","giu");
+    return function* matches(text){
+      for(const match of text.matchAll(pattern)){
+        const dest=lookup.get(key(match[0]));
+        if(dest&&dest!==current)yield {dest,label:match[0],start:match.index};
+      }
+    };
+  }
+  function linkMentions(current,root){
+    const matches=mentionMatcher(current);
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode()){
+      const node=walker.currentNode;
+      if(!node.parentElement.closest("a,button,summary,script,style,textarea,[hidden]"))nodes.push(node);
+    }
+    for(const node of nodes){
+      const text=node.data,parts=[];
+      let offset=0;
+      for(const {dest,label,start} of matches(text)){
+        const a=link(dest);
+        a.className="lore-mention";a.textContent=label;a.title=dest.title;
+        parts.push(text.slice(offset,start),a);offset=start+label.length;
+      }
+      if(parts.length)node.replaceWith(...parts,text.slice(offset));
+    }
+  }
   function decorate(e,target,record=true){
     if(!account)return;
     target.querySelector(".book-extra")?.remove();
@@ -135,19 +196,8 @@
       b.dataset.bookKey=key;b.dataset.entryId=e.id;actions.append(b);
     }
     area.append(actions);
-    const related=entries.filter(other=>other.id!==e.id&&(e.related?.includes(other.id)||other.related?.includes(e.id)));
-    if(related.length){
-      const nav=element("nav");nav.setAttribute("aria-label","Powiązane wpisy");
-      for(const other of related){
-        const a=link(other),portrait=other.cat==="postacie"&&window.CalionPortraits.source(other);
-        if(portrait){
-          const img=element("img");img.alt="";img.src=portrait;img.loading="lazy";img.onerror=()=>img.remove();a.prepend(img);
-        }
-        nav.append(a);
-      }
-      area.append(element("h3","Powiązane wpisy"),nav);
-    }
     target.append(area);
+    linkMentions(e,target);
     if(record&&account.book.recent[0]!==e.id)change("recent",e.id);else refresh();
   }
   async function myCards(){
