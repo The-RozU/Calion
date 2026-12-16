@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.116",
+  "version": "0.0.117",
   "entries": [
     {
       "id": "miasto-calion",
@@ -349,7 +349,7 @@
       "tag": "Postacie Calionu",
       "teaser": "W rejestrze Gildii zachowała się jedynie niepełna wzmianka o tej osobie.",
       "body": [
-        "**Stan kartoteki.** W dostępnych zapisach brak informacji wystarczających do sporządzenia wiarygodnej noty o Lokarze. Kartę pozostawiono do uzupełnienia po uzyskaniu potwierdzonych danych."
+        "### **Stan kartoteki.** \nW dostępnych zapisach brak informacji wystarczających do sporządzenia wiarygodnej noty o Lokarze. Kartę pozostawiono do uzupełnienia po uzyskaniu potwierdzonych danych."
       ],
       "characterGroup": "pozostali",
       "portrait": "assets/images/portraits/lokar-c5b0204ef2d4e9cf.webp",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "c860bb19-5348-4240-99ad-c71cb9c97028",
-    "entryId": "loran-dask"
+    "requestId": "42dabfd3-60e9-443e-b9db-cc52ff0b7105",
+    "entryId": "lokar"
   }
 }
