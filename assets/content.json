@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.86",
+  "version": "0.0.87",
   "entries": [
     {
       "id": "miasto-calion",
@@ -230,16 +230,17 @@
       ],
       "characterGroup": "polswiatek",
       "related": [
-        "lokar",
-        "leoryk",
-        "loran-dask",
-        "thane-runehart",
-        "kanarek",
-        "ralfor",
-        "olshia-thornclaw",
         "bestioludzie",
-        "slumsy"
-      ]
+        "kanarek",
+        "leoryk",
+        "lokar",
+        "loran-dask",
+        "olshia-thornclaw",
+        "ralfor",
+        "slumsy",
+        "thane-runehart"
+      ],
+      "portrait": "assets/images/portraits/daren-velk-abe915455f110e09.webp"
     },
     {
       "id": "ralfor",
@@ -793,7 +794,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "52af1bca-0326-47c2-b037-b87bb4546750",
-    "entryId": "lusianne-aerinvale"
+    "requestId": "560866aa-3c3b-4ce0-8090-379ff979b218",
+    "entryId": "daren-velk"
   }
 }
