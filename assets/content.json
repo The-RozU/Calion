@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.87",
+  "version": "0.0.88",
   "entries": [
     {
       "id": "miasto-calion",
@@ -350,7 +350,8 @@
       "related": [
         "daren-velk",
         "orki"
-      ]
+      ],
+      "portrait": "assets/images/portraits/lokar-c5b0204ef2d4e9cf.webp"
     },
     {
       "id": "wargi",
@@ -794,7 +795,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "560866aa-3c3b-4ce0-8090-379ff979b218",
-    "entryId": "daren-velk"
+    "requestId": "5fae8673-a1dd-4016-9626-3ab2a7cb8a90",
+    "entryId": "lokar"
   }
 }
