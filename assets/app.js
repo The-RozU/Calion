@@ -2,12 +2,12 @@
   "use strict";
   const sections={
     swiat:{kicker:"ATLAS CALIONU / ODKRYWAJ",title:"Świat i <em>krainy.</em>",desc:"Od gwarnego portu Calionu po chłodne góry Durnhollow. Poznaj miejsca, do których prowadzą szlaki i te, których nie pokazuje żadna mapa."},
-    historia:{kicker:"ZAPISKI KRONIKARZY / OŚ CZASU",title:"Kroniki <em>historii.</em>",desc:"Wojny, rozejmy, dawne tajemnice i wydarzenia, które ukształtowały Calion. Prześledź drogę od Wielkiej Wojny z Demonami do obecnej ery."},
+    historia:{kicker:"ZAPISKI KRONIKARZY / OŚ CZASU",title:"Kroniki <em>Calionu</em>",desc:"Wojny, rozejmy, dawne tajemnice i wydarzenia, które ukształtowały Calion. Prześledź drogę od Wielkiej Wojny z Demonami do obecnej ery."},
     postacie:{kicker:"KSIĘGA POSZUKIWACZY",title:"Postacie <em>Calionu</em>",desc:"Od stołów Gildii po zaułki portu. Poznaj tych, którzy tworzą historię miasta."},
-    bestiariusz:{kicker:"ZAGROŻENIA / BESTIARIUSZ",title:"Cienie i <em>stworzenia.</em>",desc:"Dzikie zwierzęta, potwory i niepokojące osobliwości, jakie można napotkać poza miejskimi murami."},
-    frakcje:{kicker:"WŁADZA / GILDIE / TAJEMNICE",title:"Frakcje i <em>organizacje.</em>",desc:"Kto strzeże miasta, kto szuka przygód, a kto działa w cieniu? Poznaj siły kształtujące oblicze królestwa."},
-    rasy:{kicker:"LUDY ŚWIATA / KOMPENDIUM",title:"Rasy i <em>ludy.</em>",desc:"Calion zamieszkują przedstawiciele różnych ludów, których historie splatają się na ulicach miast i szlakach przygód."},
-    gry:{kicker:"CALION GAMES / GRAJ W PRZEGLĄDARCE",title:"Twoja <em>przygoda.</em>",desc:"Wszystkie gry osadzone w uniwersum Calionu. Uruchom wybrany tytuł tutaj, bez instalacji, a potem rozwiń go na pełny ekran."}
+    bestiariusz:{kicker:"DZIENNIK ŁOWCY",title:"Bestiariusz <em>Calionu</em>",desc:"Dzikie zwierzęta, potwory i niepokojące osobliwości, jakie można napotkać poza miejskimi murami."},
+    frakcje:{kicker:"WŁADZA / GILDIE / TAJEMNICE",title:"Frakcje i <em>drużyny</em>",desc:"Kto strzeże miasta, kto szuka przygód, a kto działa w cieniu? Poznaj siły kształtujące oblicze królestwa."},
+    rasy:{kicker:"LUDY ŚWIATA / KOMPENDIUM",title:"Rasy i <em>ludy</em>",desc:"Calion zamieszkują przedstawiciele różnych ludów, których historie splatają się na ulicach miast i szlakach przygód."},
+    gry:{kicker:"KARCZEMNY STÓŁ GIER",title:"Gry <em>Calionu</em>",desc:"Wybierz grę, rozegraj partię w przeglądarce i zajrzyj na tablicę chwały."}
   };
   const characterGroups=[
     {id:"najemnicy",title:"Najemnicy",description:"Łowcy zleceń, członkowie drużyn i wolni najemnicy działający w Calionie."},
@@ -98,6 +98,31 @@
     const teaser=card.querySelector("p");teaser.replaceChildren();window.CalionRichText.inline(teaser,entry.teaser,true);
     return card;
   }
+  // Decorative marks only. New entries use the book motif by default.
+  const marks=new Map(Object.entries({
+    gildia:"M5 5h14v14H5z M9 5v14 M12 9h4m-4 4h3",
+    "straz-miejska":"M12 2l9 4v6q-1 6-9 10Q4 18 3 12V6z M12 3v18M4 10h16",
+    "srebrne-skrzydla":"M12 19L2 5l8 3 2 4 2-4 8-3z M4 11l4 4m12-4-4 4",
+    kosciol:"M12 2v20M2 12h20M5 5l14 14M5 19L19 5M12 7l5 5-5 5-5-5z",
+    siewcy:"M12 22V10M12 16Q2 16 3 8q9 0 9 8M12 13q0-9 9-9 0 9-9 9",
+    "the-boss":"M3 6l5 5 4-8 4 8 5-5-3 12H6z M7 21h10",
+    "bialy-kiel":"M5 4l3 15 3-10h2l3 10 3-15z",
+    ludzie:"M3 21h18M6 20V9l6-6 6 6v11M10 20v-6h4v6",
+    elfy:"M4 20Q1 4 21 3 20 21 4 20zM3 21L16 8m-7 7v-5m3 2h4",
+    "nocne-elfy":"M16 3A10 10 0 1 0 21 16 9 9 0 0 1 16 3z M18 6v6m-3-3h6",
+    krasnoludy:"M2 18L9 5l4 7 3-5 6 11zM6 11l3 2 3-2M5 21h14",
+    orki:"M3 5q0 13 9 15Q21 18 21 5l-5 8H8zM12 3l2 4-2 3-2-3z",
+    bestioludzie:"M5 18q7-15 14 0 0 4-7 1-7 3-7-1zM4 9v2M9 5v2m6-2v2m5 2v2",
+    poltdemony:"M3 3q0 8 9 7 9 1 9-7 2 12-9 18Q1 15 3 3zM9 14l3 2 3-2",
+    wargi:"M3 3l6 4h6l6-4-2 12-7 7-7-7zM7 11l3 2m7-2-3 2m-4 4h4",
+    gobliny:"M2 6l6 2 4-4 4 4 6-2-5 12-5 3-5-3zM7 11l3 1m7-1-3 1m-4 5h4",
+    wilki:"M3 16q9-12 18 0M5 15l4 6 3-3 3 3 4-6M5 5l2 4m5-7v5m7-2-2 4",
+    kosniak:"M3 13a9 9 0 0 1 18 0zM10 13l-2 8h8l-2-8M8 9h1m4-2h1m2 3h1"
+  }));
+  function archiveMark(id){
+    const path=marks.get(id)||marks.get("gildia");
+    return '<span class="archive-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="'+path+'"/></svg></span>';
+  }
   function createArchiveCard(e){
     if(e.cat==="swiat")return createLocationCard(e);
     const card=document.createElement("button");
@@ -127,7 +152,7 @@
       }else showSeal();
     }else{
       card.className="entry-card";
-      card.innerHTML='<span class="entry-tag">'+escapeHTML(e.tag)+'</span><h3>'+escapeHTML(e.title)+'</h3><span class="entry-subtitle">'+escapeHTML(e.sub)+'</span><p></p><span class="entry-more">OTWÓRZ KRONIKĘ '+icon("i-arrow")+'</span>';
+      card.innerHTML=archiveMark(e.id)+'<span class="entry-tag">'+escapeHTML(e.tag)+'</span><h3>'+escapeHTML(e.title)+'</h3><span class="entry-subtitle">'+escapeHTML(e.sub)+'</span><p></p><span class="entry-more">Czytaj wpis '+icon("i-arrow")+'</span>';
     }
     const teaser=card.querySelector("p");teaser.replaceChildren();window.CalionRichText.inline(teaser,e.teaser,true);
     card.addEventListener("click",()=>openEntry(e));
@@ -248,14 +273,17 @@
     $("#dialog-subtitle").textContent=entry.sub;
     const body=$("#dialog-body");body.replaceChildren();
     window.CalionRichText.blocks(body,entry.body);
-    const dialog=$("#lore-dialog");if(!dialog.open)dialog.showModal();
+    const dialog=$("#lore-dialog");
+    dialog.dataset.section=entry.cat;
+    if(!dialog.open)dialog.showModal();
+    dialog.scrollTop=0;
   }
   function renderGames(){
     const term=normalize(search.value);
     const filtered=games.filter(g=>gameText(g).includes(term));
     const library=$("#game-library");library.replaceChildren();
     for(const g of filtered){
-      const card=document.createElement("article");card.className="game-card";
+      const card=document.createElement("article");card.className="game-card";card.dataset.game=g.id;
       card.innerHTML='<div class="game-cover '+g.cover+'"><span class="cover-top">CALION GAMES</span>'+icon(g.icon)+'<span class="cover-bottom">'+escapeHTML(g.coverText)+'</span></div><div class="game-card-content"><div class="game-card-header"><div><span class="entry-tag">'+escapeHTML(g.type)+'</span><h3>'+escapeHTML(g.name)+'</h3></div><span class="game-status '+(g.available?"":"soon")+'">'+(g.available?"GRAJ TERAZ":"W PLANACH")+'</span></div><p>'+escapeHTML(g.desc)+'</p><div class="game-meta">STATUS: '+escapeHTML(g.version)+'</div></div>';
       const wrap=card.querySelector(".game-card-content");
       if(g.available){
@@ -275,6 +303,8 @@
   function loadCollection(section){
     const s=sections[section];
     currentSection=section;
+    collection.dataset.section=section;
+    collection.classList.toggle("guild-page",section!=="swiat");
     collection.classList.toggle("world-atlas",section==="swiat");
     collection.classList.toggle("history-chronicles",section==="historia");
     collection.classList.toggle("lore-collection",["postacie","bestiariusz","frakcje","rasy"].includes(section));

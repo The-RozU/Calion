@@ -230,24 +230,24 @@
 .cs-portrait img.custom-portrait{aspect-ratio:4/5;object-position:center}
 #archive-count[hidden],.character-filter-bar[hidden]{display:none!important}
 
-/* Księga postaci */
-.tavern-theme .inner-page.character-roster{padding:clamp(6px,1vw,18px) 0 42px}
-.character-roster .inner-hero{
+/* Wspólna oprawa ksiąg i rejestr postaci */
+.tavern-theme .inner-page.guild-page{padding:clamp(6px,1vw,18px) 0 42px}
+.guild-page .inner-hero{
   max-width:none;padding:clamp(22px,3vw,48px);
   background:linear-gradient(90deg,#140a05fa,#211007c9 42%,#170b0424 88%),
     url("./images/karczma-wnetrze.webp") center 56%/cover;
   border:5px solid #351908;outline:1px solid #ae7541;outline-offset:-5px;
   box-shadow:inset 0 0 35px #0e0504,0 6px 15px #0006;
 }
-.tavern-theme .character-roster .inner-hero h1{font:normal clamp(34px,4vw,60px)/1.1 Georgia,serif;letter-spacing:0}
-.tavern-theme .character-roster .inner-hero h1 em{color:#efbd76}
-.tavern-theme .character-roster .inner-hero p{max-width:440px;font:17px/1.5 Georgia,serif;color:#f5ddba;text-shadow:0 2px 3px #100701}
-.character-roster .collection-toolbar,.character-roster .character-filter-bar{
+.tavern-theme .guild-page .inner-hero h1{font:normal clamp(34px,4vw,60px)/1.1 Georgia,serif;letter-spacing:0}
+.tavern-theme .guild-page .inner-hero h1 em{color:#efbd76}
+.tavern-theme .guild-page .inner-hero p{max-width:440px;font:17px/1.5 Georgia,serif;color:#f5ddba;text-shadow:0 2px 3px #100701}
+.guild-page .collection-toolbar,.character-roster .character-filter-bar{
   margin:0;padding:16px 16px 0;background:#1a0e08ed;border-inline:1px solid #815433
 }
-.character-roster .search-field{max-width:none;min-width:0;border-radius:2px;box-shadow:inset 0 2px 6px #57351733}
-.character-roster .search-field input{min-width:0;font:16px Georgia,serif}
-.character-roster .search-field input::placeholder{color:#67472d}
+.guild-page .search-field{max-width:none;min-width:0;border-radius:2px;box-shadow:inset 0 2px 6px #57351733}
+.guild-page .search-field input{min-width:0;font:16px Georgia,serif}
+.guild-page .search-field input::placeholder{color:#67472d}
 .character-roster .character-filter-bar{padding-block:12px 16px;border-bottom:3px double #815433}
 .character-filter-list{display:flex;flex-wrap:wrap;gap:7px}
 .character-filter{
@@ -257,7 +257,7 @@
 }
 .character-filter:hover{border-color:#e7ad66}
 .character-filter[aria-pressed=true]{color:#2c1609;background:linear-gradient(#ffe3ae,#d9a966);border-color:#ffc77f;box-shadow:inset 0 0 0 2px #94622e}
-.character-roster :is(.character-filter,.roster-card):focus-visible,.character-roster .search-field:focus-within{outline:2px solid #ffd484;outline-offset:3px}
+.character-roster :is(.character-filter,.roster-card):focus-visible,.guild-page .search-field:focus-within{outline:2px solid #ffd484;outline-offset:3px}
 .character-roster .collection-grid{display:block}
 .character-group-header{display:flex;align-items:center;gap:16px;margin:32px 0 18px}
 .character-group-header::after,.character-group-header::before{
@@ -306,9 +306,9 @@
 .roster-read{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #91633577;padding-top:9px;color:#693019;font:bold 14px Georgia,serif}
 .roster-card:hover .roster-read{color:#8f260b;text-decoration:underline}
 @media(max-width:680px){
-  .character-roster .inner-hero{background-image:linear-gradient(90deg,#190b05ef,#18090388),url("./images/karczma-wnetrze.webp");padding:18px}
-  .tavern-theme .character-roster .inner-hero p{font-size:15px}
-  .character-roster .collection-toolbar,.character-roster .character-filter-bar{padding-inline:10px}
+  .guild-page .inner-hero{background-image:linear-gradient(90deg,#190b05ef,#18090388),url("./images/karczma-wnetrze.webp");padding:18px}
+  .tavern-theme .guild-page .inner-hero p{font-size:15px}
+  .guild-page .collection-toolbar,.character-roster .character-filter-bar{padding-inline:10px}
   .character-filter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .character-filter{padding:6px 2px;font-size:15px}
   .character-filter:last-child:nth-child(odd){grid-column:1/-1}

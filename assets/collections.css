@@ -1,0 +1,123 @@
+/* The atlas and character catalogue keep their own card layouts. */
+.guild-page:not(.character-roster),#lore-dialog{
+  --paper:radial-gradient(ellipse at 38% 30%,#fff1cf8c,transparent 70%),
+    repeating-linear-gradient(86deg,#9c61210a 0 1px,transparent 1px 5px),
+    linear-gradient(120deg,#dbb783,#f1d8a8 50%,#e0bd85);
+  --edge:inset 0 0 0 5px #ffe4ab66,inset 0 0 0 6px #95623077,inset 0 0 24px #74422445,0 4px 0 #634021,0 9px 16px #0007;
+  --wood:linear-gradient(100deg,#190e07ef,#34190cce),url("./images/drewno-bezszwowe.webp") center/600px;
+  --wax:#852f1d;
+}
+[data-section=rasy]{--ink:#345434}
+[data-section=bestiariusz]{--ink:#703b1a}
+[data-section=frakcje]{--ink:#803427}
+.tavern-theme .guild-page:not(.character-roster){
+  background:none;border:0;box-shadow:none;color:#f8dfb4
+}
+.guild-page .inner-hero::after{display:none}
+.tavern-theme .guild-page .inner-hero .eyebrow,.tavern-theme .guild-page .archive-count{color:#f3cd92}
+.guild-page:not(.character-roster) .collection-toolbar{
+  border-bottom:3px double #815433;padding-bottom:16px;margin:0 0 26px
+}
+.guild-page .archive-count{font:600 13px Georgia,serif;letter-spacing:.08em}
+.guild-page[data-section=bestiariusz] .inner-hero{
+  background-image:linear-gradient(90deg,#120b05fa 0%,#1d1008b8 45%,#22100716),url("./images/warg.webp");
+  background-position:center,center 40%
+}
+.guild-page[data-section=historia] .inner-hero{
+  background-image:linear-gradient(90deg,#1d0e06fa,#231104dd 40%,#2d16094d),url("./images/mapa-przypieta.webp")
+}
+.guild-page[data-section=rasy] .inner-hero{
+  background-image:linear-gradient(90deg,#180b04fa,#231104bd 45%,#20110433),url("./images/ralfor.webp");
+  background-position:center,center 32%
+}
+.guild-page[data-section=gry] .inner-hero{background-position:center,center 90%}
+.guild-page[data-section=frakcje] .inner-hero{background-position:center,center 23%}
+.guild-page:not(.character-roster) .collection-grid,.guild-page .games-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:22px
+}
+.tavern-theme .guild-page .entry-card,.tavern-theme .guild-page .game-card,
+.guild-page .history-detail,.guild-page .calion-leaderboards,.tavern-theme #lore-dialog{
+  border:1px solid #ae7f48;border-radius:2px;background:var(--paper);box-shadow:var(--edge);color:#381f10
+}
+.tavern-theme .guild-page .entry-card{
+  min-height:0;min-width:0;padding:26px;display:grid;align-items:start;
+  grid-template-columns:70px minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:18px
+}
+.guild-page .entry-card::before{display:none}
+.archive-mark{
+  grid-row:1/4;align-self:center;display:grid;place-items:center;aspect-ratio:1;width:100%;
+  border-radius:50%;border:3px double #dfad69;color:#ffe1a3;
+  background:linear-gradient(145deg,#fff2,transparent 40%,#0007),var(--ink);
+  box-shadow:0 0 0 3px var(--ink),0 5px 8px #0007,inset 0 1px 7px #0008
+}
+.archive-mark svg{width:55%;height:55%;stroke-width:1.45;filter:drop-shadow(0 2px 1px #0006)}
+.tavern-theme .guild-page .entry-tag{color:#6e4020;font:600 12px/1.4 Georgia,serif;letter-spacing:.06em}
+.tavern-theme .guild-page .entry-card h3,.tavern-theme .guild-page .game-card h3{
+  font:normal clamp(24px,2vw,31px)/1.13 Georgia,serif;margin:4px 0;color:#381f10;overflow-wrap:anywhere
+}
+.tavern-theme .guild-page .entry-subtitle{margin:0;line-height:1.35;color:#713d1e}
+.tavern-theme .guild-page .entry-card p,.tavern-theme .guild-page .game-card-content p{
+  grid-column:1/-1;font:16px/1.55 Georgia,serif;color:#48301e;margin:17px 0;overflow-wrap:anywhere
+}
+.tavern-theme .guild-page .entry-more{
+  grid-column:1/-1;justify-content:space-between;color:var(--ink);font:bold 15px Georgia,serif;
+  padding-top:12px;border-top:1px solid #91633577
+}
+.guild-page .entry-card:hover .entry-more{text-decoration:underline}
+.tavern-theme #lore-dialog{padding:clamp(22px,4vw,40px);max-height:88dvh;overflow:auto;overscroll-behavior:contain}
+#lore-dialog::backdrop{background:#100804d9}
+#lore-dialog .dialog-head .eyebrow,#lore-dialog .dialog-bottom span{color:var(--ink);line-height:1.5}
+#lore-dialog h2{font:normal clamp(28px,4vw,40px)/1.15 Georgia,serif;overflow-wrap:anywhere}
+#lore-dialog .dialog-body{font:17px/1.7 Georgia,serif;overflow-wrap:anywhere}
+#lore-dialog .dialog-head button{width:44px;height:44px;flex-shrink:0}
+#lore-dialog button,.guild-page .history-controls button,.guild-page .game-card .button-primary,
+.guild-page .leaderboard-tab[aria-pressed=true]{
+  background:linear-gradient(#75351d,#411d0e);color:#ffeac4;border:1px solid #ac7744;
+  box-shadow:inset 0 0 0 2px #351708
+}
+.guild-page .history-board{background:var(--wood);border:1px solid #ad7947}
+.history-board .history-point .history-pin{background:#31190e;box-shadow:0 0 0 4px #251208}
+.history-board .history-point[aria-pressed=true] .history-pin{
+  background:var(--wax);color:#ffdc95;border:3px double #ffda92;
+  box-shadow:0 0 0 4px #5a2212,0 0 18px #ffa34799
+}
+.history-board .history-point[aria-pressed=true]{background:linear-gradient(transparent,#f4a9511c,transparent)}
+.guild-page .history-detail{min-height:0;margin-top:24px}
+.guild-page .history-detail h2{color:#432310}
+.guild-page .game-card{--cover:url("./images/karczma-wnetrze.webp");min-width:0}
+.game-card[data-game=td]{--cover:url("./images/mapa-przypieta.webp")}
+.game-card[data-game=survivors]{--cover:url("./images/warg.webp")}
+.game-card[data-game=caliobonk]{--cover:url("./images/ralfor.webp")}
+.game-card[data-game=endless-horde]{--cover:url("./images/warg.webp")}
+.guild-page .game-cover{
+  height:158px;background:linear-gradient(90deg,#1c0906c9,#24110566),var(--cover) center 42%/cover;
+  border-bottom:4px double #bc8e52
+}
+.guild-page .game-cover::after,.guild-page .game-cover::before{display:none}
+.guild-page .game-cover svg{width:54px;height:54px;color:#ffe3a7;stroke-width:1.25}
+.guild-page .game-cover .cover-top{background:#201006cc;color:#f4d396;border-color:#94622e}
+.guild-page .game-cover .cover-bottom{font:600 14px Georgia,serif;text-shadow:0 2px 4px #000;bottom:14px}
+.guild-page .game-card-header{flex-wrap:wrap}
+.guild-page .game-status{background:#354731;color:#fff4d9;border-color:#4c5a36;font:600 11px Georgia,serif}
+.guild-page .game-status.soon{background:#673b21;border-color:#875534}
+.guild-page .game-card-actions .button{flex:1 1 152px;min-height:46px;font:600 12px Georgia,serif;padding:10px;letter-spacing:.02em}
+.guild-page .game-card-actions .button:hover{filter:brightness(1.13)}
+.guild-page .leaderboard-tab{min-height:44px}
+.guild-page :is(.game-card,.history-board,.calion-leaderboards) :focus-visible,#lore-dialog button:focus-visible{
+  outline:3px solid #ffe199;outline-offset:2px;box-shadow:0 0 0 6px #512e14
+}
+@media(max-width:690px){
+  .guild-page .inner-hero{box-shadow:inset 0 0 0 500px #10070354}
+  .guild-page:not(.character-roster) .collection-toolbar{gap:12px;margin-bottom:18px}
+  .guild-page .archive-count{align-self:flex-end;font-size:11px}
+  .tavern-theme .guild-page .entry-card{grid-template-columns:52px minmax(0,1fr);column-gap:13px;padding:20px}
+  .tavern-theme .guild-page .entry-card h3{font-size:22px}
+  .tavern-theme .guild-page .entry-card p{font-size:15px}
+  .guild-page .game-card-content{padding:20px}
+  .guild-page .history-track li{flex-basis:174px}
+  .guild-page .history-detail{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .guild-page .game-card{transition:none}
+  .guild-page .game-card:hover{transform:none}
+}
