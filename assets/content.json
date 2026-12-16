@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.113",
+  "version": "0.0.114",
   "entries": [
     {
       "id": "miasto-calion",
@@ -250,10 +250,11 @@
       "tag": "Rzemieślnicy",
       "teaser": "Mistrz kowalstwa prowadzący warsztat współpracujący z Gildią Poszukiwaczy.",
       "body": [
-        "**Dane z rejestru.** Ralfor Żelaznobrody jest krasnoludem i mistrzem kowalskim pracującym w Calionie.",
-        "**Współpraca z Gildią.** Prowadzi warsztat, w którym naprawia się i konserwuje wyposażenie Poszukiwaczy. W rejestrach Gildii figuruje jako współpracujący rzemieślnik."
+        "### **Dane z rejestru.** \nRalfor Żelaznobrody jest krasnoludem i mistrzem kowalskim pracującym w Calionie.",
+        "### **Współpraca z Gildią.** \nProwadzi warsztat, w którym naprawia się i konserwuje wyposażenie Poszukiwaczy. W rejestrach Gildii figuruje jako współpracujący rzemieślnik."
       ],
       "characterGroup": "rzemieslnicy",
+      "portrait": "assets/images/portraits/ralfor-20cfef2c84332bdf.webp",
       "related": [
         "daren-velk",
         "gildia",
@@ -261,8 +262,7 @@
       ],
       "rumors": [
         "Wśród Poszukiwaczy krążą opowieści o wyjątkowej jakości broni wykonywanej przez Ralfora."
-      ],
-      "portrait": "assets/images/portraits/ralfor-20cfef2c84332bdf.webp"
+      ]
     },
     {
       "id": "leoryk",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "628e3d47-78c4-4bd2-99e3-d38d7c083e5a",
-    "entryId": "daren-velk"
+    "requestId": "04627fda-c58b-4ab0-a862-a63d1107bed3",
+    "entryId": "ralfor"
   }
 }
