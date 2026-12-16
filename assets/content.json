@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.112",
+  "version": "0.0.113",
   "entries": [
     {
       "id": "miasto-calion",
@@ -224,9 +224,9 @@
       "tag": "Postacie Calionu",
       "teaser": "W aktach odnotowany w związku ze śledztwem dotyczącym Noktusa. Po zawaleniu jednego z domów zniknął.",
       "body": [
-        "**Tożsamość.** \nDaren Velk, nazywany *Czarnym Lisem*, jest bestioludem o lisich cechach. Według posiadanych informacji należał wcześniej do organizacji zwanej **Noktusem**.",
-        "**Przebieg sprawy.** \nPodczas dochodzenia dotyczącego Noktusa współpracował z sierżantem **Loranem Daskiem** oraz Poszukiwaczem **Thanem Runehartem**. Gdy w wyniku uruchomienia pułapki zawalił się dom, Daren uratował Runeharta. Sam zniknął po zdarzeniu.",
-        "**Stan akt.** \nStraż Calionu rozpoczęła poszukiwania Darena Velka. Według dostępnych wiadomości Noktus uznał go za zdrajcę. Jego dalsze losy pozostają nieustalone."
+        "### **Tożsamość.** \nDaren Velk, nazywany *Czarnym Lisem*, jest bestioludem o lisich cechach. Według posiadanych informacji należał wcześniej do organizacji zwanej **Noktusem**.",
+        "### **Przebieg sprawy.** \nPodczas dochodzenia dotyczącego Noktusa współpracował z sierżantem **Loranem Daskiem** oraz Poszukiwaczem **Thanem Runehartem**. Gdy w wyniku uruchomienia pułapki zawalił się dom, Daren uratował Runeharta. Sam zniknął po zdarzeniu.",
+        "### **Stan akt.** \nStraż Calionu rozpoczęła poszukiwania Darena Velka. Według dostępnych wiadomości Noktus uznał go za zdrajcę. Jego dalsze losy pozostają nieustalone."
       ],
       "characterGroup": "polswiatek",
       "portrait": "assets/images/portraits/daren-velk-abe915455f110e09.webp",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "3d0a4e09-6c3b-4ddc-88d5-c1ad3536c4f0",
-    "entryId": "elmera-valen"
+    "requestId": "628e3d47-78c4-4bd2-99e3-d38d7c083e5a",
+    "entryId": "daren-velk"
   }
 }
