@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.98",
+  "version": "0.0.99",
   "entries": [
     {
       "id": "miasto-calion",
@@ -684,16 +684,17 @@
         "**Współpraca z Gildią.** Niejednokrotnie pomagał Poszukiwaczom w działaniach przeciw potworom w okolicach Calionu. Walczy dwoma krótkimi mieczami ozdobionymi runami.",
         "**Odnotowane zadanie.** Podczas dochodzenia dotyczącego spisku Noktusa powierzono mu, wspólnie z sierżantem **Loranem Daskiem**, nadzorowanie **Darena Velka**."
       ],
-      "rumors": [
-        "Wśród członków Gildii pojawia się przypuszczenie, że Runehart nie ujawnił dotąd pełni swoich możliwości. Nie ma na to potwierdzonych zapisów."
-      ],
       "characterGroup": "najemnicy",
       "related": [
         "daren-velk",
-        "the-boss",
         "durnhollow",
-        "matthew-corven"
-      ]
+        "matthew-corven",
+        "the-boss"
+      ],
+      "rumors": [
+        "Wśród członków Gildii pojawia się przypuszczenie, że Runehart nie ujawnił dotąd pełni swoich możliwości. Nie ma na to potwierdzonych zapisów."
+      ],
+      "portrait": "assets/images/portraits/thane-runehart-c4d178bac521f64a.webp"
     },
     {
       "id": "renar-orek",
@@ -804,7 +805,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "174d40d6-5c96-48fd-92fa-282d1ba82201",
-    "entryId": "kael-dravos"
+    "requestId": "7e72ffbf-db45-4815-9d2e-3e80a8304fd7",
+    "entryId": "thane-runehart"
   }
 }
