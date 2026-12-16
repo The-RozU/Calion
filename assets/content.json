@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.92",
+  "version": "0.0.93",
   "entries": [
     {
       "id": "miasto-calion",
@@ -318,7 +318,8 @@
         "leoryk",
         "loran-dask",
         "straz-miejska"
-      ]
+      ],
+      "portrait": "assets/images/portraits/geran-voss-dde398d392b3d9f9.webp"
     },
     {
       "id": "loran-dask",
@@ -798,7 +799,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "5a51ac7f-469d-4a92-baab-c9e16253f024",
-    "entryId": "elmera-valen"
+    "requestId": "a8849619-a221-40ec-87d5-1ffa55e56b0d",
+    "entryId": "geran-voss"
   }
 }
