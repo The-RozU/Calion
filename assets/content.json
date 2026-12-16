@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.100",
+  "version": "0.0.101",
   "entries": [
     {
       "id": "miasto-calion",
@@ -732,7 +732,8 @@
       "characterGroup": "straz",
       "related": [
         "straz-miejska"
-      ]
+      ],
+      "portrait": "assets/images/portraits/rendal-korr-d78b252728b94312.webp"
     },
     {
       "id": "matthew-corven",
@@ -806,7 +807,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "8d8edb48-9654-4ea9-ac85-d0fe554d804a",
-    "entryId": "renar-orek"
+    "requestId": "eb0fd9a3-2848-4067-911d-bffcf0f659b2",
+    "entryId": "rendal-korr"
   }
 }
