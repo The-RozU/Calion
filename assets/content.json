@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.117",
+  "version": "0.0.118",
   "entries": [
     {
       "id": "miasto-calion",
@@ -624,7 +624,7 @@
       "tag": "Postacie Calionu",
       "teaser": "Bestioludka o kocich cechach, wymieniana wśród osób działających w Calionie.",
       "body": [
-        "**Dane z rejestru.** Olshia Thornclaw należy do bestioludzi o kocich cechach. W znanych opisach figuruje jako złodziejka. Brakuje szczegółowego zapisu jej działalności."
+        "### **Dane z rejestru.** \nOlshia Thornclaw należy do bestioludzi o kocich cechach. W znanych opisach figuruje jako złodziejka. Brakuje szczegółowego zapisu jej działalności."
       ],
       "characterGroup": "polswiatek",
       "portrait": "assets/images/portraits/olshia-thornclaw-f9372c30f72276ba.webp",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "42dabfd3-60e9-443e-b9db-cc52ff0b7105",
-    "entryId": "lokar"
+    "requestId": "1d6cca84-287f-4e16-96d7-55071b1ec9ba",
+    "entryId": "olshia-thornclaw"
   }
 }
