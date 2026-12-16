@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.120",
+  "version": "0.0.121",
   "entries": [
     {
       "id": "miasto-calion",
@@ -680,11 +680,12 @@
       "tag": "Postacie Calionu",
       "teaser": "Poszukiwacz pochodzący z Durnhollow. Członek drużyny The Boss, odnotowany w zadaniach Gildii.",
       "body": [
-        "**Tożsamość i przynależność.** Thane Runehart, zwany *Szymem*, pochodzi z **Durnhollow**. Od kilku lat należy do drużyny **The Boss**.",
-        "**Współpraca z Gildią.** Niejednokrotnie pomagał Poszukiwaczom w działaniach przeciw potworom w okolicach Calionu. Walczy dwoma krótkimi mieczami ozdobionymi runami.",
-        "**Odnotowane zadanie.** Podczas dochodzenia dotyczącego spisku Noktusa powierzono mu, wspólnie z sierżantem **Loranem Daskiem**, nadzorowanie **Darena Velka**."
+        "### **Tożsamość i przynależność.**\nThane Runehart, zwany *Szymem*, pochodzi z **Durnhollow**. Od kilku lat należy do drużyny **The Boss**.",
+        "### **Współpraca z Gildią.**\nNiejednokrotnie pomagał Poszukiwaczom w działaniach przeciw potworom w okolicach Calionu. Walczy dwoma krótkimi mieczami ozdobionymi runami.",
+        "### **Odnotowane zadanie.**\nPodczas dochodzenia dotyczącego spisku Noktusa powierzono mu, wspólnie z sierżantem **Loranem Daskiem**, nadzorowanie **Darena Velka**."
       ],
       "characterGroup": "najemnicy",
+      "portrait": "assets/images/portraits/thane-runehart-c4d178bac521f64a.webp",
       "related": [
         "daren-velk",
         "durnhollow",
@@ -693,8 +694,7 @@
       ],
       "rumors": [
         "Wśród członków Gildii pojawia się przypuszczenie, że Runehart nie ujawnił dotąd pełni swoich możliwości. Nie ma na to potwierdzonych zapisów."
-      ],
-      "portrait": "assets/images/portraits/thane-runehart-c4d178bac521f64a.webp"
+      ]
     },
     {
       "id": "renar-orek",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "057e9f5c-4153-4e72-af23-a07b7b9b287e",
-    "entryId": "kael-dravos"
+    "requestId": "7dcea12f-33a6-4fe6-a69a-1113bfbffe17",
+    "entryId": "thane-runehart"
   }
 }
