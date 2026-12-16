@@ -97,7 +97,7 @@ form?.addEventListener("submit",async event=>{
    :await authRequest("token?grant_type=password",{email,password});
   if(response.access_token){
    takeTokens(response);const user=response.user||{};
-   account={id:user.id,email:user.email||email};updateUI();await loadProfile();
+   account={id:user.id,email:user.email||email};updateUI();changed();await loadProfile();
    form.reset();notify("Witaj w Calionie! Możesz teraz zapisywać wyniki wypraw.");
   }else notify("Konto utworzone. Sprawdź pocztę i potwierdź adres e-mail, a potem zaloguj się.");
  }catch(e){notify(e.message||"Nie udało się połączyć.",true);}

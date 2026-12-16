@@ -59,6 +59,13 @@ function paintHearth(p,t){
   const motion=document.querySelector('#hearth-motion'),sound=document.querySelector('#hearth-sound');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let moving=!reduced.matches,visible=false,timer,frame,audio,source;
+  function preference(key,value){
+    try{
+      if(value!==undefined)localStorage.setItem("calion-hearth-"+key,String(value));
+      return localStorage.getItem("calion-hearth-"+key);
+    }catch{return null;}
+  }
+  if(preference("motion")==="false")moving=false;
   const pixels=ctx?.createImageData(1000,563);
   const Audio=window.AudioContext||window.webkitAudioContext;
   if(!Audio)sound.hidden=true;
@@ -87,6 +94,7 @@ function paintHearth(p,t){
       art.dataset.time=hour<6||hour>=21?'night':hour<17?'day':'dusk';
       fit();
       if(moving&&ctx)tick();
+      if(Audio&&!source&&preference("audio")==="true"&&navigator.userActivation?.hasBeenActive)sound.onclick();
     }
     if(!active&&source)stopSound();
   }
@@ -97,7 +105,7 @@ function paintHearth(p,t){
     sound.textContent='♪  Włącz dźwięk';sound.setAttribute('aria-pressed','false');
   }
   sound.onclick=async()=>{
-    if(source){stopSound();return;}
+    if(source){preference("audio",false);stopSound();return;}
     try{
       audio=new Audio();
       const rate=audio.sampleRate,buffer=audio.createBuffer(1,rate*12,rate),out=buffer.getChannelData(0);
@@ -112,10 +120,10 @@ function paintHearth(p,t){
       source=audio.createBufferSource();source.buffer=buffer;source.loop=true;
       source.connect(audio.destination);source.start();
       sound.textContent='♪  Wycisz';sound.setAttribute('aria-pressed','true');
-      await audio.resume();
+      await audio.resume();preference("audio",true);
     }catch{stopSound();sound.textContent='Dźwięk niedostępny';}
   };
-  motion.onclick=()=>{moving=!moving;sync()};
+  motion.onclick=()=>{moving=!moving;preference("motion",moving);sync()};
   reduced.addEventListener('change',event=>{moving=!event.matches;sync()});
   document.addEventListener('visibilitychange',sync);
   window.addEventListener('pagehide',stopSound);

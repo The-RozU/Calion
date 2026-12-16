@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.82",
+  "version": "0.0.86",
   "entries": [
     {
       "id": "miasto-calion",
@@ -14,7 +14,11 @@
         "Miasto otaczają dwa pierścienie murów. Wyróżnia się pięć głównych stref: handlowo-mieszkalną, strażniczą, szlachecką, zamkową i slumsy położone poza murami.",
         "Po zmroku port rozświetlają tysiące żółtych klejnotów światła, a nad ulicami słychać rozmowy kupców, śpiew marynarzy i plotki o wyprawach."
       ],
-      "map": "calion"
+      "map": "calion",
+      "related": [
+        "straz-miejska",
+        "gildia"
+      ]
     },
     {
       "id": "elderon",
@@ -28,7 +32,11 @@
         "Miejscowi drwale i doświadczeni Poszukiwacze znają bezpieczne trakty. Pozostali łatwo się gubią: niektóre leśne ścieżki sprawiają wrażenie, jakby zmieniały swój przebieg.",
         "W lesie żyją wilki, dziki, niedźwiedzie i inne dzikie stworzenia, a w głębi kryją się zagrożenia bardziej niezwykłe."
       ],
-      "map": "elderon"
+      "map": "elderon",
+      "related": [
+        "wargi",
+        "wilki"
+      ]
     },
     {
       "id": "durnhollow",
@@ -42,7 +50,10 @@
         "Wioskę zamieszkuje około 200 mieszkańców. Wśród nich są górnicy, kamieniarze, kowale runiczni i zielarze. Kamienne domy mają dachy pokryte łupkiem.",
         "Nad osadą góruje Kolos Kamienny, ogromna humanoidalna sylwetka w skalnej ścianie. Mieszkańcy wierzą, że jest to uśpiony pradawny olbrzym, a nie zwykły posąg."
       ],
-      "map": "durnhollow"
+      "map": "durnhollow",
+      "related": [
+        "thane-runehart"
+      ]
     },
     {
       "id": "bagna-milczenia",
@@ -111,7 +122,10 @@
         "Krążą plotki o podziemnych tunelach prowadzących do portu, a także o czarnym rynku klejnotów, w którym działają dawni Poszukiwacze.",
         "Straż Miejska patroluje okolicę murów, lecz rzadko zapuszcza się w głąb tej dzielnicy."
       ],
-      "map": "calion"
+      "map": "calion",
+      "related": [
+        "daren-velk"
+      ]
     },
     {
       "id": "gildyjna-karczma",
@@ -125,7 +139,10 @@
         "Na poziomie -1 siedziby Gildii Poszukiwaczy działa karczma „Pod Znakiem Miecza”. Kamienne ściany zdobią trofea przywiezione z niebezpiecznych wypraw.",
         "W gwarze rozmów zacierają się granice między historią a plotką. Tutaj powstają drużyny, kończą się spory i zaczynają nowe wyprawy."
       ],
-      "map": "calion"
+      "map": "calion",
+      "related": [
+        "gildia"
+      ]
     },
     {
       "id": "rok-zero",
@@ -211,7 +228,18 @@
         "**Przebieg sprawy.** Podczas dochodzenia dotyczącego Noktusa współpracował z sierżantem **Loranem Daskiem** oraz Poszukiwaczem **Thanem Runehartem**. Gdy w wyniku uruchomienia pułapki zawalił się dom, Daren uratował Runeharta. Sam zniknął po zdarzeniu.",
         "**Stan akt.** Straż Calionu rozpoczęła poszukiwania Darena Velka. Według dostępnych wiadomości Noktus uznał go za zdrajcę. Jego dalsze losy pozostają nieustalone."
       ],
-      "characterGroup": "polswiatek"
+      "characterGroup": "polswiatek",
+      "related": [
+        "lokar",
+        "leoryk",
+        "loran-dask",
+        "thane-runehart",
+        "kanarek",
+        "ralfor",
+        "olshia-thornclaw",
+        "bestioludzie",
+        "slumsy"
+      ]
     },
     {
       "id": "ralfor",
@@ -227,7 +255,12 @@
       "rumors": [
         "Wśród Poszukiwaczy krążą opowieści o wyjątkowej jakości broni wykonywanej przez Ralfora."
       ],
-      "characterGroup": "rzemieslnicy"
+      "characterGroup": "rzemieslnicy",
+      "related": [
+        "daren-velk",
+        "gildia",
+        "krasnoludy"
+      ]
     },
     {
       "id": "leoryk",
@@ -241,7 +274,12 @@
         "**Podległość służbowa.** Formalnie odpowiada przed królem **Arthelem IV**. W codziennych sprawach bezpieczeństwa miasta to do niego należą najważniejsze decyzje.",
         "**Uwagi służbowe.** Z uwagi na wiek nie bierze już udziału w patrolach. Według posiadanych informacji zna z imienia wielu służących pod jego rozkazami."
       ],
-      "characterGroup": "straz"
+      "characterGroup": "straz",
+      "related": [
+        "daren-velk",
+        "geran-voss",
+        "straz-miejska"
+      ]
     },
     {
       "id": "elmera-valen",
@@ -254,7 +292,10 @@
         "**Pełniona funkcja.** Elmera Valen pochodzi z rodziny szlacheckiej. Sprawuje funkcję porucznika Straży Szlacheckiej i dowodzi oddziałem liczącym około stu osób.",
         "**Zakres służby.** Jej podwładni chronią dzielnicę szlachecką, eskortują ważne osoby oraz czuwają nad bezpieczeństwem bali i uroczystości. Oddział nadzoruje również ruch między strefą strażniczą a szlachecką."
       ],
-      "characterGroup": "straz"
+      "characterGroup": "straz",
+      "related": [
+        "straz-miejska"
+      ]
     },
     {
       "id": "geran-voss",
@@ -268,7 +309,12 @@
         "**Zakres służby.** Oddział patroluje port, magazyny i targ morski oraz przeciwdziała przemytowi i kradzieżom towarów. Przy kontroli transportów potworów i klejnotów współpracuje z Gildią Poszukiwaczy. Zapewnia także bezpieczeństwo podczas świąt i festiwali na nabrzeżu.",
         "**Podlegli oficerowie.** Wśród strażników pod jego dowództwem znajduje się sierżant **Loran Dask**."
       ],
-      "characterGroup": "straz"
+      "characterGroup": "straz",
+      "related": [
+        "leoryk",
+        "loran-dask",
+        "straz-miejska"
+      ]
     },
     {
       "id": "loran-dask",
@@ -282,7 +328,12 @@
         "**Zakres służby.** Prowadzi działania terenowe i śledztwa na obszarze portu. Sporządzone raporty przekazuje dowódcy.",
         "**Odnotowany udział.** Jego nazwisko pojawia się także w materiałach dotyczących śledztwa w sprawie Noktusa, prowadzonego z udziałem Darena Velka i Thane'a Runeharta."
       ],
-      "characterGroup": "straz"
+      "characterGroup": "straz",
+      "related": [
+        "daren-velk",
+        "geran-voss",
+        "straz-miejska"
+      ]
     },
     {
       "id": "lokar",
@@ -294,7 +345,11 @@
       "body": [
         "**Stan kartoteki.** W dostępnych zapisach brak informacji wystarczających do sporządzenia wiarygodnej noty o Lokarze. Kartę pozostawiono do uzupełnienia po uzyskaniu potwierdzonych danych."
       ],
-      "characterGroup": "pozostali"
+      "characterGroup": "pozostali",
+      "related": [
+        "daren-velk",
+        "orki"
+      ]
     },
     {
       "id": "wargi",
@@ -306,6 +361,9 @@
       "body": [
         "Wargi należą do stworzeń, których pojawienie się na północy odnotowywano w kronikach, między innymi w okresie większych najazdów około lat 800–810.",
         "Występują w opowieściach Poszukiwaczy o wyprawach w niebezpieczne lasy. Ten wpis jest punktem wyjścia do rozbudowy bestiariusza."
+      ],
+      "related": [
+        "elderon"
       ]
     },
     {
@@ -330,6 +388,9 @@
       "body": [
         "Wilki występują w lesie Elderon i na północnych terenach Calionu.",
         "Są częścią dzikiej fauny, obok węży, dzików i niedźwiedzi, które mogą stanowić zagrożenie podczas wypraw poza uczęszczane trakty."
+      ],
+      "related": [
+        "elderon"
       ]
     },
     {
@@ -356,6 +417,11 @@
         "Królewska Gildia Poszukiwaczy Calionu działa na mocy dekretu Arthela IV.",
         "Organizacja zajmuje się zleceniami dotyczącymi potworów i bandytów, eksploracją nieznanych terenów, ochroną konwojów oraz badaniem magicznych artefaktów.",
         "W siedzibie gildii znajdują się tablice zleceń podzielone na klasy D, C, B, A i S, a także karczma „Pod Znakiem Miecza”."
+      ],
+      "related": [
+        "ralfor",
+        "gildyjna-karczma",
+        "miasto-calion"
       ]
     },
     {
@@ -369,6 +435,15 @@
         "Straż Miejska Calionu ma zapewniać bezpieczeństwo w mieście, porcie, przy murach i w strefach objętych kontrolą korony.",
         "Formacja liczy około 600 żołnierzy i obejmuje m.in. straż portową, centralną, szlachecką i więzienną.",
         "Na jej czele stoi kapitan Leoryk."
+      ],
+      "related": [
+        "geran-voss",
+        "leoryk",
+        "elmera-valen",
+        "loran-dask",
+        "renar-orek",
+        "rendal-korr",
+        "miasto-calion"
       ]
     },
     {
@@ -419,6 +494,10 @@
       "body": [
         "Drużyna The Boss należy do znanych zespołów Najemników, których losy i relacje są rozwijane w kronikach Calionu.",
         "Pełne biografie członków, relacje między nimi i historia siedziby stanowią osobny rozdział materiałów świata. Ten wpis zapowiada ich przyszłą prezentację w portalu."
+      ],
+      "related": [
+        "thane-runehart",
+        "matthew-corven"
       ]
     },
     {
@@ -455,6 +534,9 @@
       "body": [
         "Elfy są osobnym ludem świata Calionu. Kroniki ras przedstawiają ich zalety, wady i relacje z innymi mieszkańcami krainy.",
         "W uniwersum istnieją również Nocne Elfy, opisane jako odrębna grupa."
+      ],
+      "related": [
+        "lusianne-aerinvale"
       ]
     },
     {
@@ -479,6 +561,9 @@
       "body": [
         "Krasnoludy zamieszkują świat Calionu i są związane m.in. z rzemiosłem oraz kowalstwem.",
         "Krasnoludzcy rzemieślnicy nadzorują czystość stopów przy produkcji królewskich monet. Mistrz Ralfor jest jednym z najbardziej znanych kowali miasta."
+      ],
+      "related": [
+        "ralfor"
       ]
     },
     {
@@ -491,6 +576,9 @@
       "body": [
         "Orki są jednym z opisanych ludów uniwersum Calionu.",
         "Materiały świata zawierają osobne omówienie ich mocnych i słabych stron. Szczegółową charakterystykę dodamy w kolejnych odsłonach archiwum."
+      ],
+      "related": [
+        "lokar"
       ]
     },
     {
@@ -503,6 +591,10 @@
       "body": [
         "Bestioludzie obejmują w świecie Calionu różne grupy, w tym lisy, koty, wilki, niedźwiedzie i ptaki.",
         "Każda grupa ma własny rozdział w kronikach ras i odmienną charakterystykę."
+      ],
+      "related": [
+        "daren-velk",
+        "olshia-thornclaw"
       ]
     },
     {
@@ -530,7 +622,11 @@
       "rumors": [
         "W mieście opowiada się, że Olshia zdobywa żywność kradzieżą, aby pomagać osieroconym dzieciom z portu."
       ],
-      "characterGroup": "polswiatek"
+      "characterGroup": "polswiatek",
+      "related": [
+        "daren-velk",
+        "bestioludzie"
+      ]
     },
     {
       "id": "kanarek",
@@ -544,7 +640,10 @@
         "**Znane kontakty.** Przyjęła pod opiekę młodego Darena Velka i przekazała mu własne umiejętności.",
         "**Stan akt.** Miejsce pobytu Kanarka pozostaje nieznane. W rejestrze figuruje jako zaginiona."
       ],
-      "characterGroup": "polswiatek"
+      "characterGroup": "polswiatek",
+      "related": [
+        "daren-velk"
+      ]
     },
     {
       "id": "kael-dravos",
@@ -577,7 +676,13 @@
       "rumors": [
         "Wśród członków Gildii pojawia się przypuszczenie, że Runehart nie ujawnił dotąd pełni swoich możliwości. Nie ma na to potwierdzonych zapisów."
       ],
-      "characterGroup": "najemnicy"
+      "characterGroup": "najemnicy",
+      "related": [
+        "daren-velk",
+        "the-boss",
+        "durnhollow",
+        "matthew-corven"
+      ]
     },
     {
       "id": "renar-orek",
@@ -594,6 +699,9 @@
       "characterGroup": "straz",
       "rumors": [
         "Wśród strażników powtarza się powiedzenie, że Renar nie chodzi na patrol, lecz po prostu pojawia się tam, gdzie jest potrzebny."
+      ],
+      "related": [
+        "straz-miejska"
       ]
     },
     {
@@ -608,7 +716,10 @@
         "**Charakterystyka służbowa.** Sierżant znany jest z rygorystycznego traktowania przestępstw oraz stanowczego egzekwowania rozkazów. Jego sposób prowadzenia patroli i przesłuchań budzi zastrzeżenia części strażników.",
         "**Sprawa Vareka Czystego.** W zapisach dotyczących wcześniejszego zatrzymania Vareka pojawia się nazwisko Korra. Podejrzanego zwolniono decyzją przełożonych z powodu niedostatecznych dowodów. Wydarzenie to stało się przyczyną napięć między sierżantem a Harl Davenem."
       ],
-      "characterGroup": "straz"
+      "characterGroup": "straz",
+      "related": [
+        "straz-miejska"
+      ]
     },
     {
       "id": "matthew-corven",
@@ -622,7 +733,11 @@
         "**Przebieg służby.** Przed podjęciem działalności najemniczej służył w garnizonie Dravencji. Po odejściu z wojska zajął się organizowaniem wypraw i zleceń, gromadząc wokół siebie przyszłych członków drużyny.",
         "**Odnotowane powiązania.** Wśród osób należących do The Boss wymieniany jest **Thane Runehart**. Corven występuje w dokumentach jako osoba odpowiadająca za prowadzenie drużyny i koordynację jej działań."
       ],
-      "characterGroup": "najemnicy"
+      "characterGroup": "najemnicy",
+      "related": [
+        "thane-runehart",
+        "the-boss"
+      ]
     },
     {
       "id": "varek-czysty",
@@ -671,6 +786,9 @@
       "rumors": [
         "Wśród mieszkańców portu Lusianne nazywana bywa *dobrym duchem portu* albo *zieloną czarownicą*.",
         "Na targu można usłyszeć, że elfka rozumie mowę drzew. Doniesień tych nie potwierdzono."
+      ],
+      "related": [
+        "elfy"
       ]
     }
   ],

@@ -20,6 +20,7 @@
   const characterCollator=new Intl.Collator("pl",{sensitivity:"base",numeric:true});
   let selectedCharacterGroup="wszystkie";
   function characterGroup(entry){
+    if(entry.category)return "custom:"+entry.category;
     // Stare wpisy "poszukiwacze" też trafiają do Najemników.
     if(entry.characterGroup==="poszukiwacze")return "najemnicy";
     if(entry.characterGroup==="medycy")return "mieszkancy";
@@ -152,15 +153,18 @@
       }else showSeal();
     }else{
       card.className="entry-card";
-      card.innerHTML=archiveMark(e.id)+'<span class="entry-tag">'+escapeHTML(e.tag)+'</span><h3>'+escapeHTML(e.title)+'</h3><span class="entry-subtitle">'+escapeHTML(e.sub)+'</span><p></p><span class="entry-more">Czytaj wpis '+icon("i-arrow")+'</span>';
+      card.innerHTML=archiveMark(e.id)+'<span class="entry-tag">'+escapeHTML(e.category||e.tag)+'</span><h3>'+escapeHTML(e.title)+'</h3><span class="entry-subtitle">'+escapeHTML(e.sub)+'</span><p></p><span class="entry-more">Czytaj wpis '+icon("i-arrow")+'</span>';
     }
     const teaser=card.querySelector("p");teaser.replaceChildren();window.CalionRichText.inline(teaser,e.teaser,true);
-    card.addEventListener("click",()=>openEntry(e));
+    card.addEventListener("click",()=>{
+      history.pushState(null,"","#/"+e.cat+"/"+encodeURIComponent(e.id));
+      openEntry(e);
+    });
     return card;
   }
   const normalize=value=>value.trim().toLocaleLowerCase("pl").normalize("NFD")
     .replace(/[\u0300-\u036f]/g,"").replaceAll("ł","l").replace(/\s+/g," ");
-  const entryText=e=>normalize([e.title,e.sub,e.tag,e.teaser,...e.body,...(e.rumors||[])].join(" "));
+  const entryText=e=>normalize([e.title,e.sub,e.category,e.tag,e.teaser,...e.body,...(e.rumors||[])].join(" "));
   const gameText=g=>normalize([g.name,g.type,g.desc,g.version].join(" "));
   const indexDialog=$("#world-index"),query=$("#index-query"),results=$("#index-results");
   const labels={swiat:"Atlas",historia:"Kroniki",postacie:"Postacie",bestiariusz:"Bestiariusz",frakcje:"Frakcje",rasy:"Rasy",gry:"Gry"};
@@ -224,7 +228,7 @@
     const match=entry.sub.replace(/[–−]/g,"-").match(/-?\d+/);
     return match?Number(match[0]):Infinity;
   }
-  function selectHistory(id,reveal=false){
+  function selectHistory(id,reveal=false,record=true){
     const entry=historyEntries.find(e=>e.id===id);if(!entry)return;
     selectedHistoryId=id;
     const points=Array.from(document.querySelectorAll(".history-point"));
@@ -232,9 +236,10 @@
     const detail=$("#history-detail");detail.replaceChildren();detail.hidden=false;
     const date=document.createElement("p");date.className="history-date";date.textContent=entry.sub;
     const heading=document.createElement("h2");heading.textContent=entry.title;
-    const tag=document.createElement("p");tag.className="history-tag";tag.textContent=entry.tag;
+    const tag=document.createElement("p");tag.className="history-tag";tag.textContent=entry.category||entry.tag;
     detail.append(date,heading,tag);
     window.CalionRichText.blocks(detail,entry.body);
+    window.CalionBook?.decorate(entry,detail,record);
     const at=historyEntries.indexOf(entry);
     $("#history-prev").disabled=at===0;$("#history-next").disabled=at===historyEntries.length-1;
     $("#history-position").textContent=(at+1)+" / "+historyEntries.length;
@@ -264,15 +269,17 @@
     $("#empty-message").hidden=!empty;
     $("#history-navigation").hidden=empty;$("#history-scroll").hidden=empty;$("#history-detail").hidden=empty;
     if(empty){$("#history-detail").replaceChildren();return;}
-    selectHistory(historyEntries.some(e=>e.id===selectedHistoryId)?selectedHistoryId:historyEntries[0].id);
+    selectHistory(historyEntries.some(e=>e.id===selectedHistoryId)?selectedHistoryId:historyEntries[0].id,false,false);
   }
   function openEntry(entry){
-    if(entry.cat==="postacie"&&window.CalionCharacterSheet){window.CalionCharacterSheet.open(entry);return;}
-    $("#dialog-tag").textContent=entry.tag+" / ARCHIWUM CALIONU";
+    if(entry.cat==="postacie"&&window.CalionCharacterSheet){window.CalionCharacterSheet.open(entry);
+      window.CalionBook?.decorate(entry,$(".cs-content"));return;}
+    $("#dialog-tag").textContent=(entry.category||entry.tag)+" / ARCHIWUM CALIONU";
     $("#dialog-title").textContent=entry.title;
     $("#dialog-subtitle").textContent=entry.sub;
     const body=$("#dialog-body");body.replaceChildren();
     window.CalionRichText.blocks(body,entry.body);
+    window.CalionBook?.decorate(entry,body);
     const dialog=$("#lore-dialog");
     dialog.dataset.section=entry.cat;
     if(!dialog.open)dialog.showModal();
@@ -302,6 +309,7 @@
   }
   function loadCollection(section){
     const s=sections[section];
+    window.CalionBook?.atmosphere(section);
     currentSection=section;
     collection.dataset.section=section;
     collection.classList.toggle("guild-page",section!=="swiat");
@@ -340,12 +348,13 @@
   }
   function renderLocation(entry){
     $("#location-title").textContent=entry.title;
-    $("#location-tag").textContent=entry.tag;
+    $("#location-tag").textContent=entry.category||entry.tag;
     $("#location-subtitle").textContent=entry.sub;
     const map=$("#location-map");map.src=locationMap(entry);
     map.alt="Fragment mapy okolic "+(entry.map==="calion"?"Calionu":entry.title);
     const body=$("#location-body");body.replaceChildren();
     window.CalionRichText.blocks(body,entry.body);
+    window.CalionBook?.decorate(entry,body);
     const parent=entries.find(e=>e.id===entry.parent);
     const back=$("#location-back");back.href=parent?"#/swiat/"+parent.id:"#/swiat";
     back.textContent=parent?"← Wróć do "+parent.title:"← Wróć do atlasu świata";
@@ -357,6 +366,7 @@
   }
   function router(){
     if(!contentReady)return;
+    window.CalionBook?.route();
     let parts;
     try{parts=location.hash.slice(1).split("/").filter(Boolean).map(decodeURIComponent);}
     catch{location.replace("#/");return;}
@@ -428,6 +438,10 @@
       const data=await response.json();
       if(data.schemaVersion!==1||!Array.isArray(data.entries)||!data.entries.every(e=>e&&typeof e.id==='string'&&typeof e.title==='string'&&Array.isArray(e.body)))throw new Error('invalid content');
       entries=data.entries;contentReady=true;
+      for(const name of new Set(entries.filter(e=>e.cat==="postacie"&&e.category).map(e=>e.category))){
+        characterGroups.push({id:"custom:"+name,title:name});
+      }
+      window.CalionBook?.init(entries);
       const icons={swiat:"i-map",historia:"i-book",postacie:"i-crown",frakcje:"i-shield",bestiariusz:"i-skull",rasy:"i-book"};
       catalog=entries.map(e=>({id:e.id,title:e.title,cat:e.cat,icon:icons[e.cat],text:entryText(e)}))
         .concat(games.filter(g=>g.available).map(g=>({id:g.id,title:g.name,cat:"gry",icon:g.icon,text:gameText(g)})));

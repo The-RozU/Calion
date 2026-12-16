@@ -1,0 +1,69 @@
+.book-tools{display:flex;align-items:center;gap:6px;min-width:0}
+#book-open,#book-member,#book button,.book-extra button,.hall-toggle{
+  min-height:44px;border:1px solid #91542b;background:linear-gradient(#60321b,#321608);
+  color:#ffeabc;font:600 15px/1.3 Georgia,serif;padding:10px 14px;cursor:pointer;border-radius:3px
+}
+#book-open{display:grid;place-items:center;min-width:44px;padding:8px;color:#ffd58f;border-color:#bf9054}
+#book-member{width:100%;margin-top:12px}
+.tavern-theme .header-inner{flex-wrap:wrap}
+@media(max-width:670px){.book-tools{flex-basis:100%;margin-bottom:8px}.book-tools .calion-account-button{flex:1;font-size:14px}}
+#book{
+  padding:0;width:min(680px,95vw);max-width:95vw;max-height:91dvh;overscroll-behavior:contain;
+  border:3px double #b88449;background:linear-gradient(115deg,#fae6bd,#e2bf8d);color:#392012;
+  box-shadow:0 12px 64px #000b;font:17px/1.5 Georgia,serif
+}
+#book::backdrop{background:#100802ce}
+#book header{
+  position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;background:linear-gradient(#230d04d9,#341708e6),url("./images/drewno-bezszwowe.webp") center/600px;
+  color:#ffe3a7;border-bottom:3px double #ca965a;z-index:2
+}
+#book h2{margin:0;font:normal 30px Georgia,serif;color:inherit}
+.book-page{padding:clamp(16px,4vw,30px);overflow-wrap:anywhere}
+#book-account{margin:0;font-size:22px}
+#book-sync{font-size:14px;color:#684422;margin:4px 0 16px}
+#book-progress{width:100%;height:13px;accent-color:#78381f}
+#book-tabs,.book-extra div,.book-extra nav,#book-list,#book-authors:not([hidden]){
+ display:flex;flex-wrap:wrap;gap:8px;margin:14px 0
+}
+#book-list,#book-authors:not([hidden]){flex-direction:column}
+#book-tabs button,.book-extra button{flex:1 0 auto}
+#book button[aria-pressed=true],.book-extra button[aria-pressed=true]{background:#31432d;color:#fff4d1;border-color:#4b562c}
+#book-list a,.book-extra a{
+  display:flex;align-items:center;gap:10px;padding:9px 14px;min-height:44px;
+  color:#522611;background:#fff0c869;border:1px solid #a87c4d;
+  font:600 16px/1.35 Georgia,serif;text-decoration:none;overflow-wrap:anywhere
+}
+#book-list a:hover,.book-extra a:hover{background:#fff0cf;text-decoration:underline}
+.book-extra img{width:38px;height:44px;object-fit:cover;border:1px solid #60401e}
+.book-extra{margin-top:24px;padding-top:10px;border-top:3px double #a77c49;color:#462311}
+.book-extra summary{padding:12px 0;cursor:pointer;font-weight:bold}
+.book-extra details p{white-space:pre-wrap;overflow-wrap:anywhere}
+.book-extra h3{margin:20px 0 0;font:normal 23px Georgia,serif;color:#653316}
+#book-authors textarea{display:block;width:100%;max-width:100%;margin:5px 0 14px;border:1px solid #94633a;background:#fff3d4;color:#351c0a;padding:12px;font:16px/1.5 Georgia,serif}
+#book-authors h3{margin:6px 0;font-size:25px}
+#book-authors button:disabled{opacity:.6}
+:is(#book,.book-extra,.book-tools) :focus-visible,.hall-toggle:focus-visible{outline:3px solid #fff4bd;outline-offset:1px;box-shadow:0 0 0 5px #663516}
+.guild-page .inner-hero{position:relative;overflow:hidden;isolation:isolate}
+.hall-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.hall-toggle{background:#190d08dc;border-color:#ae7744;font-size:14px}
+.hall-effect{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.hall-effect i{position:absolute;display:block}
+[data-section=bestiariusz] .hall-effect i{
+ width:92%;height:65%;bottom:-22%;background:radial-gradient(ellipse,#c1d9cb66,transparent 70%);animation:forest-haze 15s ease-in-out infinite alternate
+}
+[data-section=bestiariusz] .hall-effect i:nth-child(2){right:-25%;bottom:-9%;animation-delay:-8s}
+[data-section=bestiariusz] .hall-effect i:last-child{left:28%;animation-duration:9s}
+@keyframes forest-haze{from{transform:translateX(-22%)}to{transform:translateX(26%)}}
+[data-section=frakcje] .hall-effect i{
+ top:0;right:9%;height:58%;width:clamp(34px,6vw,78px);transform-origin:top;
+ color:#f8cc7a;text-align:center;padding-top:24px;font:clamp(20px,3vw,34px) Georgia,serif;
+ background:linear-gradient(90deg,#0004,#fff1,#0004),#701f18;border-inline:3px double #e0b371;
+ clip-path:polygon(0 0,100% 0,100% 100%,50% 83%,0 100%);animation:banner-breeze 4s ease-in-out infinite alternate
+}
+[data-section=frakcje] .hall-effect i:last-child{right:18%;background-color:#194436;animation-delay:-2s;height:47%}
+@keyframes banner-breeze{from{transform:skewX(-2deg)}to{transform:skewX(4deg) scaleY(.95)}}
+[data-section=rasy] .hall-effect i{width:4px;height:4px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 9px 3px #ffd78490;animation:runelight 7s ease-in-out infinite both}
+@keyframes runelight{0%,100%{opacity:0;transform:translateY(50px)}50%{opacity:1;transform:translate(12px,-16px)}99%{opacity:0;transform:translate(-5px,-64px)}}
+@media(max-width:680px){[data-section=frakcje] .hall-effect{opacity:.4}[data-section=frakcje] .hall-effect i:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){.hall-effect{display:none}}
