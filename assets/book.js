@@ -41,7 +41,7 @@
     a.href="#/"+e.cat+"/"+encodeURIComponent(e.id);
     return a;
   }
-  // Only match complete words. Short forms depend on the editor's relationships.
+  // Only match complete words. Relationships enable additional short forms.
   const forms=new Map(Object.entries({
     "thane-runehart":["Thane'a Runeharta","Thanea Runeharta","Thanem Runehartem","Thane'em Runehartem","Thane'owi Runehartowi","Thanie Runeharcie","Thane'a","Thane'em","Thanem","Runeharta","Runehartem","Szym","Szyma","Szymem"],
     "daren-velk":["Darena Velka","Darenowi Velkowi","Darenem Velkiem","Darenie Velku","Darena","Darenowi","Darenem","Velka"],
@@ -61,45 +61,73 @@
   }));
   function mentionMatcher(current){
     const lookup=new Map();
-    const key=s=>s.replaceAll("’","'").toLocaleLowerCase("pl");
+    const key=s=>s.replaceAll("’","'").replace(/\s+/g," ").toLocaleLowerCase("pl");
     for(const entry of entries){
       const linked=current.related?.includes(entry.id)||entry.related?.includes(current.id);
       const names=[entry.title,...(forms.get(entry.id)||[])];
-      if(entry.cat==="postacie"&&entry.title.includes(" "))names.push(...entry.title.split(" "));
+      if(entry.cat==="postacie")names.push(...entry.title.split(/\s+/));
       for(const name of names){
         if(!name.trim())continue;
-        if(!linked&&entry!==current&&!(entry.cat==="postacie"&&name.includes(" ")))continue;
+        // Outside a relationship accept full names and distinctive place/faction names.
+        if(!linked&&entry!==current&&!name.includes(" ")&&
+          !(name===entry.title&&["postacie","swiat","frakcje"].includes(entry.cat)))continue;
         const k=key(name);
         lookup.set(k,lookup.has(k)&&lookup.get(k)!==entry?null:entry);
       }
     }
     const escaped=[...lookup.keys()].sort((a,b)=>b.length-a.length)
-      .map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replaceAll("'","['’]"));
-    const pattern=new RegExp("(?<![\\p{L}\\p{M}\\p{N}_-])(?:"+escaped.join("|")+")(?![\\p{L}\\p{M}\\p{N}_-])","giu");
+      .map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replaceAll("'","['’]").replaceAll(" ","\\s+"));
+    const automatic="(?<![\\p{L}\\p{M}\\p{N}_-])(?:"+escaped.join("|")+")(?![\\p{L}\\p{M}\\p{N}_-])";
+    // [[entry-id|visible label]] can only target a known record.
+    const pattern=new RegExp("\\[\\[([a-z0-9_-]+)\\|([^\\[\\]\\n]+)\\]\\]|"+automatic,"giu");
     return function* matches(text){
       for(const match of text.matchAll(pattern)){
-        const dest=lookup.get(key(match[0]));
-        if(dest&&dest!==current)yield {dest,label:match[0],start:match.index};
+        const dest=match[1]?index.get(match[1]):lookup.get(key(match[0]));
+        if(!match[1]&&(!dest||dest.id===current.id))continue;
+        yield {dest:dest?.id===current.id?null:dest,label:match[2]||match[0],
+          start:match.index,end:match.index+match[0].length,manual:!!match[1]};
       }
     };
   }
   function linkMentions(current,root){
     const matches=mentionMatcher(current);
-    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-    const nodes=[];
+    // Keep inline formatting together, but never cross blocks, breaks or controls.
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+    const runs=[];
+    let run;
     while(walker.nextNode()){
       const node=walker.currentNode;
-      if(!node.parentElement.closest("a,button,summary,script,style,textarea,[hidden]"))nodes.push(node);
-    }
-    for(const node of nodes){
-      const text=node.data,parts=[];
-      let offset=0;
-      for(const {dest,label,start} of matches(text)){
-        const a=link(dest);
-        a.className="lore-mention";a.textContent=label;a.title=dest.title;
-        parts.push(text.slice(offset,start),a);offset=start+label.length;
+      if(node.nodeType===1){
+        if(!node.matches("strong,em,u,span,b,i"))run=null;
+        continue;
       }
-      if(parts.length)node.replaceWith(...parts,text.slice(offset));
+      if(!node.data)continue;
+      if(node.parentElement.closest("a,button,summary,script,style,textarea,[hidden]")){run=null;continue;}
+      const block=node.parentElement.closest("p,li,dt,dd,div,blockquote,h1,h2,h3,h4,h5,small");
+      if(!run||run.block!==block){
+        run={block,text:"",nodes:[]};runs.push(run);
+      }
+      run.nodes.push({node,offset:run.text.length});
+      run.text+=node.data;
+    }
+    for(const {text,nodes} of runs){
+      // Work backwards so earlier offsets stay valid after inserting each link.
+      let cursor=nodes.length-1;
+      for(const {dest,label,start,end,manual} of [...matches(text)].reverse()){
+        while(nodes[cursor].offset>=end)cursor--;
+        const last=nodes[cursor];
+        while(nodes[cursor].offset>start)cursor--;
+        const first=nodes[cursor],range=document.createRange();
+        range.setStart(first.node,start-first.offset);
+        range.setEnd(last.node,end-last.offset);
+        const content=manual?document.createTextNode(label):range.extractContents();
+        if(manual)range.deleteContents();
+        if(!dest){range.insertNode(content);continue;}
+        const a=link(dest);
+        a.className="lore-mention";a.title=dest.title;
+        a.replaceChildren(content);
+        range.insertNode(a);
+      }
     }
   }
   function decorate(e,target){
