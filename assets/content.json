@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.126",
+  "version": "0.0.127",
   "entries": [
     {
       "id": "miasto-calion",
@@ -345,7 +345,7 @@
       "id": "lokar",
       "cat": "postacie",
       "title": "Lokar",
-      "sub": "Kronika w przygotowaniu",
+      "sub": "Ork z pobliskich lasów",
       "tag": "Postacie Calionu",
       "teaser": "W rejestrze Gildii zachowała się jedynie niepełna wzmianka o tej osobie.",
       "body": [
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "4d209521-1288-4536-8352-08483e6fa389",
-    "entryId": "dorian-flinch"
+    "requestId": "fa1ef56b-40a3-46f7-b3ce-33747783fc74",
+    "entryId": "lokar"
   }
 }
