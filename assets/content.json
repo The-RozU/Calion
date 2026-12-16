@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.124",
+  "version": "0.0.125",
   "entries": [
     {
       "id": "miasto-calion",
@@ -762,16 +762,16 @@
       "tag": "Noktus",
       "teaser": "Człowiek związany z Noktusem, wymieniany w materiałach o niebezpiecznych zleceniach podziemia.",
       "body": [
-        "**Dane z rejestru.** Varek Czysty jest człowiekiem powiązanym z organizacją **Noktus**. W doniesieniach dotyczących jej działalności pojawia się przydomek *Czyściciel*.",
-        "**Znane metody działania.** Według zebranych relacji posługuje się nożami i igłami zawierającymi środki paraliżujące. Wskazuje się na działania z ukrycia oraz unikanie otwartej konfrontacji.",
-        "**Wzmianka ze Straży Miejskiej.** Z dostępnych zapisów wynika, że Varek został w przeszłości zatrzymany przez sierżanta **Rendala Korra**, lecz zwolniono go z powodu niewystarczających dowodów. Nie należy przedstawiać wysuwanych wobec niego oskarżeń jako prawomocnego wyroku."
+        "### **Dane z rejestru.** \nVarek Czysty jest człowiekiem powiązanym z organizacją **Noktus**. W doniesieniach dotyczących jej działalności pojawia się przydomek *Czyściciel*.",
+        "### **Znane metody działania.** \nWedług zebranych relacji posługuje się nożami i igłami zawierającymi środki paraliżujące. Wskazuje się na działania z ukrycia oraz unikanie otwartej konfrontacji.",
+        "### **Wzmianka ze Straży Miejskiej.** \nZ dostępnych zapisów wynika, że Varek został w przeszłości zatrzymany przez sierżanta **Rendala Korra**, lecz zwolniono go z powodu niewystarczających dowodów. Nie należy przedstawiać wysuwanych wobec niego oskarżeń jako prawomocnego wyroku."
       ],
       "characterGroup": "polswiatek",
+      "portrait": "assets/images/portraits/varek-czysty-e70c90cfd73f8b70.webp",
       "related": [],
       "rumors": [
         "W półświatku przypisuje mu się udział w brutalnych zleceniach Noktusa. Wiele z tych relacji nie zostało potwierdzonych."
-      ],
-      "portrait": "assets/images/portraits/varek-czysty-e70c90cfd73f8b70.webp"
+      ]
     },
     {
       "id": "dorian-flinch",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "cd9ae588-8e35-47b7-9595-cd8518ae9ad5",
-    "entryId": "matthew-corven"
+    "requestId": "c89db3c3-f469-451e-a4c1-9f74c4d72308",
+    "entryId": "varek-czysty"
   }
 }
