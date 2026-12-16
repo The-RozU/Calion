@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.121",
+  "version": "0.0.122",
   "entries": [
     {
       "id": "miasto-calion",
@@ -704,18 +704,18 @@
       "tag": "Straż Miejska Calionu",
       "teaser": "Porucznik Straży Więziennej, odpowiedzialny za więzienie, cele i nadzór przesłuchań w Calionie.",
       "body": [
-        "**Dane ze służby.** Renar Orek jest bestioludem o lisich cechach. Pełni funkcję porucznika Straży Więziennej Calionu. Dowodzi oddziałem odpowiedzialnym za teren więzienia, cele oraz nadzór przesłuchań i konwojów.",
-        "**Sposób pełnienia obowiązków.** W raportach służbowych opisuje się go jako dowódcę rzadko przebywającego przy biurku. Znaczną część zadań powierza podwładnym, sam zaś prowadzi obserwację terenu więzienia i jego okolic. Według dostępnych świadectw reaguje szybko w sytuacjach zagrożenia.",
-        "**Kontakty służbowe.** Renar pozostaje pod zwierzchnictwem **Leoryka Thalborna**, który przyjął go do straży. W ramach służby współpracuje z pozostałymi dowódcami miejskich oddziałów."
+        "### **Dane ze służby.** \nRenar Orek jest bestioludem o lisich cechach. Pełni funkcję porucznika Straży Więziennej Calionu. Dowodzi oddziałem odpowiedzialnym za teren więzienia, cele oraz nadzór przesłuchań i konwojów.",
+        "### **Sposób pełnienia obowiązków.** \nW raportach służbowych opisuje się go jako dowódcę rzadko przebywającego przy biurku. Znaczną część zadań powierza podwładnym, sam zaś prowadzi obserwację terenu więzienia i jego okolic. Według dostępnych świadectw reaguje szybko w sytuacjach zagrożenia.",
+        "### **Kontakty służbowe.** \nRenar pozostaje pod zwierzchnictwem **Leoryka Thalborna**, który przyjął go do straży. W ramach służby współpracuje z pozostałymi dowódcami miejskich oddziałów."
       ],
       "characterGroup": "straz",
+      "portrait": "assets/images/portraits/renar-orek-505e65b3ac44aa9d.webp",
       "related": [
         "straz-miejska"
       ],
       "rumors": [
         "Wśród strażników powtarza się powiedzenie, że Renar nie chodzi na patrol, lecz po prostu pojawia się tam, gdzie jest potrzebny."
-      ],
-      "portrait": "assets/images/portraits/renar-orek-505e65b3ac44aa9d.webp"
+      ]
     },
     {
       "id": "rendal-korr",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "7dcea12f-33a6-4fe6-a69a-1113bfbffe17",
-    "entryId": "thane-runehart"
+    "requestId": "eafb6838-5210-41db-a675-7608c5a1819d",
+    "entryId": "renar-orek"
   }
 }
