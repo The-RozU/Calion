@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.122",
+  "version": "0.0.123",
   "entries": [
     {
       "id": "miasto-calion",
@@ -725,15 +725,15 @@
       "tag": "Straż Miejska Calionu",
       "teaser": "Sierżant Straży Miejskiej, znany z surowego podejścia do egzekwowania prawa.",
       "body": [
-        "**Dane ze służby.** Rendal Korr jest sierżantem Straży Miejskiej Calionu, podległym porucznikowi **Harlowi Davenowi**. Wcześniej służył na północnych rubieżach, gdzie brał udział w ochronie traktów przed bandami.",
-        "**Charakterystyka służbowa.** Sierżant znany jest z rygorystycznego traktowania przestępstw oraz stanowczego egzekwowania rozkazów. Jego sposób prowadzenia patroli i przesłuchań budzi zastrzeżenia części strażników.",
-        "**Sprawa Vareka Czystego.** W zapisach dotyczących wcześniejszego zatrzymania Vareka pojawia się nazwisko Korra. Podejrzanego zwolniono decyzją przełożonych z powodu niedostatecznych dowodów. Wydarzenie to stało się przyczyną napięć między sierżantem a Harl Davenem."
+        "### **Dane ze służby.** \nRendal Korr jest sierżantem Straży Miejskiej Calionu, podległym porucznikowi **Harlowi Davenowi**. Wcześniej służył na północnych rubieżach, gdzie brał udział w ochronie traktów przed bandami.",
+        "### **Charakterystyka służbowa.** \nSierżant znany jest z rygorystycznego traktowania przestępstw oraz stanowczego egzekwowania rozkazów. Jego sposób prowadzenia patroli i przesłuchań budzi zastrzeżenia części strażników.",
+        "### **Sprawa Vareka Czystego.** \nW zapisach dotyczących wcześniejszego zatrzymania Vareka pojawia się nazwisko Korra. Podejrzanego zwolniono decyzją przełożonych z powodu niedostatecznych dowodów. Wydarzenie to stało się przyczyną napięć między sierżantem a Harl Davenem."
       ],
       "characterGroup": "straz",
+      "portrait": "assets/images/portraits/rendal-korr-d78b252728b94312.webp",
       "related": [
         "straz-miejska"
-      ],
-      "portrait": "assets/images/portraits/rendal-korr-d78b252728b94312.webp"
+      ]
     },
     {
       "id": "matthew-corven",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "eafb6838-5210-41db-a675-7608c5a1819d",
-    "entryId": "renar-orek"
+    "requestId": "4e1d45d7-82b6-4c36-bd27-76e8572f3c26",
+    "entryId": "rendal-korr"
   }
 }
