@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.103",
+  "version": "0.0.104",
   "entries": [
     {
       "id": "miasto-calion",
@@ -785,7 +785,9 @@
         "**Ustalenia dotyczące przeszłości.** Według skąpych materiałów, jakie dotarły do Gildii, w dzieciństwie przebywał jako niewolnik w kopalni kryształów niedaleko **Durnhollow**.",
         "**Stan akt.** Dalszy przebieg jego losów jest niedostatecznie udokumentowany. Kartoteka wymaga uzupełnienia na podstawie wiarygodnych relacji."
       ],
-      "characterGroup": "polswiatek"
+      "characterGroup": "polswiatek",
+      "related": [],
+      "portrait": "assets/images/portraits/dorian-flinch-ad08468eab93a3b8.webp"
     },
     {
       "id": "lusianne-aerinvale",
@@ -810,7 +812,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "b23ea9c2-b7a0-4d56-b9c6-6b06dd60cd85",
-    "entryId": "varek-czysty"
+    "requestId": "6b53bea3-24e4-4b97-8bee-ae965b9c1ad0",
+    "entryId": "dorian-flinch"
   }
 }
