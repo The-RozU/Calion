@@ -1,0 +1,34 @@
+.tavern-actions{display:flex;flex-wrap:wrap;gap:12px}
+#index-open,#index-close{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:44px;padding:10px 16px;border:1px solid #ba8c56;border-radius:3px;
+  background:#190e08e6;color:#ffe4b6;font:600 16px Georgia,serif;cursor:pointer
+}
+#index-open svg,#index-results svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:#e5b46d}
+#world-index{
+  width:min(580px,94vw);max-width:94vw;max-height:88vh;max-height:88dvh;
+  margin:auto;padding:clamp(16px,4vw,28px);color:#ffeac7;background:linear-gradient(130deg,#392113,#170e09);
+  border:1px solid #bb8b51;box-shadow:inset 0 0 0 5px #1c100a,inset 0 0 0 6px #865832,0 18px 60px #000b
+}
+#world-index[open]{display:flex;flex-direction:column}
+#world-index::backdrop{background:#090502c9}
+body:has(#world-index[open]){overflow:hidden}
+#world-index header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#index-title{margin:0;color:inherit;font:normal clamp(23px,6vw,32px) Georgia,serif}
+#index-close{width:44px}
+#index-query{flex:none;padding:13px;width:100%;font:17px Georgia,serif;background:#ffedc8;color:#291707;border:1px solid #cd9554;border-radius:2px}
+#index-query::placeholder{color:#715033}
+#index-status{margin:18px 0 8px;font:600 14px Georgia,serif;color:#efc586}
+#index-results{overflow:auto;overscroll-behavior:contain}
+#index-results a{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;padding:14px 6px;border-top:1px solid #81583499;font:18px Georgia,serif;color:#fff0d6;overflow-wrap:anywhere;text-decoration:none}
+#index-results small{color:#e6bc89;font-size:13px}
+#index-results a:is(:hover,:focus-visible),#index-open:hover,#index-close:hover{background:#62341b}
+#world-index :focus-visible,#index-open:focus-visible{outline:2px solid #ffc16a;outline-offset:-2px}
+@media(max-width:700px){
+  .tavern-home .tavern-hero{height:auto;min-height:510px;padding-bottom:58px}
+  .tavern-actions{flex-direction:column;align-items:stretch;max-width:330px}
+  .tavern-actions .tavern-cta{padding:12px 6px;gap:7px}
+  #index-results a{grid-template-columns:24px 1fr;gap:4px 10px;padding:9px 5px}
+  #index-results svg{grid-row:span 2}
+  #index-results small{grid-column:2}
+}

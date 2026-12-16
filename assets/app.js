@@ -132,9 +132,54 @@
     card.addEventListener("click",()=>openEntry(e));
     return card;
   }
+  const normalize=value=>value.trim().toLocaleLowerCase("pl").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"").replaceAll("ł","l").replace(/\s+/g," ");
+  const entryText=e=>normalize([e.title,e.sub,e.tag,e.teaser,...e.body,...(e.rumors||[])].join(" "));
+  const gameText=g=>normalize([g.name,g.type,g.desc,g.version].join(" "));
+  const indexDialog=$("#world-index"),query=$("#index-query"),results=$("#index-results");
+  const labels={swiat:"Atlas",historia:"Kroniki",postacie:"Postacie",bestiariusz:"Bestiariusz",frakcje:"Frakcje",rasy:"Rasy",gry:"Gry"};
+  let catalog=[];
+  function renderIndex(){
+    const term=normalize(query.value);
+    const matches=term ? catalog.filter(item=>item.text.includes(term))
+      .sort((a,b)=>rank(a)-rank(b)) : catalog.filter(item=>["durnhollow","ralfor","wargi","wojny-run","kalon"].includes(item.id));
+    function rank(item){
+      const title=normalize(item.title);
+      return title===term?0:title.startsWith(term)?1:title.includes(term)?2:3;
+    }
+    $("#index-status").textContent=!term?"Propozycje":matches.length?"Wyniki ("+matches.length+")":"Brak wyników. Spróbuj krótszej frazy.";
+    results.replaceChildren();
+    for(const item of matches){
+      const link=document.createElement("a");
+      link.href="#/"+item.cat+"/"+encodeURIComponent(item.id);
+      link.innerHTML=icon(item.icon)+'<span></span><small></small>';
+      link.querySelector("span").textContent=item.title;
+      link.querySelector("small").textContent=labels[item.cat];
+      results.append(link);
+    }
+    results.scrollTop=0;
+  }
+  $("#index-open").addEventListener("click",()=>{
+    renderIndex();
+    indexDialog.showModal();
+    query.select();
+  });
+  $("#index-close").addEventListener("click",()=>indexDialog.close());
+  query.addEventListener("input",renderIndex);
+  query.addEventListener("keydown",event=>{
+    if(event.isComposing)return;
+    if(event.key==="Enter")results.firstElementChild?.click();
+    if(event.key==="ArrowDown"){event.preventDefault();results.firstElementChild?.focus();}
+  });
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&menu.classList.contains("open")){closeMenu();$("#menu-toggle").focus();}
+    if(event.key==="/"&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!home.hidden&&!$("dialog[open]")&&!event.target.matches("input,textarea,[contenteditable]")){
+      event.preventDefault();$("#index-open").click();
+    }
+  });
   function renderEntries(){
-    const term=search.value.trim().toLocaleLowerCase("pl");
-    const filtered=entries.filter(e=>e.cat===currentSection && !e.parent && [e.title,e.sub,e.tag,e.teaser,...e.body].join(" ").toLocaleLowerCase("pl").includes(term));
+    const term=normalize(search.value);
+    const filtered=entries.filter(e=>e.cat===currentSection && (!e.parent||term) && entryText(e).includes(term));
     $("#archive-count").hidden=currentSection==="postacie";
     if(currentSection==="historia"){renderTimeline(filtered);return;}
     const grid=$("#collection-grid");
@@ -205,8 +250,8 @@
     const dialog=$("#lore-dialog");if(!dialog.open)dialog.showModal();
   }
   function renderGames(){
-    const term=search.value.trim().toLocaleLowerCase("pl");
-    const filtered=games.filter(g=>[g.name,g.type,g.desc,g.version].join(" ").toLocaleLowerCase("pl").includes(term));
+    const term=normalize(search.value);
+    const filtered=games.filter(g=>gameText(g).includes(term));
     const library=$("#game-library");library.replaceChildren();
     for(const g of filtered){
       const card=document.createElement("article");card.className="game-card";
@@ -281,20 +326,24 @@
   }
   function router(){
     if(!contentReady)return;
-    const parts=decodeURIComponent(location.hash.replace(/^#\/?/,"")).split("/").filter(Boolean);
+    let parts;
+    try{parts=location.hash.slice(1).split("/").filter(Boolean).map(decodeURIComponent);}
+    catch{location.replace("#/");return;}
+    if(indexDialog.open)indexDialog.close();
     const route=parts[0]||"start";
     const sub=parts[1];
     const locationEntry=route==="swiat" && sub?entries.find(e=>e.cat==="swiat" && e.id===sub):null;
     if(route==="swiat" && sub && !locationEntry){location.replace("#/swiat");return;}
     $("#location-view").hidden=!locationEntry;
     const gameAvailable=route==="gry" && sub && games.some(g=>g.id===sub && g.available);
-    const valid=route==="start"||Boolean(sections[route]);
+    const valid=route==="start"||Object.hasOwn(sections,route);
     if(!valid){location.hash="#/";return;}
     home.hidden=route!=="start";collection.hidden=route==="start"||Boolean(gameAvailable)||Boolean(locationEntry);player.hidden=!gameAvailable;
+    if(!gameAvailable)$("#game-iframe").removeAttribute("src");
     if(locationEntry){renderLocation(locationEntry);}
     else if(gameAvailable){launchGame(sub);document.title=games.find(g=>g.id===sub).name+" | Calion";}
     else{
-      const frame=$("#game-iframe");if(frame.hasAttribute("src"))frame.removeAttribute("src");
+
       if(route!=="start"){loadCollection(route);document.title=sections[route].kicker.split("/")[0].trim()+" | Calion";}
       else document.title="Karczma Calionu | Kroniki świata";
     }
@@ -303,6 +352,25 @@
     if(mapDialog.open)mapDialog.close();
     setActiveNav(route);closeMenu();window.scrollTo(0,0);
     if(locationEntry)$("#location-title").focus({preventScroll:true});
+    const target=sub&&entries.find(e=>e.cat===route&&e.id===sub);
+    if(!target||locationEntry)return;
+    document.title=target.title+" | Calion";
+    if(route==="historia"){
+      selectHistory(target.id,true);
+      $("#history-timeline").scrollIntoView();
+    }else{
+      openEntry(target);
+    }
+  }
+  // Closing a linked record leaves the underlying collection in place.
+  for(const dialog of [$("#lore-dialog"),$("#character-sheet-dialog")]){
+    dialog?.addEventListener("close",()=>{
+      if(!dialog.open&&location.hash.startsWith("#/"+currentSection+"/")&&
+         ["postacie","bestiariusz","frakcje","rasy"].includes(currentSection)&&!$("dialog[open]")){
+        history.replaceState(null,"","#/"+currentSection);
+        document.title=sections[currentSection].kicker.split("/")[0].trim()+" | Calion";
+      }
+    });
   }
   $("#map-expand").addEventListener("click",()=>mapDialog.showModal());
   $("#map-close").addEventListener("click",()=>mapDialog.close());
@@ -329,6 +397,10 @@
       const data=await response.json();
       if(data.schemaVersion!==1||!Array.isArray(data.entries)||!data.entries.every(e=>e&&typeof e.id==='string'&&typeof e.title==='string'&&Array.isArray(e.body)))throw new Error('invalid content');
       entries=data.entries;contentReady=true;
+      const icons={swiat:"i-map",historia:"i-book",postacie:"i-crown",frakcje:"i-shield",bestiariusz:"i-skull",rasy:"i-book"};
+      catalog=entries.map(e=>({id:e.id,title:e.title,cat:e.cat,icon:icons[e.cat],text:entryText(e)}))
+        .concat(games.filter(g=>g.available).map(g=>({id:g.id,title:g.name,cat:"gry",icon:g.icon,text:gameText(g)})));
+      $("#index-open").disabled=false;
       if(/^0\.0\.[0-9]+$/.test(data.version))document.querySelectorAll('[data-content-version]').forEach(el=>{el.textContent=el.textContent.replace(/0\.0\.[0-9]+/g,data.version);});
       router();
     }catch{error.hidden=false;}

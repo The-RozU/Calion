@@ -17,9 +17,10 @@
   <script src="./assets/portraits.js?v=0.0.82" defer></script>
   <script src="./assets/rich-text.js?v=0.0.82" defer></script>
   <script src="./assets/character-sheet.js?v=0.0.82" defer></script>
-  <script src="./assets/app.js?v=0.0.82" defer></script>
+  <script src="./assets/app.js?v=0.0.83" defer></script>
   <script src="./assets/calion-auth.js?v=0.0.82" defer></script>
   <script src="./assets/game-hub.js?v=0.0.82" defer></script>
+  <link rel="stylesheet" href="./assets/indeks.css?v=0.0.83">
 </head>
 <body class="tavern-theme">
 <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -70,7 +71,13 @@
       <h1 id="hero-title">CALION</h1>
       <div class="tavern-rule" aria-hidden="true"><span>✥</span></div>
       <p>Przy stole Poszukiwaczy każdy ma historię. Jedne zapisano w kronikach, inne dopiero czekają na odkrycie.</p>
+      <div class="tavern-actions">
       <a class="tavern-cta" href="#/swiat"><svg aria-hidden="true"><use href="#i-book"/></svg> Otwórz księgę świata <span aria-hidden="true">→</span></a>
+      <button type="button" id="index-open" aria-haspopup="dialog" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        Szukaj w Calionie
+      </button>
+      </div>
     </div>
     <div class="tavern-hero-caption"><span aria-hidden="true">✥</span> POD ZNAKIEM MIECZA · GILDIA POSZUKIWACZY</div>
   </section>
@@ -102,7 +109,7 @@
           <span class="tavern-pin tavern-pin-steel" aria-hidden="true"></span>
           <div class="tavern-note-sheet">
             <small>NOTATKA Z PODRÓŻY</small>
-            <strong>Durnhollow</strong>
+            <strong><a href="#/swiat/durnhollow">Durnhollow ↗</a></strong>
             <p>3–5 dni pieszo z Calionu, jeśli pogoda sprzyja.</p>
           </div>
         </div>
@@ -118,7 +125,7 @@
 
   <section class="tavern-chronicles" aria-labelledby="chronicle-title">
     <div class="tavern-section-divider">
-      <span>II / ZAPISKI Z KARCMY</span><h2 id="chronicle-title">Historie przy ogniu</h2><span class="tavern-ornament" aria-hidden="true">✥</span>
+      <span>II / ZAPISKI Z KARCZMY</span><h2 id="chronicle-title">Historie przy ogniu</h2><span class="tavern-ornament" aria-hidden="true">✥</span>
     </div>
     <div class="tavern-chronicle-cards">
       <article class="tavern-scroll tavern-scroll-ralfor">
@@ -128,7 +135,7 @@
           <span class="tavern-scroll-overline">Z kronik Calionu</span>
           <h3>Ralfor</h3>
           <p>Stary krasnolud i mistrz kowalski. Jego kuźnia współpracuje z Gildią Poszukiwaczy, a wykonana tam broń ma własną renomę.</p>
-          <a href="#/postacie">Poznaj postacie <span aria-hidden="true">→</span></a>
+          <a href="#/postacie/ralfor">Poznaj Ralfora <span aria-hidden="true">→</span></a>
         </div>
       </article>
       <article class="tavern-scroll tavern-scroll-warg">
@@ -138,7 +145,7 @@
           <span class="tavern-scroll-overline">Z kart bestiariusza</span>
           <h3>Wargi Elderonu</h3>
           <p>W lasach północy łatwo zgubić szlak. Jeszcze łatwiej zapomnieć, że nie każda leśna ścieżka jest bezpieczna.</p>
-          <a href="#/bestiariusz">Przeglądaj bestiariusz <span aria-hidden="true">→</span></a>
+          <a href="#/bestiariusz/wargi">Czytaj o wargach <span aria-hidden="true">→</span></a>
         </div>
       </article>
     </div>
@@ -162,7 +169,7 @@
 </div>
 <section id="collection-view" class="inner-page" hidden aria-live="polite">
     <div class="inner-hero"><span id="collection-eyebrow" class="eyebrow"></span><h1 id="collection-title"></h1><p id="collection-desc"></p></div>
-    <div class="collection-toolbar"><label class="search-field"><span aria-hidden="true">⌕</span><input id="archive-search" type="search" placeholder="Szukaj w archiwum..." autocomplete="off"></label><span id="archive-count" class="archive-count"></span></div>
+    <div class="collection-toolbar"><label class="search-field"><span aria-hidden="true">⌕</span><input aria-label="Szukaj w tym dziale" id="archive-search" type="search" placeholder="Szukaj w archiwum..." autocomplete="off"></label><span id="archive-count" class="archive-count"></span></div>
     <section id="history-timeline" class="history-timeline" hidden aria-label="Oś czasu Calionu">
       <div class="history-board">
       <div id="history-navigation" class="history-navigation"><p>Wybierz wydarzenie na osi.<small>Przesuwaj oś, by poznać dalsze dzieje. Odstępy między punktami są umowne.</small></p><div class="history-controls"><button id="history-prev" type="button" aria-label="Poprzednie wydarzenie">←</button><span id="history-position" aria-live="polite"></span><button id="history-next" type="button" aria-label="Następne wydarzenie">→</button></div></div>
@@ -226,6 +233,14 @@
 <dialog id="map-dialog" class="map-dialog" aria-label="Powiększona mapa okolic Calionu">
   <div class="map-dialog-toolbar"><strong>OKOLICE CALIONU</strong><button id="map-close" type="button">✕ Zamknij</button></div>
   <div class="map-dialog-scroll"><img src="./assets/images/mapa-przypieta.webp" width="1536" height="1024" alt="Powiększona, szczegółowa mapa okolic Calionu"></div>
+</dialog>
+<dialog id="world-index" aria-labelledby="index-title">
+  <header><h2 id="index-title">Indeks Calionu</h2>
+    <button type="button" id="index-close" aria-label="Zamknij wyszukiwarkę">✕</button>
+  </header>
+  <input type="search" id="index-query" placeholder="Np. Durnhollow, Ralfor, Kalon…" aria-label="Szukaj we wszystkich działach" autocomplete="off" autofocus>
+  <p role="status" id="index-status"></p>
+  <div id="index-results"></div>
 </dialog>
 <dialog id="lore-dialog" class="lore-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><span id="dialog-tag" class="eyebrow"></span><button id="dialog-close" aria-label="Zamknij opis" type="button">✕</button></div><h2 id="dialog-title"></h2><p id="dialog-subtitle" class="dialog-subtitle"></p><div id="dialog-body" class="dialog-body"></div><div class="dialog-bottom"><span>✦ Z KRONIK CALIONU</span><button type="button" id="dialog-close-bottom" class="button button-outline">ZAMKNIJ ZWÓJ</button></div></dialog>
 <dialog id="calion-account-dialog" class="calion-account-dialog" aria-labelledby="calion-auth-title">
