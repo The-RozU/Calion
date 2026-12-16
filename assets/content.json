@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.108",
+  "version": "0.0.109",
   "entries": [
     {
       "id": "miasto-calion",
@@ -797,9 +797,9 @@
       "tag": "Mieszkańcy",
       "teaser": "Lusianne „Lusia” Aerinvale, elfka i zielarka związana ze szpitalem Calionu.",
       "body": [
-        "**Dane z rejestru.** Lusianne Aerinvale, zwana *Lusią*, jest elfką zajmującą się zielarstwem i przygotowywaniem medykamentów. Początkowo handlowała własnymi mieszankami ziołowymi, później podjęła stałą pracę w **szpitalu Calionu**.",
-        "**Działalność w mieście.** W szpitalu pomaga przy sporządzaniu mikstur i opatrywaniu rannych. Odnotowano również jej pomoc mieszkańcom portu. Wśród sprzedawanych przez nią preparatów szczególną popularność zdobyła mieszanka łagodząca dolegliwości po nadmiernym piciu.",
-        "**Ustalenia urzędowe.** Według informacji Straży Portowej mieszanka została sprawdzona, a Lusianne otrzymała zgodę na sprzedaż preparatu z warsztatu przy szpitalu oraz przez upoważnionych pośredników. Dokładne miejsce jej pochodzenia pozostaje w miejskich aktach nieustalone."
+        "**Dane z rejestru.** \nLusianne Aerinvale, zwana *Lusią*, jest elfką zajmującą się zielarstwem i przygotowywaniem medykamentów. Początkowo handlowała własnymi mieszankami ziołowymi, później podjęła stałą pracę w **szpitalu Calionu**.",
+        "**Działalność w mieście.** \nW szpitalu pomaga przy sporządzaniu mikstur i opatrywaniu rannych. Odnotowano również jej pomoc mieszkańcom portu. Wśród sprzedawanych przez nią preparatów szczególną popularność zdobyła mieszanka łagodząca dolegliwości po nadmiernym piciu.",
+        "**Ustalenia urzędowe.** \nWedług informacji Straży Portowej mieszanka została sprawdzona, a Lusianne otrzymała zgodę na sprzedaż preparatu z warsztatu przy szpitalu oraz przez upoważnionych pośredników. Dokładne miejsce jej pochodzenia pozostaje w miejskich aktach nieustalone."
       ],
       "characterGroup": "mieszkancy",
       "portrait": "assets/images/portraits/lusianne-aerinvale-bb8b621691a19a19.webp",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "0b4fe76b-6cfe-4f7f-8fb8-32547cd0b474",
-    "entryId": "kanarek"
+    "requestId": "3aa3b4c2-340f-41ac-bd31-f1fdc31eed02",
+    "entryId": "lusianne-aerinvale"
   }
 }
