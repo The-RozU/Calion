@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.96",
+  "version": "0.0.97",
   "entries": [
     {
       "id": "miasto-calion",
@@ -651,7 +651,8 @@
       "characterGroup": "polswiatek",
       "related": [
         "daren-velk"
-      ]
+      ],
+      "portrait": "assets/images/portraits/kanarek-ba67dcdcb7b5c982.webp"
     },
     {
       "id": "kael-dravos",
@@ -801,7 +802,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "f86a75af-cabe-457b-857d-f27dfc134de9",
-    "entryId": "olshia-thornclaw"
+    "requestId": "fd8b3e59-276a-45ed-9cd7-c34a25e3ac33",
+    "entryId": "kanarek"
   }
 }
