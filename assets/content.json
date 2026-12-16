@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.97",
+  "version": "0.0.98",
   "entries": [
     {
       "id": "miasto-calion",
@@ -664,11 +664,13 @@
       "body": [
         "**Dane z rejestru.** Kael Dravos, znany jako *Razor*, stoi na czele drużyny najemników o nazwie **Impostorzy**. W dostępnych zapisach grupa wymieniana jest wśród największych drużyn najemniczych."
       ],
+      "characterGroup": "najemnicy",
+      "related": [],
       "rumors": [
         "Niektórzy łączą Kaela Dravosa z dawną legendą o **Niebieskim Wilku**. Charakter tego powiązania pozostaje niejasny.",
         "Według krążących opowieści w pobliżu Razora bywa widywana zjawa wilka. Doniesień tych nie potwierdzono."
       ],
-      "characterGroup": "najemnicy"
+      "portrait": "assets/images/portraits/kael-dravos-072deb65d7bf417e.webp"
     },
     {
       "id": "thane-runehart",
@@ -802,7 +804,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "fd8b3e59-276a-45ed-9cd7-c34a25e3ac33",
-    "entryId": "kanarek"
+    "requestId": "174d40d6-5c96-48fd-92fa-282d1ba82201",
+    "entryId": "kael-dravos"
   }
 }
