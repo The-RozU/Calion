@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.115",
+  "version": "0.0.116",
   "entries": [
     {
       "id": "miasto-calion",
@@ -329,17 +329,17 @@
       "tag": "Straż Miejska Calionu",
       "teaser": "Sierżant Straży Portowej, prowadzący działania terenowe i śledztwa w Calionie.",
       "body": [
-        "**Pełniona funkcja.** Loran Dask jest sierżantem Straży Miejskiej Calionu, przydzielonym do służby w porcie. Podlega porucznikowi **Geranowi Vossowi**.",
-        "**Zakres służby.** Prowadzi działania terenowe i śledztwa na obszarze portu. Sporządzone raporty przekazuje dowódcy.",
-        "**Odnotowany udział.** Jego nazwisko pojawia się także w materiałach dotyczących śledztwa w sprawie Noktusa, prowadzonego z udziałem Darena Velka i Thane'a Runeharta."
+        "### **Pełniona funkcja.** \nLoran Dask jest sierżantem Straży Miejskiej Calionu, przydzielonym do służby w porcie. Podlega porucznikowi **Geranowi Vossowi**.",
+        "### **Zakres służby.** \nProwadzi działania terenowe i śledztwa na obszarze portu. Sporządzone raporty przekazuje dowódcy.",
+        "### **Odnotowany udział.** \nJego nazwisko pojawia się także w materiałach dotyczących śledztwa w sprawie Noktusa, prowadzonego z udziałem Darena Velka i Thane'a Runeharta."
       ],
       "characterGroup": "straz",
+      "portrait": "assets/images/portraits/loran-dask-45c2ca729cab1678.webp",
       "related": [
         "daren-velk",
         "geran-voss",
         "straz-miejska"
-      ],
-      "portrait": "assets/images/portraits/loran-dask-45c2ca729cab1678.webp"
+      ]
     },
     {
       "id": "lokar",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "f15b4c77-eda1-4040-b3f5-4652c1662a24",
-    "entryId": "geran-voss"
+    "requestId": "c860bb19-5348-4240-99ad-c71cb9c97028",
+    "entryId": "loran-dask"
   }
 }
