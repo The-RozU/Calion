@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.95",
+  "version": "0.0.96",
   "entries": [
     {
       "id": "miasto-calion",
@@ -627,14 +627,14 @@
         "**Dane z rejestru.** Olshia Thornclaw należy do bestioludzi o kocich cechach. W znanych opisach figuruje jako złodziejka. Brakuje szczegółowego zapisu jej działalności."
       ],
       "characterGroup": "polswiatek",
+      "portrait": "assets/images/portraits/olshia-thornclaw-f9372c30f72276ba.webp",
       "related": [
         "bestioludzie",
         "daren-velk"
       ],
       "rumors": [
         "W mieście opowiada się, że Olshia zdobywa żywność kradzieżą, aby pomagać osieroconym dzieciom z portu."
-      ],
-      "portrait": "assets/images/portraits/olshia-thornclaw-22ac04c8a79cf6f6.webp"
+      ]
     },
     {
       "id": "kanarek",
@@ -801,7 +801,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "5f8b8853-3d0e-46f7-a92d-5ea1b6c76151",
+    "requestId": "f86a75af-cabe-457b-857d-f27dfc134de9",
     "entryId": "olshia-thornclaw"
   }
 }
