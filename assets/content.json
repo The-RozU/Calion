@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.119",
+  "version": "0.0.120",
   "entries": [
     {
       "id": "miasto-calion",
@@ -662,15 +662,15 @@
       "tag": "Postacie Calionu",
       "teaser": "Kael Dravos, zwany Razorem, dowodzi najemniczą drużyną Impostorzy.",
       "body": [
-        "**Dane z rejestru.** Kael Dravos, znany jako *Razor*, stoi na czele drużyny najemników o nazwie **Impostorzy**. W dostępnych zapisach grupa wymieniana jest wśród największych drużyn najemniczych."
+        "### **Dane z rejestru.** \nKael Dravos, znany jako *Razor*, stoi na czele drużyny najemników o nazwie **Impostorzy**. W dostępnych zapisach grupa wymieniana jest wśród największych drużyn najemniczych."
       ],
       "characterGroup": "najemnicy",
+      "portrait": "assets/images/portraits/kael-dravos-072deb65d7bf417e.webp",
       "related": [],
       "rumors": [
         "Niektórzy łączą Kaela Dravosa z dawną legendą o **Niebieskim Wilku**. Charakter tego powiązania pozostaje niejasny.",
         "Według krążących opowieści w pobliżu Razora bywa widywana zjawa wilka. Doniesień tych nie potwierdzono."
-      ],
-      "portrait": "assets/images/portraits/kael-dravos-072deb65d7bf417e.webp"
+      ]
     },
     {
       "id": "thane-runehart",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "bcb4cb3f-c986-4f62-b292-091862c315f8",
-    "entryId": "kanarek"
+    "requestId": "057e9f5c-4153-4e72-af23-a07b7b9b287e",
+    "entryId": "kael-dravos"
   }
 }
