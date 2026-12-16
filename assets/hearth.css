@@ -1,0 +1,22 @@
+.tavern-hero-art{overflow:hidden;pointer-events:none}
+.tavern-hero-art canvas{position:absolute}
+.tavern-hero-art[data-time=night]{background-color:#191e35;background-blend-mode:soft-light}
+.tavern-hero-art[data-time=day]::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 48% 35%,#fff0c52b,transparent 50%);
+}
+.hearth-controls{position:absolute;z-index:4;right:24px;top:22px;display:flex;gap:6px}
+.hearth-controls button{
+  padding:0 13px;min-height:44px;background:#1a0c06e8;color:#ffe4b6;
+  font:15px Georgia,serif;border:1px solid #ad7947;border-radius:3px;
+  box-shadow:inset 0 0 0 2px #311b0d,0 2px 6px #0007;cursor:pointer
+}
+.hearth-controls button:hover{background:#562d15}
+.hearth-controls button:focus-visible{outline:2px solid #ffd583;outline-offset:3px}
+@media(max-width:760px){
+  .tavern-home .tavern-hero-art{background-position:96% center}
+  .hearth-controls{top:12px;right:12px}
+  .hearth-controls button{font-size:14px;padding-inline:9px}
+  .tavern-home .tavern-hero:after{background:linear-gradient(90deg,#110804e8,#14080491 68%,#13080342),linear-gradient(0deg,#0d0605b0,transparent 40%)}
+  .tavern-home .tavern-hero-copy p{color:#ffebcd;text-shadow:0 1px 3px #000,0 0 9px #000}
+}
