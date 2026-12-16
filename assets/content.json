@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.99",
+  "version": "0.0.100",
   "entries": [
     {
       "id": "miasto-calion",
@@ -709,12 +709,13 @@
         "**Kontakty służbowe.** Renar pozostaje pod zwierzchnictwem **Leoryka Thalborna**, który przyjął go do straży. W ramach służby współpracuje z pozostałymi dowódcami miejskich oddziałów."
       ],
       "characterGroup": "straz",
+      "related": [
+        "straz-miejska"
+      ],
       "rumors": [
         "Wśród strażników powtarza się powiedzenie, że Renar nie chodzi na patrol, lecz po prostu pojawia się tam, gdzie jest potrzebny."
       ],
-      "related": [
-        "straz-miejska"
-      ]
+      "portrait": "assets/images/portraits/renar-orek-505e65b3ac44aa9d.webp"
     },
     {
       "id": "rendal-korr",
@@ -805,7 +806,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "7e72ffbf-db45-4815-9d2e-3e80a8304fd7",
-    "entryId": "thane-runehart"
+    "requestId": "8d8edb48-9654-4ea9-ac85-d0fe554d804a",
+    "entryId": "renar-orek"
   }
 }
