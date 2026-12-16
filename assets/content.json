@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.101",
+  "version": "0.0.102",
   "entries": [
     {
       "id": "miasto-calion",
@@ -751,7 +751,8 @@
       "related": [
         "thane-runehart",
         "the-boss"
-      ]
+      ],
+      "portrait": "assets/images/portraits/matthew-corven-9208db23c501925c.webp"
     },
     {
       "id": "varek-czysty",
@@ -807,7 +808,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "eb0fd9a3-2848-4067-911d-bffcf0f659b2",
-    "entryId": "rendal-korr"
+    "requestId": "630f442c-5d89-4f84-bb80-cc0b8d54a940",
+    "entryId": "matthew-corven"
   }
 }
