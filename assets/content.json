@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.123",
+  "version": "0.0.124",
   "entries": [
     {
       "id": "miasto-calion",
@@ -743,16 +743,16 @@
       "tag": "Najemnicy",
       "teaser": "Matthew Corven, zwany Awisem, stoi na czele najemniczej drużyny The Boss.",
       "body": [
-        "**Tożsamość.** Matthew Corven, znany również jako *Awis*, jest człowiekiem pochodzącym z **Dravencji**. W dostępnych zapisach figuruje jako założyciel i dowódca drużyny **The Boss**.",
-        "**Przebieg służby.** Przed podjęciem działalności najemniczej służył w garnizonie Dravencji. Po odejściu z wojska zajął się organizowaniem wypraw i zleceń, gromadząc wokół siebie przyszłych członków drużyny.",
-        "**Odnotowane powiązania.** Wśród osób należących do The Boss wymieniany jest **Thane Runehart**. Corven występuje w dokumentach jako osoba odpowiadająca za prowadzenie drużyny i koordynację jej działań."
+        "### **Tożsamość.** \nMatthew Corven, znany również jako *Awis*, jest człowiekiem pochodzącym z **Dravencji**. W dostępnych zapisach figuruje jako założyciel i dowódca drużyny **The Boss**.",
+        "### **Przebieg służby.** \nPrzed podjęciem działalności najemniczej służył w garnizonie Dravencji. Po odejściu z wojska zajął się organizowaniem wypraw i zleceń, gromadząc wokół siebie przyszłych członków drużyny.",
+        "### **Odnotowane powiązania.** \nWśród osób należących do The Boss wymieniany jest **Thane Runehart**. Corven występuje w dokumentach jako osoba odpowiadająca za prowadzenie drużyny i koordynację jej działań."
       ],
       "characterGroup": "najemnicy",
+      "portrait": "assets/images/portraits/matthew-corven-9208db23c501925c.webp",
       "related": [
         "thane-runehart",
         "the-boss"
-      ],
-      "portrait": "assets/images/portraits/matthew-corven-9208db23c501925c.webp"
+      ]
     },
     {
       "id": "varek-czysty",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "4e1d45d7-82b6-4c36-bd27-76e8572f3c26",
-    "entryId": "rendal-korr"
+    "requestId": "cd9ae588-8e35-47b7-9595-cd8518ae9ad5",
+    "entryId": "matthew-corven"
   }
 }
