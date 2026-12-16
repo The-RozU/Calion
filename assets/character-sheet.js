@@ -96,10 +96,9 @@
       </header>
       <div class="cs-content">
         <div class="cs-identity">
-          <figure class="cs-portrait">
+          <figure class="cs-portrait" hidden>
             <img id="cs-image" hidden alt="">
-            <div id="cs-no-image" class="cs-no-image" hidden><span aria-hidden="true">✥</span>PORTRET NIEZACHOWANY</div>
-            <figcaption>WIZERUNEK / AKTA OSOBOWE</figcaption>
+            <figcaption>Z ARCHIWUM GILDII</figcaption>
           </figure>
           <section class="cs-biographic" aria-label="Tożsamość">
             <span class="cs-section-no">I / INFORMACJE ZE SPISÓW</span>
@@ -150,11 +149,11 @@
     $("#cs-name").textContent=entry.title;
     $("#cs-subtitle").textContent=entry.sub||"";
     $("#cs-summary").textContent=entry.teaser||"Zapis z kronik Calionu.";
-    const img=$("#cs-image"),placeholder=$("#cs-no-image"),portrait=window.CalionPortraits.source(entry);
+    const img=$("#cs-image"),frame=$(".cs-portrait"),portrait=window.CalionPortraits.source(entry);
     img.classList.toggle("custom-portrait",Boolean(entry.portrait));
     img.hidden=!portrait;
-    placeholder.hidden=!!portrait;
-    img.onerror=()=>{img.hidden=true;placeholder.hidden=false;};
+    frame.hidden=!portrait;
+    img.onerror=()=>{img.hidden=true;frame.hidden=true;};
     if(portrait){img.src=portrait;img.alt="Portret: "+entry.title;}
     else{img.removeAttribute("src");img.alt="";}
     const facts=$("#cs-facts");facts.replaceChildren();

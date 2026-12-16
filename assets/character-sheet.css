@@ -20,7 +20,7 @@
 .cs-header{
   display:flex;justify-content:space-between;align-items:flex-start;gap:20px;
   padding:clamp(24px,3.4vw,45px) clamp(24px,4vw,53px) clamp(19px,2.6vw,29px);
-  background:linear-gradient(133deg,#152c26 0%,#253a2e 52%,#1b2822 100%);
+  background:linear-gradient(100deg,#190e07fa,#34190ccc),url("./images/drewno-bezszwowe.webp") center/600px;
   border-bottom:5px double #bc8d56;color:#f5e5c7;
 }
 .cs-eyebrow{display:block;margin:0 0 13px;color:#cdb18a;font:bold 11px/1.5 Georgia,serif;letter-spacing:.2em}
@@ -31,23 +31,17 @@
 .cs-header p{margin:9px 0 0;color:#e2bf89;font:italic clamp(17px,1.8vw,23px)/1.45 Georgia,serif}
 .cs-close{
   flex:0 0 46px;display:grid;place-items:center;width:46px;height:46px;padding:0;
-  border:1px solid #bd9460;background:#10241e;color:#efdeb8;font:normal 23px Georgia,serif;cursor:pointer;
+  border:1px solid #bd9460;background:#4a2515;color:#efdeb8;font:normal 23px Georgia,serif;cursor:pointer;
 }
-.cs-close:hover,.cs-close-footer:hover{background:#375647}
+.cs-close:hover,.cs-close-footer:hover{background:#793a20}
 .cs-close:focus-visible,.cs-close-footer:focus-visible{outline:3px solid #f8d99d;outline-offset:3px}
 .cs-content{padding:clamp(20px,3vw,43px) clamp(20px,3.9vw,51px) 35px}
 .cs-identity{display:grid;grid-template-columns:minmax(220px,.78fr) minmax(0,1.32fr);align-items:start;gap:clamp(24px,3.5vw,44px)}
 .cs-portrait{
-  position:relative;margin:0;padding:9px 9px 0;background:#28392e;border:1px solid #997044;
+  position:relative;margin:0;padding:9px 9px 0;background:#342016;border:1px solid #997044;
   outline:1px solid #d7b47c;outline-offset:-5px;box-shadow:4px 7px 0 #81603b3b;
 }
-.cs-portrait img,.cs-no-image{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;background:#19271f}
-.cs-no-image{
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
-  gap:10px;color:#dfc6a0;background:radial-gradient(circle at 45% 40%,#365243,#17251e 78%);
-  font:italic 14px/1.4 Georgia,serif;text-align:center;
-}
-.cs-no-image span{font:normal 90px Georgia,serif;opacity:.75}
+.cs-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;background:#19271f}
 .cs-portrait figcaption{
   padding:12px 3px;text-align:center;font:bold 10px Georgia,serif;letter-spacing:.15em;color:#e9cb9b;
 }
@@ -86,17 +80,17 @@
 .cs-sidebar ul{list-style:none;margin:0;padding:0}
 .cs-sidebar li{padding:12px 0;border-top:1px solid #b193684b}
 .cs-sidebar li:first-child{border-top:0;padding-top:0}
-.cs-sidebar strong{display:block;color:#243d30;font:bold 16px/1.35 Georgia,serif}
+.cs-sidebar strong{display:block;color:#623419;font:bold 16px/1.35 Georgia,serif}
 .cs-sidebar small{display:inline-block;margin-top:4px;font:italic 12px Georgia,serif;color:#795734}
 .cs-sidebar p{margin:6px 0 0;color:#4a3724;font:14px/1.55 Georgia,serif}
 .cs-footer{
   display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
   padding:19px clamp(20px,4vw,52px);border-top:4px double #947449;
-  background:#21382c;color:#e9cd9b;font:bold 11px/1.4 Georgia,serif;letter-spacing:.11em;
+  background:#301b0f;color:#e9cd9b;font:bold 11px/1.4 Georgia,serif;letter-spacing:.11em;
 }
 .cs-close-footer{
   min-height:44px;padding:10px 17px;color:#f7e6c5;border:1px solid #b58b58;
-  background:#10241e;font:15px Georgia,serif;letter-spacing:normal;cursor:pointer;
+  background:#4a2515;font:15px Georgia,serif;letter-spacing:normal;cursor:pointer;
 }
 @media(max-width:800px){
   .cs-identity{grid-template-columns:minmax(170px,.8fr) minmax(0,1.2fr);gap:20px}
@@ -114,7 +108,7 @@
   .cs-content{padding:20px 19px 28px}
   .cs-identity{display:flex;flex-direction:column;gap:25px}
   .cs-portrait{align-self:center;width:min(100%,315px);box-sizing:border-box}
-  .cs-portrait img,.cs-no-image{aspect-ratio:5/4;object-position:center 24%}
+  .cs-portrait img{aspect-ratio:5/4;object-position:center 24%}
   .cs-facts{grid-template-columns:minmax(82px,.8fr) minmax(0,1.2fr)}
   .cs-facts dt,.cs-facts dd{font-size:14px}
   .cs-summary{font-size:17px;margin-bottom:18px}
@@ -124,78 +118,6 @@
   .cs-close-footer{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.character-sheet-dialog{scroll-behavior:auto}}
-
-
-/* Spis bohaterów: osobne portretowe dossier na drewnianej tablicy. */
-.tavern-theme .inner-page.character-roster{padding-bottom:52px}
-.character-roster .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(17px,2vw,30px)}
-.tavern-theme .character-roster .entry-card.character-card-preview{
-  display:grid;grid-template-columns:minmax(130px,.78fr) minmax(0,1.22fr);
-  gap:clamp(15px,1.6vw,24px);min-height:290px;
-  padding:clamp(16px,1.7vw,25px);
-  background:linear-gradient(125deg,#f1dfb9 0%,#ead0a0 72%,#d1ad78 100%);
-  border:1px solid #af8b5d;border-radius:2px;
-  box-shadow:0 5px 0 #68422583,0 10px 18px #0005,inset 0 0 0 5px #f7e8c236;
-  text-align:left;
-}
-.character-roster .entry-card.character-card-preview::before{
-  top:9px;right:9px;left:auto;width:8px;height:8px;z-index:2;
-}
-.character-roster .character-portrait-slot{
-  position:relative;align-self:stretch;min-height:215px;
-  border:1px solid #785b37;outline:1px solid #b9945e;outline-offset:-5px;
-  background:radial-gradient(ellipse at 43% 39%,#3a5142,#14241c 80%);
-  box-shadow:inset 0 0 0 6px #11261ed0;
-}
-.character-roster .character-portrait-slot.has-portrait{overflow:hidden}
-.character-roster .character-portrait-slot img{
-  position:absolute;left:50%;top:0;transform:translateX(-50%);
-  height:155%;max-width:none;width:auto;object-fit:cover;object-position:center top;
-}
-.character-roster .character-card-ralfor .character-portrait-slot img{
-  left:0;top:0;transform:none;height:100%;width:100%;object-fit:cover;object-position:49% center;
-}
-.character-roster .character-portrait-slot>span{font-size:39px;opacity:.68}
-.character-roster .character-portrait-slot small{font-size:10px;letter-spacing:.06em;line-height:1.4}
-.character-roster .character-card-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
-.character-mini-label{font:bold 10px/1.5 Georgia,serif;letter-spacing:.09em;color:#845d38;margin-bottom:6px}
-.tavern-theme .character-roster .character-card-preview h3{
-  font:normal clamp(25px,2.6vw,38px)/1.15 Georgia,serif;
-  color:#382618;margin:0 0 5px;overflow-wrap:anywhere;
-}
-.tavern-theme .character-roster .character-card-preview .entry-subtitle{
-  font:italic 15px/1.5 Georgia,serif;color:#705133;margin:0 0 15px;
-}
-.tavern-theme .character-roster .character-card-preview p{
-  margin:0 0 15px;font:15px/1.57 Georgia,serif;color:#49331e;
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;
-}
-.tavern-theme .character-roster .character-card-preview .entry-more{
-  width:100%;margin-top:auto;padding:11px 0 0;
-  border-top:1px solid #a78356;font:bold 11px/1.6 Georgia,serif;
-  letter-spacing:.05em;color:#264c3b;
-}
-.tavern-theme .character-roster .character-card-preview:hover{
-  transform:translateY(-3px);
-  box-shadow:0 7px 0 #68422583,0 13px 23px #0006,inset 0 0 0 5px #f7e8c236;
-}
-@media(max-width:950px){.character-roster .collection-grid{grid-template-columns:1fr}}
-@media(max-width:560px){
-  .character-roster .collection-grid{gap:19px}
-  .tavern-theme .character-roster .entry-card.character-card-preview{
-    grid-template-columns:minmax(105px,.82fr) minmax(0,1.18fr);
-    gap:13px;padding:15px 12px;min-height:232px;
-  }
-  .character-roster .character-portrait-slot{min-height:185px}
-  .tavern-theme .character-roster .character-card-preview h3{font-size:clamp(23px,6vw,29px)}
-  .tavern-theme .character-roster .character-card-preview .entry-subtitle{font-size:13px;margin-bottom:9px}
-  .tavern-theme .character-roster .character-card-preview p{font-size:13px;line-height:1.42;-webkit-line-clamp:5;margin:0 0 9px}
-  .tavern-theme .character-roster .character-card-preview .entry-more{font-size:10px}
-  .character-mini-label{font-size:9px}
-}
-@media(prefers-reduced-motion:reduce){
-  .tavern-theme .character-roster .character-card-preview:hover{transform:none}
-}
 
 
 /* Dyskretny znak archiwum i układ przypominający pozbierane raporty. */
@@ -299,287 +221,104 @@
 }
 
 
-/* v0.0.64 • Zwięzłe szyldy rozdziałów, bez opisów i liczników. */
-/* Filtry są czytelne, ale zamiast zwykłych przycisków przypominają zakładki księgi. */
-.character-filter-bar[hidden]{display:none!important}
-.character-roster .character-filter-bar{
-  margin:24px 0 32px;
-  padding:18px 20px 0;
-  border:1px solid rgba(137,99,58,.78);
-  border-bottom:2px solid #825735;
-  border-radius:3px 3px 1px 1px;
-  background:
-    radial-gradient(ellipse at 15% 10%,#fff2d9aa,transparent 55%),
-    linear-gradient(165deg,#f3dfbbf2,#dabc8cf0);
-  box-shadow:0 7px 16px #1709045e,inset 0 0 20px #8b602328;
-}
-.character-filter-heading{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:6px 15px;
-  margin:0 0 16px;
-}
-.character-filter-heading span{
-  color:#53371e;
-  font:bold 11px/1.55 Georgia,serif;
-  letter-spacing:.14em;
-}
-.character-filter-heading small{
-  color:#674b31;
-  font:italic 14px/1.4 Georgia,serif;
-}
-.character-filter-list{
-  display:flex;
-  align-items:end;
-  flex-wrap:wrap;
-  gap:7px;
-  margin:0;
-  padding:0;
-  border-bottom:1px solid #997144;
-}
-.character-filter{
-  position:relative;
-  top:1px;
-  flex:0 0 auto;
-  display:inline-flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:11px;
-  min-height:46px;
-  padding:11px 14px;
-  border:1px solid #a77d4d;
-  border-bottom:1px solid #997144;
-  border-radius:7px 7px 0 0;
-  color:#51361e;
-  background:linear-gradient(#f9eacc,#e1c394);
-  font:600 14px/1.25 Georgia,serif;
-  white-space:nowrap;
-  box-shadow:inset 0 2px #fff4daab;
-  cursor:pointer;
-  transition:background .16s ease,color .16s ease;
-}
-.character-filter:hover{
-  color:#2a392a;
-  background:#fff0d3;
-}
-.character-filter[aria-pressed="true"]{
-  z-index:1;
-  color:#f7e5c3;
-  border-color:#bb9563;
-  border-bottom-color:#243b2f;
-  background:linear-gradient(155deg,#3a5845,#1c3228);
-  box-shadow:inset 0 1px 0 #c4a06a65;
-}
-.character-filter:focus-visible{
-  z-index:3;
-  outline:3px solid #d89841;
-  outline-offset:3px;
-}
-.character-filter-hint{
-  display:none;
-  color:#6b4b2c;
-  font:italic 12px/1.5 Georgia,serif;
-}
-.character-roster .collection-grid{display:block;min-width:0}
-.character-group{margin:0 0 33px}
-.character-group-header{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  max-width:100%;
-  margin:0 0 18px;
-  padding:0;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  box-shadow:none;
-  text-align:center;
-}
-.character-group-header .character-group-fancy-title{
-  display:inline-block;
-  max-width:100%;
-  margin:0;
-  padding:9px clamp(15px,2.5vw,26px) 11px;
-  border:0;
-  border-radius:2px;
-  color:#f8e7c7;
-  background:linear-gradient(145deg,rgba(29,17,11,.83),rgba(43,24,15,.76));
-  box-shadow:0 3px 9px rgba(15,7,3,.3);
-  font:normal clamp(24px,2.7vw,36px)/1.2 Georgia,serif;
-  text-shadow:0 2px 4px rgba(10,5,2,.75);
-  overflow-wrap:break-word;
-}
-.character-group-fancy-title::before,
-.character-group-fancy-title::after{
-  content:"–";
-  display:inline;
-  margin:0 .38em;
-  color:#d8b17d;
-}
-.character-group-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:clamp(17px,2vw,30px);
-}
-@media(max-width:950px){
-  .character-group-grid{grid-template-columns:1fr}
-}
-@media(max-width:650px){
-  .character-roster .character-filter-bar{
-    margin:20px -4px 24px;
-    padding:14px 12px 0;
-  }
-  .character-filter-heading{margin-bottom:12px}
-  .character-filter-heading span{font-size:10px;letter-spacing:.09em}
-  .character-filter-heading small{font-size:13px}
-  .character-filter-list{
-    flex-wrap:nowrap;
-    overflow-x:auto;
-    overscroll-behavior-inline:contain;
-    -webkit-overflow-scrolling:touch;
-    scrollbar-width:thin;
-    gap:6px;
-    padding:0 2px 7px;
-  }
-  .character-filter{
-    flex:0 0 auto;
-    min-height:46px;
-    padding:11px 12px;
-    font-size:13px;
-  }
-  .character-filter-hint{
-    display:block;
-    margin:9px 0 10px;
-  }
-  .character-group-header{margin-bottom:16px;padding:0}
-  .character-group-header .character-group-fancy-title{
-    padding:8px 12px 9px;
-    font-size:clamp(22px,6.4vw,28px);
-  }
-  .character-group-grid{gap:18px}
-  .character-group{margin-bottom:32px}
-}
-@media(prefers-reduced-motion:reduce){
-  .character-filter{transition:none}
-}
-
-/* Licznik wyników jest niewidoczny wyłącznie w dziale Postacie. */
-#archive-count[hidden]{display:none!important}
-
-/* Portrety dopasowane w panelu: zachowaj wybrany kadr. */
-.character-roster .character-card-custom-portrait .character-portrait-slot img{left:0;top:0;transform:none;width:100%;height:100%;object-fit:cover;object-position:center}
-.cs-portrait img.custom-portrait{aspect-ratio:4/5;object-position:center}
-
-
-/* v0.0.78 • Portrety: jednakowy kadr 4:5 i czytelne wizerunki w katalogu.
-   Panel redaktora eksportuje WebP 640×800, więc to samo 4:5 nie przycina kadru. */
-.character-roster .character-portrait-empty{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:13px;
-  overflow:hidden;
-  color:#e5c799;
-  background:
-    radial-gradient(circle at 51% 43%,rgba(93,112,85,.24),transparent 56%),
-    linear-gradient(145deg,#263b31,#13291f 72%,#101f1a);
-}
-.character-roster .character-portrait-empty .character-portrait-monogram{
-  display:grid;
-  place-items:center;
-  width:clamp(52px,6vw,78px);
-  aspect-ratio:1;
-  border:1px solid #b99560a6;
-  border-radius:50%;
-  color:#dfc18e;
-  background:radial-gradient(circle at 30% 24%,#4e5e47,#1d372a 73%);
-  box-shadow:inset 0 0 0 4px #c9a7731d,0 3px 8px #0004;
-  font:normal clamp(22px,2.3vw,32px)/1 Georgia,serif;
-  letter-spacing:.025em;
-  opacity:1;
-}
-.character-roster .character-portrait-empty small{
-  max-width:115px;
-  color:#d8bc92;
-  font:bold 10px/1.45 Georgia,serif;
-  letter-spacing:.08em;
-  text-align:center;
-}
-@media(min-width:701px){
-  .tavern-theme .character-roster .character-group-grid > .entry-card.character-card-preview{
-    grid-template-columns:clamp(124px,11.6vw,156px) minmax(0,1fr);
-    align-items:center;
-    gap:clamp(16px,1.7vw,25px);
-    min-height:244px;
-    padding:clamp(17px,1.65vw,23px);
-  }
-  .tavern-theme .character-roster .character-group-grid .character-portrait-slot{
-    box-sizing:border-box;
-    position:relative;
-    justify-self:start;
-    align-self:center;
-    width:100%;
-    height:auto;
-    min-height:0;
-    aspect-ratio:4/5;
-    padding:11px 7px;
-    border:1px solid #795635;
-    outline:1px solid #c6a16c;
-    outline-offset:-5px;
-    box-shadow:0 4px 0 #6d502d56,0 8px 15px #2a190b38,inset 0 0 0 4px #caa37123;
-  }
-  .tavern-theme .character-roster .character-group-grid .character-portrait-slot.has-portrait{
-    padding:0;
-    overflow:hidden;
-    background:#1c3025;
-  }
-  .tavern-theme .character-roster .character-group-grid .character-portrait-slot.has-portrait img{
-    display:block;
-    position:absolute;
-    top:6px;
-    right:6px;
-    bottom:6px;
-    left:6px;
-    width:calc(100% - 12px);
-    height:calc(100% - 12px);
-    max-width:none;
-    transform:none;
-    object-fit:cover;
-    object-position:center 22%;
-  }
-  .tavern-theme .character-roster .character-group-grid .character-card-custom-portrait .character-portrait-slot.has-portrait img{
-    object-position:center;
-  }
-  .tavern-theme .character-roster .character-group-grid .character-card-ralfor .character-portrait-slot.has-portrait img{
-    object-position:center;
-  }
-  .tavern-theme .character-roster .character-group-grid .character-card-copy{
-    align-self:stretch;
-    justify-content:center;
-  }
-  .tavern-theme .character-roster .character-group-grid .character-card-preview p{
-    -webkit-line-clamp:3;
-    margin-bottom:13px;
-  }
-  .tavern-theme .character-roster .character-group-grid .character-portrait-empty .character-portrait-monogram{
-    width:min(72px,61%);
-  }
-}
-@media(max-width:700px){
-  .character-roster .character-portrait-empty .character-portrait-monogram{
-    width:clamp(46px,12vw,66px);
-    font-size:clamp(20px,5vw,27px);
-  }
-  .character-roster .character-portrait-empty small{
-    max-width:90px;
-    font-size:9px;
-  }
-}
 /* W większym dossier portrait nie powinien zabierać połowy szerokości. */
 @media(min-width:900px){
   .cs-identity{grid-template-columns:minmax(0,270px) minmax(0,1fr)}
   .cs-portrait{max-width:270px}
+}
+.cs-portrait[hidden] + .cs-biographic{grid-column:1/-1}
+.cs-portrait img.custom-portrait{aspect-ratio:4/5;object-position:center}
+#archive-count[hidden],.character-filter-bar[hidden]{display:none!important}
+
+/* Księga postaci */
+.tavern-theme .inner-page.character-roster{padding:clamp(6px,1vw,18px) 0 42px}
+.character-roster .inner-hero{
+  max-width:none;padding:clamp(22px,3vw,48px);
+  background:linear-gradient(90deg,#140a05fa,#211007c9 42%,#170b0424 88%),
+    url("./images/karczma-wnetrze.webp") center 56%/cover;
+  border:5px solid #351908;outline:1px solid #ae7541;outline-offset:-5px;
+  box-shadow:inset 0 0 35px #0e0504,0 6px 15px #0006;
+}
+.tavern-theme .character-roster .inner-hero h1{font:normal clamp(34px,4vw,60px)/1.1 Georgia,serif;letter-spacing:0}
+.tavern-theme .character-roster .inner-hero h1 em{color:#efbd76}
+.tavern-theme .character-roster .inner-hero p{max-width:440px;font:17px/1.5 Georgia,serif;color:#f5ddba;text-shadow:0 2px 3px #100701}
+.character-roster .collection-toolbar,.character-roster .character-filter-bar{
+  margin:0;padding:16px 16px 0;background:#1a0e08ed;border-inline:1px solid #815433
+}
+.character-roster .search-field{max-width:none;min-width:0;border-radius:2px;box-shadow:inset 0 2px 6px #57351733}
+.character-roster .search-field input{min-width:0;font:16px Georgia,serif}
+.character-roster .search-field input::placeholder{color:#67472d}
+.character-roster .character-filter-bar{padding-block:12px 16px;border-bottom:3px double #815433}
+.character-filter-list{display:flex;flex-wrap:wrap;gap:7px}
+.character-filter{
+  flex:1 0 auto;min-height:44px;padding:8px 14px;cursor:pointer;
+  background:linear-gradient(#412617,#2a170d);color:#f3d9ae;
+  border:1px solid #775032;font:16px Georgia,serif
+}
+.character-filter:hover{border-color:#e7ad66}
+.character-filter[aria-pressed=true]{color:#2c1609;background:linear-gradient(#ffe3ae,#d9a966);border-color:#ffc77f;box-shadow:inset 0 0 0 2px #94622e}
+.character-roster :is(.character-filter,.roster-card):focus-visible,.character-roster .search-field:focus-within{outline:2px solid #ffd484;outline-offset:3px}
+.character-roster .collection-grid{display:block}
+.character-group-header{display:flex;align-items:center;gap:16px;margin:32px 0 18px}
+.character-group-header::after,.character-group-header::before{
+  content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#dca265);box-shadow:0 1px #180a04
+}
+.character-group-header::after{transform:scaleX(-1)}
+.character-group-fancy-title{margin:0;color:#ffe1ad;font:normal clamp(24px,2.2vw,34px)/1.2 Georgia,serif;text-shadow:0 2px 4px #000}
+.character-group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,455px),1fr));gap:20px}
+.roster-card{
+  --wax:#8d3523;
+  display:grid;grid-template-columns:clamp(110px,10vw,148px) minmax(0,1fr);
+  grid-template-rows:auto auto 1fr auto;column-gap:20px;align-items:start;
+  width:100%;min-width:0;padding:20px;cursor:pointer;text-align:left;
+  color:#381f10;border:1px solid #ae7f48;border-radius:2px;
+  background:radial-gradient(ellipse at 38% 30%,#fff1cf8c,transparent 70%),
+    repeating-linear-gradient(86deg,#9c61210a 0 1px,transparent 1px 5px),
+    linear-gradient(120deg,#dbb783,#f1d8a8 50%,#e0bd85);
+  box-shadow:inset 0 0 0 5px #ffe4ab66,inset 0 0 0 6px #95623077,inset 0 0 24px #74422445,0 4px 0 #634021,0 9px 16px #0007;
+}
+.roster-card[data-group=straz]{--wax:#355067}
+.roster-card[data-group=polswiatek]{--wax:#563448}
+.roster-card[data-group=mieszkancy]{--wax:#385845}
+.roster-card[data-group=rzemieslnicy]{--wax:#874921}
+.roster-art{
+  grid-row:1/5;align-self:center;position:relative;width:100%;aspect-ratio:4/5;
+  background:#28150b;padding:5px;border:1px solid #734726;box-shadow:0 3px 6px #46220d66;
+  outline:1px solid #c99754;outline-offset:-4px
+}
+.roster-art img{width:100%;height:100%;object-fit:cover;display:block}
+.roster-seal{
+  display:grid;place-items:center;
+  background:linear-gradient(#30170b99,#140904ca),url("./images/drewno-bezszwowe.webp") center/410px
+}
+.roster-seal::before,.roster-seal::after{content:"✦";position:absolute;top:7%;color:#e6b679;font:13px Georgia,serif}
+.roster-seal::after{top:auto;bottom:7%}
+.roster-seal span{
+  width:72%;aspect-ratio:1;display:grid;place-items:center;
+  font:normal clamp(22px,2.2vw,34px) Georgia,serif;color:#ffdc9b;text-shadow:1px 2px #170805;
+  background:linear-gradient(145deg,#fff2,transparent 40%,#0007),var(--wax);
+  border-radius:50%;border:3px double #dbaf6d;box-shadow:0 0 0 4px var(--wax),0 5px 8px #000b,inset 0 1px 7px #0008
+}
+.roster-name,.roster-role,.roster-read,.roster-card p{grid-column:2;overflow-wrap:anywhere}
+.roster-name{font:normal clamp(24px,2vw,32px)/1.12 Georgia,serif}
+.roster-role{font:italic 16px/1.35 Georgia,serif;color:#74371b;margin-top:4px}
+.roster-card p{margin:10px 0 13px;font:16px/1.45 Georgia,serif;color:#48301e;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.roster-read{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #91633577;padding-top:9px;color:#693019;font:bold 14px Georgia,serif}
+.roster-card:hover .roster-read{color:#8f260b;text-decoration:underline}
+@media(max-width:680px){
+  .character-roster .inner-hero{background-image:linear-gradient(90deg,#190b05ef,#18090388),url("./images/karczma-wnetrze.webp");padding:18px}
+  .tavern-theme .character-roster .inner-hero p{font-size:15px}
+  .character-roster .collection-toolbar,.character-roster .character-filter-bar{padding-inline:10px}
+  .character-filter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .character-filter{padding:6px 2px;font-size:15px}
+  .character-filter:last-child:nth-child(odd){grid-column:1/-1}
+  .character-group-grid{gap:15px}
+  .roster-card{grid-template-columns:clamp(67px,21vw,100px) minmax(0,1fr);gap:0 13px;padding:16px}
+  .roster-art{grid-row:1/3}
+  .roster-name{align-self:end;font-size:clamp(20px,5.6vw,26px)}
+  .roster-role{font-size:15px}
+  .roster-card p,.roster-read{grid-column:1/-1}
+  .roster-card p{font-size:15px;margin-top:13px}
+  .roster-seal span{font-size:17px}
+  .roster-seal::before,.roster-seal::after{font-size:9px}
 }

@@ -3,7 +3,7 @@
   const sections={
     swiat:{kicker:"ATLAS CALIONU / ODKRYWAJ",title:"Świat i <em>krainy.</em>",desc:"Od gwarnego portu Calionu po chłodne góry Durnhollow. Poznaj miejsca, do których prowadzą szlaki i te, których nie pokazuje żadna mapa."},
     historia:{kicker:"ZAPISKI KRONIKARZY / OŚ CZASU",title:"Kroniki <em>historii.</em>",desc:"Wojny, rozejmy, dawne tajemnice i wydarzenia, które ukształtowały Calion. Prześledź drogę od Wielkiej Wojny z Demonami do obecnej ery."},
-    postacie:{kicker:"BIOGRAFIE / ZNANI I NIEZNANI",title:"Postacie <em>Calionu.</em>",desc:"Poznaj postacie, których losy splatają się na ulicach miasta, przy gildyjnych stołach i na szlakach Calionu."},
+    postacie:{kicker:"KSIĘGA POSZUKIWACZY",title:"Postacie <em>Calionu</em>",desc:"Od stołów Gildii po zaułki portu. Poznaj tych, którzy tworzą historię miasta."},
     bestiariusz:{kicker:"ZAGROŻENIA / BESTIARIUSZ",title:"Cienie i <em>stworzenia.</em>",desc:"Dzikie zwierzęta, potwory i niepokojące osobliwości, jakie można napotkać poza miejskimi murami."},
     frakcje:{kicker:"WŁADZA / GILDIE / TAJEMNICE",title:"Frakcje i <em>organizacje.</em>",desc:"Kto strzeże miasta, kto szuka przygód, a kto działa w cieniu? Poznaj siły kształtujące oblicze królestwa."},
     rasy:{kicker:"LUDY ŚWIATA / KOMPENDIUM",title:"Rasy i <em>ludy.</em>",desc:"Calion zamieszkują przedstawiciele różnych ludów, których historie splatają się na ulicach miast i szlakach przygód."},
@@ -101,32 +101,33 @@
   function createArchiveCard(e){
     if(e.cat==="swiat")return createLocationCard(e);
     const card=document.createElement("button");
-    card.type="button";card.className="entry-card";
-    card.innerHTML='<span class="entry-tag">'+escapeHTML(e.tag)+'</span><h3>'+escapeHTML(e.title)+'</h3><span class="entry-subtitle">'+escapeHTML(e.sub)+'</span><p>'+escapeHTML(e.teaser)+'</p><span class="entry-more">OTWÓRZ KRONIKĘ '+icon("i-arrow")+'</span>';
+    card.type="button";
     if(e.cat==="postacie"){
-      card.classList.add("character-card-preview");
+      card.className="roster-card";
+      card.dataset.group=characterGroup(e);
+      card.innerHTML='<span class="roster-art" aria-hidden="true"></span>'+
+        '<span class="roster-name"></span><span class="roster-role"></span>'+
+        '<p></p><span class="roster-read">Otwórz kartę '+icon("i-arrow")+'</span>';
+      card.querySelector(".roster-name").textContent=e.title;
+      card.querySelector(".roster-role").textContent=e.sub;
+      const art=card.querySelector(".roster-art");
       const portrait=window.CalionPortraits.source(e);
-      if(e.portrait)card.classList.add("character-card-custom-portrait");
-      if(e.id==="ralfor")card.classList.add("character-card-ralfor");
-      const initials=e.title.trim().split(/\s+/).slice(0,2).map(word=>word.charAt(0)).join("").toLocaleUpperCase("pl")||"✥";
-      const emptyPortrait='<span class="character-portrait-slot character-portrait-empty" aria-hidden="true"><span class="character-portrait-monogram">'+escapeHTML(initials)+'</span><small>WIZERUNEK NIEZNANY</small></span>';
-      const portraitBox=portrait?'<span class="character-portrait-slot has-portrait" aria-hidden="true"><img src="'+escapeHTML(portrait)+'" alt="" loading="lazy" decoding="async"></span>':emptyPortrait;
-      card.innerHTML=portraitBox+'<div class="character-card-copy"><span class="character-mini-label">Z REJESTRU GILDII</span><h3>'+escapeHTML(e.title)+'</h3><span class="entry-subtitle">'+escapeHTML(e.sub)+'</span><p>'+escapeHTML(e.teaser)+'</p><span class="entry-more">CZYTAJ AKTA '+icon("i-arrow")+'</span></div>';
-    }
-    if(e.cat==="postacie"){
-      const img=card.querySelector(".character-portrait-slot.has-portrait img");
-      if(img)img.addEventListener("error",()=>{
-        const slot=img.parentElement;
-        if(!slot)return;
-        slot.classList.remove("has-portrait");
-        slot.classList.add("character-portrait-empty");
-        const initials=e.title.trim().split(/\s+/).slice(0,2).map(word=>word.charAt(0)).join("").toLocaleUpperCase("pl")||"✥";
-        const mark=document.createElement("span");
-        mark.className="character-portrait-monogram";mark.textContent=initials;
-        const note=document.createElement("small");
-        note.textContent="WIZERUNEK NIEZNANY";
-        slot.replaceChildren(mark,note);
-      },{once:true});
+      function showSeal(){
+        art.classList.add("roster-seal");
+        const seal=document.createElement("span");
+        seal.textContent=e.title.trim().split(/\s+/).slice(0,2).map(word=>word[0]).join("").toLocaleUpperCase("pl");
+        art.replaceChildren(seal);
+      }
+      if(portrait){
+        const img=document.createElement("img");
+        img.alt="";img.loading="lazy";img.decoding="async";
+        img.addEventListener("error",showSeal,{once:true});
+        img.src=portrait;
+        art.append(img);
+      }else showSeal();
+    }else{
+      card.className="entry-card";
+      card.innerHTML='<span class="entry-tag">'+escapeHTML(e.tag)+'</span><h3>'+escapeHTML(e.title)+'</h3><span class="entry-subtitle">'+escapeHTML(e.sub)+'</span><p></p><span class="entry-more">OTWÓRZ KRONIKĘ '+icon("i-arrow")+'</span>';
     }
     const teaser=card.querySelector("p");teaser.replaceChildren();window.CalionRichText.inline(teaser,e.teaser,true);
     card.addEventListener("click",()=>openEntry(e));
@@ -285,7 +286,7 @@
     selectedCharacterGroup="wszystkie";
     renderCharacterFilters();
     worldMapPanel.hidden=section!=="swiat";
-    search.placeholder=section==="gry"?"Szukaj gier...":"Szukaj w archiwum...";
+    search.placeholder=section==="gry"?"Szukaj gier...":section==="postacie"?"Szukaj po imieniu, roli lub opisie…":"Szukaj w archiwum...";
     $("#archive-count").hidden=section==="postacie";
     $("#game-library").hidden=section!=="gry";
     $("#calion-leaderboards").hidden=section!=="gry";
