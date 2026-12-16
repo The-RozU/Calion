@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.109",
+  "version": "0.0.110",
   "entries": [
     {
       "id": "miasto-calion",
@@ -272,17 +272,17 @@
       "tag": "Wojsko i porządek",
       "teaser": "Dowódca Straży Miejskiej Calionu, odpowiedzialny za bezpieczeństwo miasta i jego murów.",
       "body": [
-        "**Pełniona funkcja.** Leoryk Thalborn stoi na czele Straży Miejskiej Calionu, liczącej w przybliżeniu sześciuset żołnierzy regularnych, rezerwowych i elitarnych.",
-        "**Podległość służbowa.** Formalnie odpowiada przed królem **Arthelem IV**. W codziennych sprawach bezpieczeństwa miasta to do niego należą najważniejsze decyzje.",
-        "**Uwagi służbowe.** Z uwagi na wiek nie bierze już udziału w patrolach. Według posiadanych informacji zna z imienia wielu służących pod jego rozkazami."
+        "### **Pełniona funkcja.** \nLeoryk Thalborn stoi na czele Straży Miejskiej Calionu, liczącej w przybliżeniu sześciuset żołnierzy regularnych, rezerwowych i elitarnych.",
+        "### **Podległość służbowa.** \nFormalnie odpowiada przed królem **Arthelem IV**. W codziennych sprawach bezpieczeństwa miasta to do niego należą najważniejsze decyzje.",
+        "### **Uwagi służbowe.** \nZ uwagi na wiek nie bierze już udziału w patrolach. Według posiadanych informacji zna z imienia wielu służących pod jego rozkazami."
       ],
       "characterGroup": "straz",
+      "portrait": "assets/images/portraits/leoryk-0744c94de673e484.webp",
       "related": [
         "daren-velk",
         "geran-voss",
         "straz-miejska"
-      ],
-      "portrait": "assets/images/portraits/leoryk-0744c94de673e484.webp"
+      ]
     },
     {
       "id": "elmera-valen",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "3aa3b4c2-340f-41ac-bd31-f1fdc31eed02",
-    "entryId": "lusianne-aerinvale"
+    "requestId": "1ee4760c-131b-4fbd-be95-6722c52d8f32",
+    "entryId": "leoryk"
   }
 }
