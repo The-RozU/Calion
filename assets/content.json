@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.114",
+  "version": "0.0.115",
   "entries": [
     {
       "id": "miasto-calion",
@@ -309,17 +309,17 @@
       "tag": "Straż Miejska Calionu",
       "teaser": "Porucznik Straży Portowej odpowiedzialny za nabrzeża, magazyny i targ morski.",
       "body": [
-        "**Pełniona funkcja.** Geran Voss dowodzi Strażą Portową Calionu. Podlega mu około stu pięćdziesięciu strażników.",
-        "**Zakres służby.** Oddział patroluje port, magazyny i targ morski oraz przeciwdziała przemytowi i kradzieżom towarów. Przy kontroli transportów potworów i klejnotów współpracuje z Gildią Poszukiwaczy. Zapewnia także bezpieczeństwo podczas świąt i festiwali na nabrzeżu.",
-        "**Podlegli oficerowie.** Wśród strażników pod jego dowództwem znajduje się sierżant **Loran Dask**."
+        "### **Pełniona funkcja.** \nGeran Voss dowodzi Strażą Portową Calionu. Podlega mu około stu pięćdziesięciu strażników.",
+        "### **Zakres służby.** \nOddział patroluje port, magazyny i targ morski oraz przeciwdziała przemytowi i kradzieżom towarów. Przy kontroli transportów potworów i klejnotów współpracuje z Gildią Poszukiwaczy. Zapewnia także bezpieczeństwo podczas świąt i festiwali na nabrzeżu.",
+        "**Podlegli oficerowie.** \nWśród strażników pod jego dowództwem znajduje się sierżant **Loran Dask**."
       ],
       "characterGroup": "straz",
+      "portrait": "assets/images/portraits/geran-voss-dde398d392b3d9f9.webp",
       "related": [
         "leoryk",
         "loran-dask",
         "straz-miejska"
-      ],
-      "portrait": "assets/images/portraits/geran-voss-dde398d392b3d9f9.webp"
+      ]
     },
     {
       "id": "loran-dask",
@@ -813,7 +813,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "04627fda-c58b-4ab0-a862-a63d1107bed3",
-    "entryId": "ralfor"
+    "requestId": "f15b4c77-eda1-4040-b3f5-4652c1662a24",
+    "entryId": "geran-voss"
   }
 }
