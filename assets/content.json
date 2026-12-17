@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.127",
+  "version": "0.0.128",
   "entries": [
     {
       "id": "miasto-calion",
@@ -124,7 +124,8 @@
       ],
       "map": "calion",
       "related": [
-        "daren-velk"
+        "daren-velk",
+        "puste-maski"
       ]
     },
     {
@@ -239,7 +240,8 @@
         "olshia-thornclaw",
         "ralfor",
         "slumsy",
-        "thane-runehart"
+        "thane-runehart",
+        "puste-maski"
       ]
     },
     {
@@ -450,7 +452,8 @@
         "loran-dask",
         "renar-orek",
         "rendal-korr",
-        "miasto-calion"
+        "miasto-calion",
+        "harl-daven"
       ]
     },
     {
@@ -725,14 +728,15 @@
       "tag": "Straż Miejska Calionu",
       "teaser": "Sierżant Straży Miejskiej, znany z surowego podejścia do egzekwowania prawa.",
       "body": [
-        "### **Dane ze służby.** \nRendal Korr jest sierżantem Straży Miejskiej Calionu, podległym porucznikowi **Harlowi Davenowi**. Wcześniej służył na północnych rubieżach, gdzie brał udział w ochronie traktów przed bandami.",
+        "### **Dane ze służby.** \nRendal Korr jest sierżantem Straży Miejskiej Calionu, podległym porucznikowi [[harl-daven|Harlowi Davenowi]]. Wcześniej służył na północnych rubieżach, gdzie brał udział w ochronie traktów przed bandami.",
         "### **Charakterystyka służbowa.** \nSierżant znany jest z rygorystycznego traktowania przestępstw oraz stanowczego egzekwowania rozkazów. Jego sposób prowadzenia patroli i przesłuchań budzi zastrzeżenia części strażników.",
-        "### **Sprawa Vareka Czystego.** \nW zapisach dotyczących wcześniejszego zatrzymania Vareka pojawia się nazwisko Korra. Podejrzanego zwolniono decyzją przełożonych z powodu niedostatecznych dowodów. Wydarzenie to stało się przyczyną napięć między sierżantem a Harl Davenem."
+        "### **Sprawa Vareka Czystego.** \nW zapisach dotyczących wcześniejszego zatrzymania Vareka pojawia się nazwisko Korra. Podejrzanego zwolniono decyzją przełożonych z powodu niedostatecznych dowodów. Wydarzenie to stało się przyczyną napięć między sierżantem a [[harl-daven|Harlem Davenem]]."
       ],
       "characterGroup": "straz",
       "portrait": "assets/images/portraits/rendal-korr-d78b252728b94312.webp",
       "related": [
-        "straz-miejska"
+        "straz-miejska",
+        "harl-daven"
       ]
     },
     {
@@ -768,7 +772,9 @@
       ],
       "characterGroup": "polswiatek",
       "portrait": "assets/images/portraits/varek-czysty-e70c90cfd73f8b70.webp",
-      "related": [],
+      "related": [
+        "harl-daven"
+      ],
       "rumors": [
         "W półświatku przypisuje mu się udział w brutalnych zleceniach Noktusa. Wiele z tych relacji nie zostało potwierdzonych."
       ]
@@ -809,6 +815,147 @@
       "rumors": [
         "Wśród mieszkańców portu Lusianne nazywana bywa *dobrym duchem portu* albo *zieloną czarownicą*.",
         "Na targu można usłyszeć, że elfka rozumie mowę drzew. Doniesień tych nie potwierdzono."
+      ]
+    },
+    {
+      "id": "harl-daven",
+      "cat": "postacie",
+      "title": "Harl Daven",
+      "sub": "Porucznik Straży Miejskiej",
+      "tag": "Straż Miejska Calionu",
+      "teaser": "Dowodzi patrolami w dzielnicy handlowo-mieszkalnej i odpowiada za obsadę bram Calionu.",
+      "body": [
+        "### **Dane ze służby.**\nHarl Daven to imię, pod którym stuletni elf figuruje w miejskich aktach. Jego oddział można rozpoznać po czerwonym pasie na ramieniu. Sam porucznik nosi łuk z runicznego dębu i zna magię roślin oraz zmysłów.",
+        "### **Spór o zatrzymanie.**\nPod jego rozkazami służy **Rendal Korr**. Kiedy zatrzymany przez sierżanta [[varek-czysty|Varek Czysty]] odzyskał wolność z braku dowodów, między oficerami doszło do sporu."
+      ],
+      "characterGroup": "straz",
+      "related": [
+        "rendal-korr",
+        "varek-czysty",
+        "straz-miejska"
+      ]
+    },
+    {
+      "id": "varen-kell",
+      "cat": "postacie",
+      "title": "Varen Kell",
+      "sub": "„Mowa” · Dowódca Pustych Masek",
+      "tag": "Puste Maski",
+      "teaser": "Bard i negocjator. Zwykle to on jako pierwszy zabiera głos i ostatni uznaje rozmowę za skończoną.",
+      "body": [
+        "### **Rola w drużynie.**\nGdy **Puste Maski** przyjmują zlecenie, warunki ustala Varen Kell. Przy ustach jego gładka maska ma delikatny połysk, jakby ktoś wciąż polerował to jedno miejsce.",
+        "### **Cztery pierścienie.**\nO zapas many w czterech pierścieniach barda dba **Selian Maro**. Mag nieraz daje już znak do odwrotu, gdy Varen wciąż próbuje wynegocjować lepsze warunki."
+      ],
+      "characterGroup": "najemnicy",
+      "related": [
+        "puste-maski",
+        "selian-maro"
+      ]
+    },
+    {
+      "id": "selian-maro",
+      "cat": "postacie",
+      "title": "Selian Maro",
+      "sub": "„Run” · Zastępca dowódcy",
+      "tag": "Puste Maski",
+      "teaser": "Mag i taktyk Pustych Masek. Zanim drużyna ruszy w teren, ma już kilka planów odwrotu.",
+      "body": [
+        "### **Dowodzenie.**\nSelian Maro, nocny elf, nie zdejmuje maski przy obcych. Kiedyś sam chciał dowodzić drużyną. Dziś **Varen Kell** powierza mu przygotowanie planu działania.",
+        "### **Gospodarowanie maną.**\nSelian często wzmacnia zaklęciami braci Haldów. Gdy do przełamania obrony wystarczy jeden zamach Garra, mag woli zachować siły na wypadek, gdyby za drzwiami czekał kolejny oddział."
+      ],
+      "characterGroup": "najemnicy",
+      "related": [
+        "puste-maski",
+        "varen-kell"
+      ]
+    },
+    {
+      "id": "borga-hald",
+      "cat": "postacie",
+      "title": "Borga Hald",
+      "sub": "„Mur” · Obrońca",
+      "tag": "Puste Maski",
+      "teaser": "Były strażnik portowy. Wgniecenie przy policzku swojej maski nosi jak medal.",
+      "body": [
+        "### **Pierwsza linia.**\nKiedy **Puste Maski** muszą wycofać się wąskim przejściem, Borga Hald zostaje w drzwiach. Ork walczy tarczą, którą potrafi zarówno osłonić rannego, jak i zepchnąć napastnika ze schodów.",
+        "### **Bracia.**\nJego brat **Garr Hald** potrzebuje miejsca na zamach. Borga robi mu je tarczą. Sam rzadko rusza w pościg, bo wtedy odsłoniłby tych, których miał chronić."
+      ],
+      "characterGroup": "najemnicy",
+      "related": [
+        "puste-maski",
+        "garr-hald"
+      ]
+    },
+    {
+      "id": "garr-hald",
+      "cat": "postacie",
+      "title": "Garr Hald",
+      "sub": "„Młot” · Wojownik",
+      "tag": "Puste Maski",
+      "teaser": "Ork z doświadczeniem wyniesionym z areny. W Pustych Maskach odpowiada za przełamywanie obrony.",
+      "body": [
+        "### **Doświadczenie z areny.**\nNa arenie Garr Hald nauczył się, jak niewiele czasu zostaje na cios, gdy przeciwnik opuści gardę. W walce najchętniej sięga po ciężki młot. Zdarza mu się też walczyć dwoma toporami.",
+        "### **Współpraca.**\nGdy **Borga Hald** wiąże przeciwnika walką, Garr uderza z boku. Jego gwałtowne wejścia bywają kłopotliwe dla zwiadowcy, którym jest **Sith Ravel**. Huk młota potrafi jednak skutecznie zagłuszyć szczęk otwieranego zamka."
+      ],
+      "characterGroup": "najemnicy",
+      "related": [
+        "puste-maski",
+        "borga-hald"
+      ]
+    },
+    {
+      "id": "sith-ravel",
+      "cat": "postacie",
+      "title": "Sith Ravel",
+      "sub": "„Cień” · Zwiadowca",
+      "tag": "Puste Maski",
+      "teaser": "Elf, łucznik i włamywacz. W obcym pomieszczeniu najpierw sprawdza, którędy można je opuścić.",
+      "body": [
+        "### **Zabezpieczenie rozmów.**\nKiedy **Varen Kell** rozmawia ze zleceniodawcą, Sith Ravel obserwuje dłonie rozmówców i pilnuje wyjść. Nosi prostą maskę bez ozdób.",
+        "### **Uzbrojenie.**\nPierwszy strzał oddaje z ukrycia. Jeśli przeciwnik zdoła do niego dobiec, Sith sięga po jednoręczny miecz, żeby zyskać kilka kroków przewagi i znów zejść z linii ataku."
+      ],
+      "characterGroup": "najemnicy",
+      "related": [
+        "puste-maski"
+      ]
+    },
+    {
+      "id": "ilan-vor",
+      "cat": "postacie",
+      "title": "Ilan Vor",
+      "sub": "„Szepty” · Tropiciel",
+      "tag": "Puste Maski",
+      "teaser": "Bestiolud o cechach rysia. W półmroku potrafi rozpoznać ślady, które umykają pozostałym Maskom.",
+      "body": [
+        "### **Rozpoznanie terenu.**\nIlan Vor wyczuwa świeżą krew, dym i smar do broni. Zanim drużyna wejdzie do budynku, **Selian Maro** często czeka na kilka słów od tropiciela. Tyle wystarczy, by zmienić plan.",
+        "### **Po służbie.**\nW wolnych chwilach Ilan rzeźbi w drewnie figurki i talizmany. Nawet wtedy siada tak, by znad kawałka drewna widzieć wejście."
+      ],
+      "characterGroup": "najemnicy",
+      "related": [
+        "puste-maski"
+      ]
+    },
+    {
+      "id": "puste-maski",
+      "cat": "frakcje",
+      "title": "Puste Maski",
+      "sub": "Drużyna najemników",
+      "tag": "Drużyny",
+      "teaser": "Sześć masek, jeden głos przy ustalaniu warunków. Gildia kieruje do nich zlecenia wymagające szczególnej dyskrecji.",
+      "body": [
+        "### **Warunki zlecenia.**\nZleceniodawca może spotkać się z drużyną, omówić zapłatę i rozejść się z najemnikami, nie poznawszy ani jednej twarzy. Ich tożsamość zna wąskie grono osób w Gildii i wśród miejskich władz.",
+        "### **Skład drużyny.**\n- **Varen Kell** — „Mowa” · Dowódca Pustych Masek\n- **Selian Maro** — „Run” · Zastępca dowódcy\n- **Borga Hald** — „Mur” · Obrońca\n- **Garr Hald** — „Młot” · Wojownik\n- **Sith Ravel** — „Cień” · Zwiadowca\n- **Ilan Vor** — „Szepty” · Tropiciel",
+        "### **List gończy.**\nDo siedziby w slumsach dotarł posłaniec z imiennym pismem w sprawie [[daren-velk|Czarnego Lisa]]. W zleceniu zastrzeżono, że poszukiwany ma wrócić żywy."
+      ],
+      "related": [
+        "varen-kell",
+        "selian-maro",
+        "borga-hald",
+        "garr-hald",
+        "sith-ravel",
+        "ilan-vor",
+        "slumsy",
+        "daren-velk"
       ]
     }
   ],
