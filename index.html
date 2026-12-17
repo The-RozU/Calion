@@ -22,8 +22,8 @@
   <script src="./assets/book.js?v=0.0.127" defer></script>
   <script defer src="./assets/living.js?v=1"></script>
   <script defer src="./assets/creator.js?v=1"></script>
+  <script src="./assets/calion-auth.js?v=0.0.88" defer></script>
   <script src="./assets/app.js?v=0.1.0" defer></script>
-  <script src="./assets/calion-auth.js?v=0.0.87" defer></script>
   <script src="./assets/game-hub.js?v=0.0.82" defer></script>
   <link rel="stylesheet" href="./assets/indeks.css?v=0.0.83">
   <link rel="stylesheet" href="./assets/hearth.css?v=1">
@@ -293,6 +293,7 @@
    </div>
    <button id="calion-auth-submit" type="submit">Zaloguj się</button>
   </form>
+  <button id="calion-forgot" type="button" class="calion-signout">Nie pamiętam hasła</button>
   <p>Możesz grać bez konta. Rejestracja jest potrzebna wyłącznie do zapisywania wyników online.</p>
  </div>
  <div id="calion-auth-member" hidden>
@@ -305,6 +306,29 @@
   </form>
   <button id="calion-auth-signout" type="button" class="calion-signout">Wyloguj się</button>
  </div>
+</dialog>
+<dialog id="calion-recovery" class="calion-account-dialog" aria-labelledby="calion-recovery-title">
+ <div class="calion-account-header"><span>♜ GILDIA GRACZY CALIONU</span><button type="button" id="calion-recovery-back">Wróć</button></div>
+ <h2 id="calion-recovery-title">Odzyskaj dostęp</h2>
+ <p id="calion-recovery-status" role="status" aria-live="polite" style="overflow-wrap:anywhere"></p>
+ <form id="calion-request" class="calion-account-form">
+  <label for="calion-request-email">Adres e-mail konta</label>
+  <input id="calion-request-email" type="email" autocomplete="email" required maxlength="254">
+  <button id="calion-send-link" type="submit">Wyślij link do zmiany hasła</button>
+  <details><summary style="cursor:pointer;padding:12px 0">Link otwiera niewłaściwą stronę?</summary>
+   <p>Poproś o nową wiadomość. Zamiast otwierać link, skopiuj go z maila i wklej tylko tutaj. Nie udostępniaj go nikomu.</p>
+   <label for="calion-mail-link">Nieużyty link z wiadomości</label>
+   <input type="text" id="calion-mail-link" autocomplete="off" spellcheck="false">
+   <button id="calion-use-link" type="button">Sprawdź link</button>
+  </details>
+ </form>
+ <form id="calion-reset" class="calion-account-form" hidden>
+  <label for="calion-new-password">Nowe hasło (min. 6 znaków)</label>
+  <input id="calion-new-password" type="password" autocomplete="new-password" minlength="6" required>
+  <label for="calion-new-again">Powtórz nowe hasło</label>
+  <input id="calion-new-again" type="password" autocomplete="new-password" minlength="6" required>
+  <button type="submit" id="calion-change-password">Zmień hasło</button>
+ </form>
 </dialog>
 </body>
 </html>

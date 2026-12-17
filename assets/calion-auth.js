@@ -22,13 +22,16 @@ function takeTokens(obj){
  save({access_token:obj.access_token,refresh_token:obj.refresh_token,
   expires_at:Date.now()+(Number(obj.expires_in)||3600)*1000});
 }
-async function authRequest(path,data,token){
+async function authRequest(path,data,token,method="POST"){
  const resp=await fetch(BASE+"/auth/v1/"+path,{
-  method:"POST",headers:{"apikey":KEY,"Content-Type":"application/json",...(token?{"Authorization":"Bearer "+token}:{})},
+  method,headers:{"apikey":KEY,"Content-Type":"application/json",...(token?{"Authorization":"Bearer "+token}:{})},
   body:data?JSON.stringify(data):"{}"
  });
  const body=await resp.json().catch(()=>({}));
- if(!resp.ok)throw Error(body.msg||body.error_description||body.message||"Usługa logowania jest niedostępna.");
+ if(!resp.ok){
+  const msg=body.msg||body.error_description||body.message||"Usługa logowania jest niedostępna.";
+  throw Object.assign(Error(/invalid login credentials/i.test(msg)?"Nieprawidłowy e-mail lub hasło. Skorzystaj z opcji „Nie pamiętam hasła”.":msg),{status:resp.status});
+ }
  return body;
 }
 async function accessToken(){
@@ -132,6 +135,100 @@ $("#calion-auth-signout")?.addEventListener("click",async()=>{
  if(token)authRequest("logout",null,token).catch(()=>{});
  account=null;save(null);notify("Wylogowano.");
 });
+// Keep password recovery separate from saved game sessions.
+const recovery=$("#calion-recovery"),requestForm=$("#calion-request"),resetForm=$("#calion-reset");
+const status=$("#calion-recovery-status"),address=$("#calion-request-email");
+const expired="Link jest nieważny lub wygasł. Poproś o nowy link.";
+let recoveryToken="",generation=0;
+function resetView(){
+ generation++;
+ recoveryToken="";
+ requestForm.reset();resetForm.reset();
+ requestForm.hidden=false;resetForm.hidden=true;
+ status.textContent="";
+}
+function showRecovery(){
+ resetView();
+ address.value=$("#calion-auth-email").value.trim();
+ if(dialog.open)dialog.close();
+ if(!recovery.open)recovery.showModal();
+}
+$("#calion-forgot").onclick=showRecovery;
+$("#calion-recovery-back").onclick=()=>{
+ recovery.close();
+ mode="login";updateUI();notify("");
+ if(!dialog.open)dialog.showModal();
+};
+recovery.addEventListener("close",resetView);
+async function acceptRecovery(token,seq){
+ if(!token)throw Error(expired);
+ const res=await fetch(BASE+"/auth/v1/user",{headers:{apikey:KEY,Authorization:"Bearer "+token},cache:"no-store"});
+ if(!res.ok)throw Error(expired);
+ const user=await res.json();
+ if(!user.email||!user.id)throw Error(expired);
+ if(seq!==generation||!recovery.open)return;
+ recoveryToken=token;
+ requestForm.hidden=true;resetForm.hidden=false;
+ status.textContent="Ustaw nowe hasło dla "+user.email;
+ $("#calion-new-password").focus();
+}
+requestForm.onsubmit=async e=>{
+ e.preventDefault();
+ const seq=++generation,send=$("#calion-send-link");
+ send.disabled=true;status.textContent="Wysyłanie prośby…";
+ try{
+  const redirect=location.origin+location.pathname;
+  await authRequest("recover?redirect_to="+encodeURIComponent(redirect),{email:address.value.trim()});
+  if(seq===generation)status.textContent="Jeśli konto istnieje, sprawdź pocztę i spam. Otwórz najnowszy link do zmiany hasła.";
+ }catch(err){
+  if(seq===generation)status.textContent=err.status===429?"Limit wysyłki. Spróbuj ponownie później.":"Nie udało się wysłać prośby. Spróbuj ponownie później.";
+ }finally{send.disabled=false;}
+};
+// A misconfigured redirect can point at localhost. Verify the original, unused
+// Supabase email link locally through the project's API, never navigate to it.
+$("#calion-use-link").onclick=async()=>{
+ const input=$("#calion-mail-link"),raw=input.value.trim(),seq=++generation;
+ input.value="";
+ try{
+  const url=new URL(raw),hash=url.searchParams.get("token");
+  if(url.origin!==BASE||url.pathname!=="/auth/v1/verify"||url.searchParams.get("type")!=="recovery"||!hash)throw Error(expired);
+  const proof=await authRequest("verify",{type:"recovery",token_hash:hash});
+  await acceptRecovery(proof.access_token,seq);
+ }catch{if(seq===generation)status.textContent=expired;}
+};
+resetForm.onsubmit=async e=>{
+ e.preventDefault();
+ const password=$("#calion-new-password").value;
+ if(password.length<6||password!==$("#calion-new-again").value){
+  status.textContent="Wpisz dwukrotnie takie samo hasło (minimum 6 znaków).";return;
+ }
+ if(!recoveryToken)return;
+ const seq=generation,saveButton=$("#calion-change-password");
+ saveButton.disabled=true;
+ try{
+  await authRequest("user",{password},recoveryToken,"PUT");
+  if(seq!==generation)return;
+  recoveryToken="";
+  account=null;save(null);form.reset();mode="login";updateUI();
+  recovery.close();dialog.showModal();
+  notify("Hasło zmienione. Zaloguj się nowym hasłem.");
+ }catch(err){
+  if(seq!==generation)return;
+  if(err.status===401||err.status===403){resetView();status.textContent=expired;}
+  else status.textContent="Nie udało się zmienić hasła. Wybierz inne, mocniejsze hasło lub poproś o nowy link.";
+ }finally{saveButton.disabled=false;}
+};
+function handleRecovery(){
+ const params=new URLSearchParams(location.hash.slice(1));
+ if(params.get("type")!=="recovery"&&params.get("error_code")!=="otp_expired")return false;
+ history.replaceState(null,"",location.pathname+location.search+"#/");
+ showRecovery();
+ status.textContent="Sprawdzanie linku…";
+ const seq=generation;
+ acceptRecovery(params.get("access_token"),seq).catch(()=>{if(seq===generation)status.textContent=expired;});
+ return true;
+}
+window.addEventListener("hashchange",handleRecovery);
 window.CalionAuth={getAccessToken:accessToken,getUser:()=>account,open:()=>dialog.showModal(),base:BASE,key:KEY};
-updateUI();void restore();
+updateUI();handleRecovery();void restore();
 })();
