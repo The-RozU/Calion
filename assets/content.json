@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.128",
+  "version": "0.0.129",
   "entries": [
     {
       "id": "miasto-calion",
@@ -35,7 +35,9 @@
       "map": "elderon",
       "related": [
         "wargi",
-        "wilki"
+        "wilki",
+        "slime",
+        "gobliny"
       ]
     },
     {
@@ -79,7 +81,11 @@
         "Las Orklag rozciąga się na północny zachód od Calionu. To gęsty, mroczny las, którego opis na mapie wspomina dawne bitwy i zapomniane mogiły orków.",
         "Mapa wskazuje ten obszar jako miejsce Cieni i jaskiń Lizardów."
       ],
-      "map": "orklag"
+      "map": "orklag",
+      "related": [
+        "cienie-orklag",
+        "lizardy"
+      ]
     },
     {
       "id": "vellan",
@@ -241,7 +247,8 @@
         "ralfor",
         "slumsy",
         "thane-runehart",
-        "puste-maski"
+        "puste-maski",
+        "noktus"
       ]
     },
     {
@@ -357,22 +364,24 @@
       "portrait": "assets/images/portraits/lokar-c5b0204ef2d4e9cf.webp",
       "related": [
         "daren-velk",
-        "orki"
+        "orki",
+        "cienie-orklag"
       ]
     },
     {
       "id": "wargi",
       "cat": "bestiariusz",
       "title": "Wargi",
-      "sub": "Groźni mieszkańcy północnych lasów",
+      "sub": "Alfy północnych lasów",
       "tag": "Leśne zagrożenia",
-      "teaser": "Jedno z zagrożeń północnych ziem, wspominane w kronikach najazdów i opowieściach o wyprawach.",
+      "teaser": "Warg potrafi oślepić zdobycz blaskiem oczu, a energię wymierzonego w niego zaklęcia obrócić na swoją korzyść.",
       "body": [
-        "Wargi należą do stworzeń, których pojawienie się na północy odnotowywano w kronikach, między innymi w okresie większych najazdów około lat 800–810.",
-        "Występują w opowieściach Poszukiwaczy o wyprawach w niebezpieczne lasy. Ten wpis jest punktem wyjścia do rozbudowy bestiariusza."
+        "### **Rozpoznanie.**\nRozmiarami dorównuje koniowi. Może kierować polowaniem całej watahy. Kroniki północy wspominają wargi przy okazji najazdów z lat 800–810.",
+        "### **Wskazówki dla wyprawy.**\nWarg pochłania energię czarów i klejnotów. Runy spokoju i srebrne ostrza osłabiają jego kontrolę nad magią. Podczas starcia obserwuj także [[wilki|wilki]] na obrzeżach polany."
       ],
       "related": [
-        "elderon"
+        "elderon",
+        "wilki"
       ]
     },
     {
@@ -380,11 +389,14 @@
       "cat": "bestiariusz",
       "title": "Gobliny",
       "sub": "Postrach strażnic i traktów",
-      "tag": "Potwory",
-      "teaser": "Ich większy atak na Strażnicę Południową został odnotowany w roku 328.",
+      "tag": "Leśne zagrożenia",
+      "teaser": "W roku 328 zaatakowały Strażnicę Południową. W Elderonie polują z zasadzki, wykorzystując sidła z kości i cierni.",
       "body": [
-        "Gobliny są obecne w historii krainy od wielu stuleci.",
-        "W roku 328 kroniki odnotowały poważny atak na Strażnicę Południową. Szczegóły ich odmian, siedlisk i zachowań będą rozwijane w kolejnych tomach bestiariusza."
+        "### **Rozpoznanie.**\nW wilgotnej gęstwinie goblin może zniknąć po kilku krokach. Łucznicy oddają po dwie lub trzy strzały, a następnie zmieniają pozycję. Szaman wspiera bandę rytuałami, watażka utrzymuje ją w posłuchu siłą.",
+        "### **Wskazówki dla wyprawy.**\nZanim ruszysz za uciekającym goblinem, sprawdź, czy między korzeniami nie rozpięto lin. Nagły hałas potrafi zdezorientować bandę."
+      ],
+      "related": [
+        "elderon"
       ]
     },
     {
@@ -393,13 +405,14 @@
       "title": "Wilki Elderonu",
       "sub": "Drapieżniki dzikiego lasu",
       "tag": "Dzika fauna",
-      "teaser": "Jedne z licznych zwierząt czyhających na nieostrożnych wędrowców w północnych lasach.",
+      "teaser": "Na sygnał przywódcy wataha rozchodzi się między drzewa. Cisza może oznaczać, że domyka już okrążenie.",
       "body": [
-        "Wilki występują w lesie Elderon i na północnych terenach Calionu.",
-        "Są częścią dzikiej fauny, obok węży, dzików i niedźwiedzi, które mogą stanowić zagrożenie podczas wypraw poza uczęszczane trakty."
+        "### **Rozpoznanie.**\nSzara lub grafitowa sierść ginie w cieniu drzew. Wilki wyczuwają strach i gniew. W północnych lasach watahę może prowadzić również [[wargi|warg]].",
+        "### **Wskazówki dla wyprawy.**\nZwykłe wilki często ustępują przed ogniem lub głośnym dźwiękiem. Bez przywódcy trudniej im skoordynować atak."
       ],
       "related": [
-        "elderon"
+        "elderon",
+        "wargi"
       ]
     },
     {
@@ -500,14 +513,20 @@
       "title": "The Boss",
       "sub": "Znana drużyna Najemników",
       "tag": "Drużyny",
-      "teaser": "Jedna z opisanych w kronikach drużyn działających w świecie Calionu.",
+      "teaser": "Najemnicy Matthew Corvena. Obok wojowników w składzie figurują między innymi kapłan, alchemik i dwóch zwiadowców.",
       "body": [
-        "Drużyna The Boss należy do znanych zespołów Najemników, których losy i relacje są rozwijane w kronikach Calionu.",
-        "Pełne biografie członków, relacje między nimi i historia siedziby stanowią osobny rozdział materiałów świata. Ten wpis zapowiada ich przyszłą prezentację w portalu."
+        "### **Zapis z rejestru.**\nNajemnicy Matthew Corvena. Obok wojowników w składzie figurują między innymi kapłan, alchemik i dwóch zwiadowców.",
+        "### **Skład drużyny.**\n- **Thane Runehart** — Szym\n- **Matthew Corven** — Szef drużyny The Boss\n- **Markus Hrodar** — „Graclaw” · Zastępca dowódcy\n- **Eryk Solven** — „Skolss” · Alchemik i kronikarz\n- **Owen Drast** — „Dziku” · Zwiadowca i kucharz\n- **Elias Crowell** — „Raven” · Zwiadowca i informator\n- **Alaric Mendrell** — „Duchowny” · Kapłan i uzdrowiciel\n- **Eddard Stann** — „Szacun” · Mag wsparcia"
       ],
       "related": [
         "thane-runehart",
-        "matthew-corven"
+        "matthew-corven",
+        "markus-hrodar",
+        "eryk-solven",
+        "owen-drast",
+        "elias-crowell",
+        "alaric-mendrell",
+        "eddard-stann"
       ]
     },
     {
@@ -516,10 +535,17 @@
       "title": "Biały Kieł Północy",
       "sub": "Drużyna Poszukiwaczy",
       "tag": "Drużyny",
-      "teaser": "Sławna grupa Poszukiwaczy związana z północnymi szlakami.",
+      "teaser": "Pięcioro Poszukiwaczy z północnych szlaków. Każde z nich ma własny sposób na przejście przez zamknięte drzwi.",
       "body": [
-        "Biały Kieł Północy to jedna ze znanych drużyn świata Calionu.",
-        "Kroniki poświęcają osobne rozdziały jej członkom i działalności. Szczegółowe sylwetki trafią do kolejnej wersji portalu."
+        "### **Zapis z rejestru.**\nPięcioro Poszukiwaczy z północnych szlaków. Każde z nich ma własny sposób na przejście przez zamknięte drzwi.",
+        "### **Skład drużyny.**\n- **Riven Wistlow** — „Riwi” · Dowódca i wojownik\n- **Thoren Jarven** — „Śliski” · Zwiadowca i tropiciel\n- **Branna Røsmir** — „Młotka” · Wojowniczka i specjalistka od pułapek\n- **Sylven Arkaelis** — „Cień z Fogspire” · Łucznik i obserwator\n- **Tamm Veln** — „Półkart” · Skryba terenowy i włamywacz"
+      ],
+      "related": [
+        "riven-wistlow",
+        "thoren-jarven",
+        "branna-rosmir",
+        "sylven-arkaelis",
+        "tamm-veln"
       ]
     },
     {
@@ -654,7 +680,8 @@
       "characterGroup": "polswiatek",
       "portrait": "assets/images/portraits/kanarek-ba67dcdcb7b5c982.webp",
       "related": [
-        "daren-velk"
+        "daren-velk",
+        "noktus"
       ]
     },
     {
@@ -773,7 +800,8 @@
       "characterGroup": "polswiatek",
       "portrait": "assets/images/portraits/varek-czysty-e70c90cfd73f8b70.webp",
       "related": [
-        "harl-daven"
+        "harl-daven",
+        "noktus"
       ],
       "rumors": [
         "W półświatku przypisuje mu się udział w brutalnych zleceniach Noktusa. Wiele z tych relacji nie zostało potwierdzonych."
@@ -793,7 +821,9 @@
       ],
       "characterGroup": "polswiatek",
       "portrait": "assets/images/portraits/dorian-flinch-ad08468eab93a3b8.webp",
-      "related": []
+      "related": [
+        "noktus"
+      ]
     },
     {
       "id": "lusianne-aerinvale",
@@ -956,6 +986,287 @@
         "ilan-vor",
         "slumsy",
         "daren-velk"
+      ]
+    },
+    {
+      "id": "cienie-orklag",
+      "cat": "bestiariusz",
+      "title": "Cienie z Lasu Orklag",
+      "sub": "Echo w Ciemności",
+      "tag": "Duchy",
+      "teaser": "Wśród dawnych mogił orków można usłyszeć głos kogoś, kogo od lat nie ma wśród żywych.",
+      "body": [
+        "### **Rozpoznanie.**\nCienie pojawiają się nocą i we mgle, szczególnie tam, gdzie korony drzew odcinają dopływ światła. Potrafią przybrać znajomą twarz i wywabić wędrowca z kręgu towarzyszy.",
+        "### **Wskazówki dla wyprawy.**\nOstrze przechodzi przez zjawę. **Lokar** odkrył, że nawet niewielki płomień rozprasza jej postać. W głębi lasu warto zachować w zapasie runiczną iskrę albo klejnot płomienia."
+      ],
+      "related": [
+        "las-orklag",
+        "lokar"
+      ]
+    },
+    {
+      "id": "lizardy",
+      "cat": "bestiariusz",
+      "title": "Lizardy",
+      "sub": "Dzieci skały i mgły",
+      "tag": "Jaskinie",
+      "teaser": "W wilgotnych korytarzach Orklagu wyczuwają kroki na kilkanaście metrów, zanim intruz dostrzeże pierwszą łuskę.",
+      "body": [
+        "### **Rozpoznanie.**\nŻyją przy podziemnych strumieniach i źródłach gorącej pary. W półmroku ich łuski zlewają się ze skałą. Niski, rezonujący pomruk może być ostatnim ostrzeżeniem przed atakiem.",
+        "### **Wskazówki dla wyprawy.**\nSilne echo i wstrząsy zakłócają wyczuwanie drgań. Ostre światło spowalnia reakcje. Po ukąszeniu albo zadrapaniu jad może wywołać drętwienie kończyny."
+      ],
+      "related": [
+        "las-orklag"
+      ]
+    },
+    {
+      "id": "slime",
+      "cat": "bestiariusz",
+      "title": "Slime z Elderonu",
+      "sub": "Żyjący szlam",
+      "tag": "Leśne zagrożenia",
+      "teaser": "Na mokrym mchu zostaje połyskliwy ślad. Zanim się nad nim pochylisz, spójrz na gałęzie.",
+      "body": [
+        "### **Rozpoznanie.**\nSlime reaguje na ciepło. Spada na ofiarę z drzewa, oblepia ją i wypluwa połknięte wcześniej resztki. Występuje też w zalanych ruinach i podmokłych dolinach.",
+        "### **Wskazówki dla wyprawy.**\nSzukaj rdzenia w galaretowatej masie. Po jego zniszczeniu ciało się rozpływa. Sól, ogień i magia błyskawic naruszają strukturę szlamu."
+      ],
+      "related": [
+        "elderon"
+      ]
+    },
+    {
+      "id": "szkielety",
+      "cat": "bestiariusz",
+      "title": "Szkielety",
+      "sub": "Ożywione szczątki",
+      "tag": "Nieumarli",
+      "teaser": "Odcięta dłoń upuszcza miecz. Reszta szkieletu wciąż próbuje dosięgnąć wędrowca.",
+      "body": [
+        "### **Rozpoznanie.**\nW ruinach, podziemiach i na dawnych polach bitew można spotkać powolnych wojowników z mieczami, rzadziej łuczników. Nie czują strachu. W grupie pod kontrolą nekromanty są znacznie groźniejsi niż pojedynczy strażnik.",
+        "### **Wskazówki dla wyprawy.**\nMagia podtrzymująca ruch kości skupia się w czaszce. Jej rozbicie zwykle kończy walkę. Odcięcie nóg jedynie ogranicza ruch."
+      ]
+    },
+    {
+      "id": "majki",
+      "cat": "bestiariusz",
+      "title": "Majki",
+      "sub": "Duchy pól",
+      "tag": "Duchy",
+      "teaser": "Z daleka przypominają kobiety o kocich uszach. Z bliska można dostrzec, że nie oddychają.",
+      "body": [
+        "### **Rozpoznanie.**\nO świcie i o zachodzie słońca pojawiają się na miedzach, w pszenicy i życie. Za Majką pozostają pochylone źdźbła, ale w ziemi nie ma odcisków stóp. To odróżnia ducha od kociej bestioludki.",
+        "### **Wskazówki dla wyprawy.**\n**Zmiana Traw** sprawia, że droga przez pole zatacza koło. **Polny Śmiech** może trwać aż do śmierci. Majki cofają się przed ogniem, dźwiękiem dzwonów i żelazem, zwłaszcza nieobrobionym."
+      ]
+    },
+    {
+      "id": "noktus",
+      "title": "Noktus",
+      "cat": "frakcje",
+      "tag": "Półświatek",
+      "sub": "Organizacja przestępcza",
+      "related": [
+        "varek-czysty",
+        "dorian-flinch",
+        "kanarek",
+        "daren-velk",
+        "nail-silkbind"
+      ],
+      "teaser": "W aktach Straży przewijają się nazwiska złodziei, magów i specjalistów od pułapek powiązanych z tą organizacją.",
+      "body": [
+        "### **Ustalenia Straży.**\nWśród złodziei Noktusa krąży przysięga „Niech Cień widzi i milczy”. W aktach śledztwa odnotowano także dział Operacji Milczących. Poniższe nazwiska obejmują również osoby zaginione i dawnych członków.",
+        "### **Osoby powiązane.**\n- **Varek Czysty** — Członek Noktusa\n- **Dorian Flinch** — Mr.Fox\n- **Kanarek** — Zaginiona złodziejka\n- **Daren Velk** — Czarny Lis\n- **Nail Silkbind** — „Pająk” · Specjalista od pułapek"
+      ]
+    },
+    {
+      "id": "riven-wistlow",
+      "cat": "postacie",
+      "title": "Riven Wistlow",
+      "sub": "„Riwi” · Dowódca i wojownik",
+      "tag": "Biały Kieł Północy",
+      "characterGroup": "najemnicy",
+      "teaser": "Pochodzi z posiadłości Karmon pod Cywerią. Na skórze nosi znak rodu Wistlowów, białego wilka.",
+      "body": [
+        "### **Dane z rejestru.**\nRiven Wistlow, pseudonim *Riwi*. Dowódca i wojownik. Przynależność — **Biały Kieł Północy**.",
+        "### **Charakterystyka.**\nPochodzi z posiadłości Karmon pod Cywerią. Na skórze nosi znak rodu Wistlowów, białego wilka. Pięćdziesięcioletni wojownik w walce bywa gwałtowny i nieprzewidywalny. Poza nią chętnie opowiada o swoich dokonaniach. Szczegóły tych opowieści warto sprawdzić u pozostałych członków drużyny."
+      ],
+      "related": [
+        "bialy-kiel"
+      ]
+    },
+    {
+      "id": "thoren-jarven",
+      "cat": "postacie",
+      "title": "Thoren Jarven",
+      "sub": "„Śliski” · Zwiadowca i tropiciel",
+      "tag": "Biały Kieł Północy",
+      "characterGroup": "najemnicy",
+      "teaser": "Popielate włosy, zarost i wiecznie zmęczone oczy. Po ruchach trudno poznać, by brakowało mu sił.",
+      "body": [
+        "### **Dane z rejestru.**\nThoren Jarven, pseudonim *Śliski*. Zwiadowca i tropiciel. Przynależność — **Biały Kieł Północy**.",
+        "### **Charakterystyka.**\nPopielate włosy, zarost i wiecznie zmęczone oczy. Po ruchach trudno poznać, by brakowało mu sił. Trzydziestotrzyletni człowiek nosi dwa krótkie ostrza i lekką kuszę. Jest sprytny i gadatliwy. Nawet kiedy mówi prawdę, sprawia wrażenie, jakby właśnie kończył zmyślać."
+      ],
+      "related": [
+        "bialy-kiel"
+      ]
+    },
+    {
+      "id": "branna-rosmir",
+      "cat": "postacie",
+      "title": "Branna Røsmir",
+      "sub": "„Młotka” · Wojowniczka i specjalistka od pułapek",
+      "tag": "Biały Kieł Północy",
+      "characterGroup": "najemnicy",
+      "teaser": "Rudowłosą krasnoludkę wyróżnia szeroka blizna przecinająca nos. Przy pasie nosi metalowe klamry do pułapek.",
+      "body": [
+        "### **Dane z rejestru.**\nBranna Røsmir, pseudonim *Młotka*. Wojowniczka i specjalistka od pułapek. Przynależność — **Biały Kieł Północy**.",
+        "### **Charakterystyka.**\nRudowłosą krasnoludkę wyróżnia szeroka blizna przecinająca nos. Przy pasie nosi metalowe klamry do pułapek. Ma pięćdziesiąt lat i zwyczaj głośnego wyrażania opinii, również wtedy, gdy nikt o nią nie pytał. Do walki staje z ogromnym młotem."
+      ],
+      "related": [
+        "bialy-kiel"
+      ]
+    },
+    {
+      "id": "sylven-arkaelis",
+      "cat": "postacie",
+      "title": "Sylven Arkaelis",
+      "sub": "„Cień z Fogspire” · Łucznik i obserwator",
+      "tag": "Biały Kieł Północy",
+      "characterGroup": "najemnicy",
+      "teaser": "Srebrnowłosy elf nosi długi łuk z mgłodrzewa. Potrafi poruszać się niemal bezszelestnie.",
+      "body": [
+        "### **Dane z rejestru.**\nSylven Arkaelis, pseudonim *Cień z Fogspire*. Łucznik i obserwator. Przynależność — **Biały Kieł Północy**.",
+        "### **Charakterystyka.**\nSrebrnowłosy elf nosi długi łuk z mgłodrzewa. Potrafi poruszać się niemal bezszelestnie. Ma osiemdziesiąt siedem lat. Zanim podejmie decyzję, rozważa każdy szczegół. Przy obserwacji szlaku to cenna zaleta, przy nagłej zmianie planów bywa przeszkodą."
+      ],
+      "related": [
+        "bialy-kiel"
+      ]
+    },
+    {
+      "id": "tamm-veln",
+      "cat": "postacie",
+      "title": "Tamm Veln",
+      "sub": "„Półkart” · Skryba terenowy i włamywacz",
+      "tag": "Biały Kieł Północy",
+      "characterGroup": "najemnicy",
+      "teaser": "Te same zwinne dłonie prowadzą zapiski z wyprawy i otwierają zamki.",
+      "body": [
+        "### **Dane z rejestru.**\nTamm Veln, pseudonim *Półkart*. Skryba terenowy i włamywacz. Przynależność — **Biały Kieł Północy**.",
+        "### **Charakterystyka.**\nTe same zwinne dłonie prowadzą zapiski z wyprawy i otwierają zamki. Dwudziestodziewięcioletni bestiolud o cechach szopa pracza nosi krótki sztylet i komplet narzędzi złodziejskich. Ciemne futro sprawia wrażenie stale mokrego."
+      ],
+      "related": [
+        "bialy-kiel"
+      ]
+    },
+    {
+      "id": "markus-hrodar",
+      "cat": "postacie",
+      "title": "Markus Hrodar",
+      "sub": "„Graclaw” · Zastępca dowódcy",
+      "tag": "The Boss",
+      "characterGroup": "najemnicy",
+      "teaser": "Wojownik pierwszej linii, który celowo ściąga na siebie uwagę przeciwników.",
+      "body": [
+        "### **Dane z rejestru.**\nMarkus Hrodar, pseudonim *Graclaw*. Zastępca dowódcy. Przynależność — **The Boss**.",
+        "### **Charakterystyka.**\nWojownik pierwszej linii, który celowo ściąga na siebie uwagę przeciwników. Zastępuje dowódcę, którym jest **Matthew Corven**. W starciu prowokuje wrogów do ataku, dając pozostałym najemnikom czas na zajęcie pozycji."
+      ],
+      "related": [
+        "the-boss"
+      ]
+    },
+    {
+      "id": "eryk-solven",
+      "cat": "postacie",
+      "title": "Eryk Solven",
+      "sub": "„Skolss” · Alchemik i kronikarz",
+      "tag": "The Boss",
+      "characterGroup": "najemnicy",
+      "teaser": "Naprawia wyposażenie i prowadzi kronikę drużyny.",
+      "body": [
+        "### **Dane z rejestru.**\nEryk Solven, pseudonim *Skolss*. Alchemik i kronikarz. Przynależność — **The Boss**.",
+        "### **Charakterystyka.**\nNaprawia wyposażenie i prowadzi kronikę drużyny. Wykorzystuje własne preparaty, bomby i pułapki. Ciekawość i poczucie humoru towarzyszą mu równie stale jak przybory alchemiczne."
+      ],
+      "related": [
+        "the-boss"
+      ]
+    },
+    {
+      "id": "owen-drast",
+      "cat": "postacie",
+      "title": "Owen Drast",
+      "sub": "„Dziku” · Zwiadowca i kucharz",
+      "tag": "The Boss",
+      "characterGroup": "najemnicy",
+      "teaser": "W marszu rozpoznaje drogę, na postoju odpowiada za posiłki.",
+      "body": [
+        "### **Dane z rejestru.**\nOwen Drast, pseudonim *Dziku*. Zwiadowca i kucharz. Przynależność — **The Boss**.",
+        "### **Charakterystyka.**\nW marszu rozpoznaje drogę, na postoju odpowiada za posiłki. Walczy jednoręcznym mieczem i sztyletem. Szybko zmienia pozycję i unika długiej wymiany ciosów. W obozie potrafi żartem rozładować napięcie."
+      ],
+      "related": [
+        "the-boss"
+      ]
+    },
+    {
+      "id": "elias-crowell",
+      "cat": "postacie",
+      "title": "Elias Crowell",
+      "sub": "„Raven” · Zwiadowca i informator",
+      "tag": "The Boss",
+      "characterGroup": "najemnicy",
+      "teaser": "Zbiera informacje dla drużyny i przygotowuje zasadzki.",
+      "body": [
+        "### **Dane z rejestru.**\nElias Crowell, pseudonim *Raven*. Zwiadowca i informator. Przynależność — **The Boss**.",
+        "### **Charakterystyka.**\nZbiera informacje dla drużyny i przygotowuje zasadzki. Posługuje się lekkim łukiem i nożem. Woli wcześniej rozmieścić pułapki i razić przeciwnika z ukrycia. W rozmowie często pozwala sobie na szyderstwo."
+      ],
+      "related": [
+        "the-boss"
+      ]
+    },
+    {
+      "id": "alaric-mendrell",
+      "cat": "postacie",
+      "title": "Alaric Mendrell",
+      "sub": "„Duchowny” · Kapłan i uzdrowiciel",
+      "tag": "The Boss",
+      "characterGroup": "najemnicy",
+      "teaser": "Opiekuje się rannymi podczas wypraw The Boss.",
+      "body": [
+        "### **Dane z rejestru.**\nAlaric Mendrell, pseudonim *Duchowny*. Kapłan i uzdrowiciel. Przynależność — **The Boss**.",
+        "### **Charakterystyka.**\nOpiekuje się rannymi podczas wypraw The Boss. W trakcie starcia pozostaje poza bezpośrednią walką. Leczy obrażenia i wspomaga zaklęciami towarzyszy na pierwszej linii."
+      ],
+      "related": [
+        "the-boss"
+      ]
+    },
+    {
+      "id": "eddard-stann",
+      "cat": "postacie",
+      "title": "Eddard Stann",
+      "sub": "„Szacun” · Mag wsparcia",
+      "tag": "The Boss",
+      "characterGroup": "najemnicy",
+      "teaser": "Osłania drużynę z dystansu i posługuje się magią ognia.",
+      "body": [
+        "### **Dane z rejestru.**\nEddard Stann, pseudonim *Szacun*. Mag wsparcia. Przynależność — **The Boss**.",
+        "### **Charakterystyka.**\nOsłania drużynę z dystansu i posługuje się magią ognia. W działaniach zaczepnych korzysta z zaklęć ognia. Gdy najemnicy potrzebują osłony, przechodzi do magii obronnej."
+      ],
+      "related": [
+        "the-boss"
+      ]
+    },
+    {
+      "id": "nail-silkbind",
+      "cat": "postacie",
+      "title": "Nail Silkbind",
+      "sub": "„Pająk” · Specjalista od pułapek",
+      "tag": "Noktus",
+      "characterGroup": "polswiatek",
+      "teaser": "W dziale Operacji Milczących Noktusa zajmuje się przygotowaniem terenu do zasadzki.",
+      "body": [
+        "### **Dane z rejestru.**\nNail Silkbind, pseudonim *Pająk*. Specjalista od pułapek. Przynależność — **Noktus**.",
+        "### **Charakterystyka.**\nW dziale Operacji Milczących Noktusa zajmuje się przygotowaniem terenu do zasadzki. Około trzydziestodwuletni człowiek o manierach arystokraty. Rozpina niemal niewidoczne, magicznie wzmocnione włókna. Wystarczy dotknięcie jednej nici, by wiedział, którędy ktoś nadchodzi."
+      ],
+      "related": [
+        "noktus"
       ]
     }
   ],

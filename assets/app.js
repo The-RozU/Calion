@@ -162,6 +162,10 @@
       history.pushState(null,"","#/"+e.cat+"/"+encodeURIComponent(e.id));
       openEntry(e);
     });
+    if(e.cat==="bestiariusz"&&Object.hasOwn(fieldGuide,e.id)){
+      const rank=fieldGuide[e.id][0];
+      card.querySelector(".entry-tag").textContent=(rank?"Klasa "+rank:"Flora")+" · "+e.tag;
+    }
     window.CalionTown?.mark(card,e);
     return card;
   }
@@ -274,6 +278,42 @@
     if(empty){$("#history-detail").replaceChildren();return;}
     selectHistory(historyEntries.some(e=>e.id===selectedHistoryId)?selectedHistoryId:historyEntries[0].id,false,false);
   }
+  const fieldGuide={
+    "cienie-orklag":["D","Mogiły w lesie Orklag",["Cień",4,11,7,6,11,6]],
+    lizardy:["C","Jaskinie wschodniego Orklagu",["Wojownik plemienny",9,8,9,6,6,4],["Zwiadowca",7,11,7,6,7,4],["Szaman",4,6,7,11,11,6]],
+    slime:["F","Mokradła i ruiny Elderonu",["Slime",6,3,12,1,3,1]],
+    gobliny:["D–C","Wilgotne ostępy Elderonu",["Goblin",5,9,6,5,5,5],["Łucznik",5,11,5,5,5,5],["Szaman",3,7,5,10,11,6],["Watażka",7,10,8,8,6,7]],
+    szkielety:["D–E","Pobojowiska i podziemia",["Pojedynczy szkielet",7,6,8,2,3,1]],
+    wilki:["D","Północne lasy",["Wilk",8,10,8,3,7,3]],
+    wargi:["B–C","Północne lasy",["Alfa watahy",13,10,13,4,8,4]],
+    majki:["C–B","Pola zbóż o świcie i zmierzchu",["Majka",3,7,4,9,11,12]],
+    kosniak:[null,"Górskie jaskinie"]
+  };
+  function fieldNotes(entry){
+    const guide=entry.cat==="bestiariusz"&&Object.hasOwn(fieldGuide,entry.id)&&fieldGuide[entry.id];
+    if(!guide)return null;
+    const [rank,place,...variants]=guide;
+    const panel=document.createElement("section");panel.className="beast-record";
+    const ribbon=document.createElement("strong");ribbon.className="beast-rank";
+    ribbon.textContent=rank?"Zagrożenie "+rank:"Osobliwość";
+    panel.append(ribbon,document.createTextNode(place));
+    if(!rank)return panel;
+    const names=["STR · Siła","DEX · Zręczność","CON · Wytrzymałość","INT · Inteligencja","WIS · Mądrość","CHA · Charyzma"];
+    for(const [name,...values] of variants){
+      const row=document.createElement("details");row.open=variants.length===1;
+      const title=document.createElement("summary");title.textContent=name+" · "+(5+values[2])+" HP";
+      const grid=document.createElement("div");grid.className="beast-stats";
+      values.forEach((v,i)=>{
+        const cell=document.createElement("div"),value=document.createElement("b");
+        value.textContent=v+" ("+(v>=10?"+":"")+(v-10)+")";
+        cell.append(names[i],value);grid.append(cell);
+      });
+      row.append(title,grid);panel.append(row);
+    }
+    const note=document.createElement("small");
+    note.textContent="k20 · W nawiasie modyfikator cechy. HP wyliczone według zasad v2 (5 + CON).";
+    panel.append(note);return panel;
+  }
   function openEntry(entry){
     if(entry.cat==="postacie"&&window.CalionCharacterSheet){window.CalionCharacterSheet.open(entry);
       window.CalionBook?.decorate(entry,$(".cs-content"));return;}
@@ -283,6 +323,8 @@
     const body=$("#dialog-body");body.replaceChildren();
     window.CalionRichText.blocks(body,entry.body);
     window.CalionBook?.decorate(entry,body);
+    const notes=fieldNotes(entry);
+    if(notes)body.prepend(notes);
     const dialog=$("#lore-dialog");
     dialog.dataset.section=entry.cat;
     if(!dialog.open)dialog.showModal();

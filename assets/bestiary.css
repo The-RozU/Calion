@@ -1,0 +1,13 @@
+#lore-dialog .beast-record{
+  margin:16px 0 24px;padding:clamp(12px,3vw,24px);color:#402411;
+  background:linear-gradient(125deg,#fff1ce,#e4c28e);border:4px double #956337;
+  box-shadow:inset 0 0 24px #89532c22;font:16px/1.5 Georgia,serif;text-shadow:none
+}
+#lore-dialog .beast-rank{display:inline-block;background:#6c281a;color:#ffedc5;padding:5px 12px;margin:0 12px 10px 0;border:1px solid #502318;letter-spacing:.04em}
+.beast-record details{border-top:1px solid #98653980}
+.beast-record summary{padding:12px 0;font-weight:bold;cursor:pointer}
+.beast-record summary:hover{color:#812909}
+.beast-record small{display:block;color:#624126;padding-top:10px}
+.beast-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:5px;padding-bottom:10px}
+.beast-stats>div{background:#ffefd499;border:1px solid #98653977;text-align:center;padding:8px 2px;font:14px/1.4 Georgia,serif;overflow-wrap:anywhere}
+.beast-stats b{display:block;color:#592413;font:bold 20px/1.4 Georgia,serif}
