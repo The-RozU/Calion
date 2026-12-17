@@ -68,13 +68,14 @@
   const locationMap=(entry)=>'./assets/images/mapa-'+(mapNames.includes(entry.map)?entry.map:'calion')+'.webp';
   let entries=[],contentReady=false;
   const games=[
+    {id:"zagadka",name:"Kto siedzi w karczmie?",type:"Zgadnij postać",desc:"Pięć wskazówek, jeden tajemniczy gość. Nowa zagadka o północy.",version:"Codziennie · wyniki lokalne",available:true,local:true,icon:"i-crown",cover:"riddle",coverText:"ZAGADKA DNIA"},
     {id:"kalon",name:"Kalon",type:"Karcianka / roguelike PvE",desc:"Karciana wyprawa przez labirynt 7×10. Starcia, zdarzenia, sklepy i kolejne wyzwania w karczemnym świecie Calionu.",version:"0.5.6",available:true,rankingAvailable:true,url:"https://raw.githack.com/The-RozU/Karcianka/dev-mode/index.html",icon:"i-game",cover:"kalon",coverText:"WYPRAWA KART"},
     {id:"survivors",name:"Calion Survivors",type:"Akcja / roguelite",desc:"Walka z falami przeciwników na Zapomnianym Trakcie. Projekt nie jest jeszcze podłączony do portalu.",version:"w przygotowaniu",available:false,icon:"i-sword",cover:"survivors",coverText:"ZAPOMNIANY TRAKT"},
     {"id":"td","name":"Calion Tower Defence","type":"Strategia / tower defense","desc":"Broń traktów Calionu, buduj i ulepszaj wieże oraz odpieraj fale przeciwników w dwóch misjach.","version":"0.0.2","available":true,"rankingAvailable":false,"url":"https://the-rozu.github.io/Calion-TD/","icon":"i-shield","cover":"td","coverText":"OBRONA KRÓLESTWA","help":"Buduj wieże na wyznaczonych miejscach. Rozgrywkę możesz powiększyć na pełny ekran."},
     {"id":"caliobonk","name":"CalioBonk","type":"Akcja / roguelite 3D","desc":"Przemierzaj pogranicze w 3D, walcz z hordami Slime’ów, zdobywaj doświadczenie i wybieraj karty ulepszeń.","version":"0.0.29","available":true,"rankingAvailable":false,"url":"https://the-rozu.github.io/CalioBonk/","icon":"i-sword","cover":"survivors","coverText":"CALIOBONK","help":"Najlepiej grać na komputerze: WSAD, mysz, spacja i Shift. Esc otwiera pauzę."},
     {"id":"endless-horde","name":"Endless Horde","type":"Akcja / survival 2D","desc":"Wylosuj broń na ruletce, rozwijaj Łotrzyka i przetrwaj pięć minut na Zapomnianym Trakcie.","version":"0.0.19","available":true,"rankingAvailable":false,"url":"https://the-rozu.github.io/Endless-Horde/","icon":"i-skull","cover":"td","coverText":"NIEKOŃCZĄCA SIĘ HORDA","help":"Sterowanie: WSAD lub strzałki, a na telefonie joystick dotykowy."}
   ];
-  window.CalionGames=games.map(({id,name,available,rankingAvailable})=>({id,name,available,rankingAvailable:!!rankingAvailable}));  const $=(sel)=>document.querySelector(sel);
+  window.CalionGames=games.filter(g=>!g.local).map(({id,name,available,rankingAvailable})=>({id,name,available,rankingAvailable:!!rankingAvailable}));  const $=(sel)=>document.querySelector(sel);
   const home=$("#home-view"),collection=$("#collection-view"),player=$("#play-view"),menu=$("#main-nav");
   const search=$("#archive-search");
   const worldMapPanel=$("#world-map-panel"),mapDialog=$("#map-dialog");
@@ -97,6 +98,7 @@
     card.className="entry-card world-card";card.href="#/swiat/"+entry.id;
     card.innerHTML='<img class="world-card-map" src="'+locationMap(entry)+'" alt="" width="640" height="400" loading="lazy"><div class="world-card-copy"><span class="entry-tag">'+escapeHTML(entry.tag)+'</span><h3>'+escapeHTML(entry.title)+'</h3><span class="entry-subtitle">'+escapeHTML(entry.sub)+'</span><p>'+escapeHTML(entry.teaser)+'</p><span class="entry-more">POZNAJ MIEJSCE '+icon("i-arrow")+'</span></div>';
     const teaser=card.querySelector("p");teaser.replaceChildren();window.CalionRichText.inline(teaser,entry.teaser,true);
+    window.CalionTown?.mark(card,entry);
     return card;
   }
   // Decorative marks only. New entries use the book motif by default.
@@ -160,6 +162,7 @@
       history.pushState(null,"","#/"+e.cat+"/"+encodeURIComponent(e.id));
       openEntry(e);
     });
+    window.CalionTown?.mark(card,e);
     return card;
   }
   const normalize=value=>value.trim().toLocaleLowerCase("pl").normalize("NFD")
@@ -261,7 +264,7 @@
       point.innerHTML='<span class="history-point-date">'+escapeHTML(entry.sub)+'</span><span class="history-pin" aria-hidden="true">✦</span><strong>'+escapeHTML(entry.title)+'</strong>';
       point.addEventListener("click",()=>selectHistory(entry.id));
       point.addEventListener("keydown",event=>{if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;event.preventDefault();stepHistory(event.key==="ArrowRight"?1:-1);document.querySelector('.history-point[data-id="'+selectedHistoryId+'"]')?.focus({preventScroll:true});});
-      item.append(point);track.append(item);
+      window.CalionTown?.mark(point,entry);item.append(point);track.append(item);
     }
     const empty=historyEntries.length===0;
     $(".history-board").hidden=empty;
@@ -298,7 +301,7 @@
         const a=document.createElement("a");a.className="button button-primary";a.href="#/gry/"+g.id;a.innerHTML=icon("i-game")+" URUCHOM GRĘ "+icon("i-arrow");
         const ranking=document.createElement("button");ranking.type="button";ranking.className="button button-outline";ranking.textContent=g.rankingAvailable?"RANKING":"RANKING WKRÓTCE";
         ranking.addEventListener("click",()=>window.CalionGameHub?.showBoard(g.id,true));
-        actions.append(a,ranking);wrap.append(actions);
+        actions.append(a);if(!g.local)actions.append(ranking);wrap.append(actions);
       }else{
         const span=document.createElement("span");span.className="button button-outline";span.setAttribute("aria-label","Gra w przygotowaniu");span.textContent="W PRZYGOTOWANIU";wrap.append(span);
       }
@@ -376,12 +379,15 @@
     const locationEntry=route==="swiat" && sub?entries.find(e=>e.cat==="swiat" && e.id===sub):null;
     if(route==="swiat" && sub && !locationEntry){location.replace("#/swiat");return;}
     $("#location-view").hidden=!locationEntry;
+    const daily=route==="gry"&&sub==="zagadka";
+    $("#riddle").hidden=!daily;
     const gameAvailable=route==="gry" && sub && games.some(g=>g.id===sub && g.available);
     const valid=route==="start"||Object.hasOwn(sections,route);
     if(!valid){location.hash="#/";return;}
-    home.hidden=route!=="start";collection.hidden=route==="start"||Boolean(gameAvailable)||Boolean(locationEntry);player.hidden=!gameAvailable;
-    if(!gameAvailable)$("#game-iframe").removeAttribute("src");
+    home.hidden=route!=="start";collection.hidden=route==="start"||Boolean(gameAvailable)||Boolean(locationEntry);player.hidden=!gameAvailable||daily;
+    if(!gameAvailable||daily)$("#game-iframe").removeAttribute("src");
     if(locationEntry){renderLocation(locationEntry);}
+    else if(daily){window.CalionTown.play();document.title="Kto siedzi w karczmie? | Calion";}
     else if(gameAvailable){launchGame(sub);document.title=games.find(g=>g.id===sub).name+" | Calion";}
     else{
 
@@ -442,6 +448,8 @@
         characterGroups.push({id:"custom:"+name,title:name});
       }
       window.CalionBook?.init(entries);
+      window.CalionTown.init(data,games);
+      window.CalionCreator.init(entries);
       const icons={swiat:"i-map",historia:"i-book",postacie:"i-crown",frakcje:"i-shield",bestiariusz:"i-skull",rasy:"i-book"};
       catalog=entries.map(e=>({id:e.id,title:e.title,cat:e.cat,icon:icons[e.cat],text:entryText(e)}))
         .concat(games.filter(g=>g.available).map(g=>({id:g.id,title:g.name,cat:"gry",icon:g.icon,text:gameText(g)})));

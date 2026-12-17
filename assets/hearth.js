@@ -83,15 +83,52 @@ function paintHearth(p,t){
     ctx.putImageData(pixels,0,0);
     timer=setTimeout(()=>{frame=requestAnimationFrame(tick)},34);
   }
+  // All visitors see the same conditions in each three-hour Warsaw window.
+  const townTime=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Warsaw",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+  function weather(now){
+    const t=Object.fromEntries(townTime.formatToParts(now).map(p=>[p.type,+p.value]));
+    const day=Date.UTC(t.year,t.month-1,t.day)/86400000,slot=day*8+Math.floor(t.hour/3);
+    const seed=Math.imul(slot^(slot>>>3),0x9e3779b1)>>>0;
+    const wet=t.month<=2||t.month===12?"snow":"rain";
+    return {period:Math.floor(t.hour/6),bell:t.hour%6===0&&t.minute===0?day*24+t.hour:null,
+      sky:["clear","fog",wet,"clear",wet,"storm","clear"][seed%7]};
+  }
+  let lastBell;
+  function ring(){
+    for(const strike of [0,2.4,4.8]){
+      const at=audio.currentTime+strike;
+      for(const [ratio,volume,length] of [[.5,.04,4],[1,.068,5],[1.19,.024,3],[2.01,.018,2],[2.73,.014,1]]){
+        const osc=audio.createOscillator(),gain=audio.createGain();
+        osc.frequency.value=294*ratio;
+        gain.gain.setValueAtTime(.0001,at);
+        gain.gain.exponentialRampToValueAtTime(volume,at+.018);
+        gain.gain.exponentialRampToValueAtTime(.0001,at+length);
+        osc.connect(gain);gain.connect(audio.destination);osc.start(at);osc.stop(at+length+.1);
+      }
+    }
+  }
+  function atmosphere(){
+    const {period,sky,bell}=weather(new Date());
+    art.dataset.time=["night","morning","day","dusk"][period];
+    art.dataset.sky=sky;
+    art.dataset.wind=String(moving&&visible&&!document.hidden);
+    const phase=["Noc","Poranek","Południe","Wieczór"][period];
+    const label={clear:"pogodnie",fog:"mgła",rain:"deszcz",snow:"śnieg",storm:"burza"}[sky];
+    document.querySelector("#town-sky").textContent=phase+" · "+label;
+    if(bell!==null&&lastBell!==bell&&visible&&!document.hidden&&source&&audio?.state==="running"){
+      lastBell=bell;ring();
+    }
+  }
+  setInterval(atmosphere,10000);
   function sync(){
     clearTimeout(timer);cancelAnimationFrame(frame);
     const active=visible&&!document.hidden;
+    atmosphere();
     canvas.hidden=!moving;
     motion.setAttribute('aria-pressed',String(moving));
     motion.textContent=moving?'Ⅱ  Wstrzymaj':'▷  Ożyw';
     if(active){
-      const hour=new Date().getHours();
-      art.dataset.time=hour<6||hour>=21?'night':hour<17?'day':'dusk';
+
       fit();
       if(moving&&ctx)tick();
       if(Audio&&!source&&preference("audio")==="true"&&navigator.userActivation?.hasBeenActive)sound.onclick();

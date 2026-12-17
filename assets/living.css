@@ -1,0 +1,92 @@
+/* Light falls across the room behind the foreground copy and fire. */
+.tavern-hero-art[data-time=morning]::before,.tavern-hero-art[data-time=dusk]::before{
+  content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffd99c09 30%,#ffdfa64a 50%,transparent 73%)
+}
+.tavern-hero-art[data-time=dusk]::before{background:radial-gradient(ellipse at 86% 54%,#ed64162b,transparent 55%),#38110821}
+.tavern-hero-art::after{content:"";position:absolute;inset:0;pointer-events:none}
+.tavern-hero-art[data-sky=fog]::after{background:radial-gradient(ellipse at 55% 40%,#cad6de54,transparent 72%);animation:veil 12s ease-in-out infinite alternate}
+.tavern-hero-art:is([data-sky=rain],[data-sky=storm])::after{
+  background:linear-gradient(105deg,transparent 46%,#bccfef55 49%,transparent 53%) 0 0/47px 34px,
+    linear-gradient(105deg,transparent 45%,#bed3fb38 49%,transparent 53%) 0 0/71px 58px,#1422434d;
+  mask-image:radial-gradient(ellipse at 61% 32%,#0009,transparent 53%);animation:rain .85s linear infinite
+}
+.tavern-hero-art[data-sky=storm]::after{animation:rain .55s linear infinite,storm 13s ease infinite;background-color:#081e40ab}
+.tavern-hero-art[data-sky=snow]::after{
+  background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/49px 72px,radial-gradient(circle,#eefaffb0 1.5px,transparent 3px) 0 0/83px 110px;
+  mask-image:radial-gradient(ellipse at 57% 26%,#000b,transparent 54%);animation:snow 7s linear infinite
+}
+.tavern-hero-art[data-wind=false]::after{animation:none}
+@keyframes rain{to{background-position:-47px 170px,-71px 290px}}
+@keyframes snow{to{background-position:49px 216px,-83px 440px}}
+@keyframes veil{to{opacity:.42;transform:translateX(9%)}}
+@keyframes storm{0%,74%,88%,100%{background-color:#081e40ab}80%{background-color:#d1dff7aa}}
+#town,#riddle article,#scribe{
+  color:#382012;background:radial-gradient(ellipse at top left,#fff1ce,transparent 75%),linear-gradient(115deg,#f6dfaf,#dbb47c);
+  border:4px double #88502d;box-shadow:0 6px 16px #0f05088c,inset 0 0 28px #854b292b;
+  font:17px/1.5 Georgia,serif;overflow-wrap:anywhere;text-shadow:none
+}
+#town{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:clamp(16px,3vw,40px);margin:26px clamp(4px,2vw,24px);padding:clamp(16px,3vw,38px)}
+#town h2,#riddle h1,#scribe h2{color:inherit;font:normal clamp(27px,3vw,38px)/1.13 Georgia,serif;margin:9px 0;letter-spacing:normal;text-shadow:none}
+#town p,#riddle p,#scribe p,#drafts p{color:inherit;font:inherit;margin:7px 0}
+#town-visit,#town-sky{font-size:15px!important;color:#684326!important}
+.town-line,.quill-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.town-label,#riddle small{font:bold 12px/1.6 Georgia,serif;letter-spacing:.13em}
+#town-latest a,#town-archive a{display:grid;grid-template-columns:minmax(74px,auto) 1fr auto;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #79432447;color:#462612;text-decoration:none}
+#town a:hover strong,#town summary:hover{text-decoration:underline}
+#town a small,#town-latest a span,#town-archive a span{font-size:14px;color:#7a311b}
+#town summary,#scribe summary{cursor:pointer;padding:12px 0;font-weight:bold}
+#town .town-invite{
+  display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px;
+  background:linear-gradient(#142a20e0,#0c201af7),url("./images/drewno-bezszwowe.webp") center/490px;
+  color:#ffe4ad;padding:26px 18px;border:4px double #c19356;text-decoration:none;box-shadow:0 3px 6px #40190855
+}
+#town .town-invite:hover{outline:2px solid #643c1b}
+.town-invite b{font:normal clamp(25px,2.4vw,36px)/1.17 Georgia,serif;color:#fff4d6}
+.town-stamp{display:inline-block;vertical-align:middle;background:#782717;color:#ffedc8;border:1px solid #b58051;font:bold 11px/1.4 Georgia,serif;text-transform:uppercase;letter-spacing:.04em;margin:3px 6px;padding:3px 7px;border-radius:3px}
+#riddle{margin:clamp(16px,5vw,70px) auto;width:min(940px,94%);padding-bottom:30px}
+#riddle>a{display:inline-block;color:#ffe4b2;padding:12px 4px}
+#riddle article{display:grid;grid-template-columns:32% minmax(0,1fr);gap:clamp(16px,3vw,42px);padding:clamp(16px,4vw,42px)}
+#riddle ol{padding-left:22px;list-style:decimal;margin:17px 0}
+#riddle li{padding:5px;border-bottom:1px solid #70431647}
+#riddle article a{display:inline-block;color:#642413;font-weight:bold;margin:10px 16px 10px 0;text-decoration:underline}
+#riddle form{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#riddle select{flex:1;min-width:170px}
+.riddle-art{position:relative;overflow:hidden;background:#29170d;border:5px double #bb8246;aspect-ratio:3/4;box-shadow:0 4px 12px #44260788}
+.riddle-art img{width:100%;height:100%;object-fit:cover}
+.riddle-art span{position:absolute;inset:0;display:grid;place-items:center;font:82px Georgia;color:#ffeabe;text-shadow:0 2px 6px black}
+#game-library .game-cover.riddle{background:radial-gradient(ellipse,#41523a,#10251d 78%)}
+#drafts:not(:empty){border-bottom:3px double #9e6d3e;padding-bottom:15px;margin-bottom:15px}
+#drafts h3,#scribe h3{font:bold 21px Georgia;color:#572713;margin:16px 0 8px}
+#drafts button,#scribe button,#riddle button{background:linear-gradient(#6f3a20,#351605);border:1px solid #92562c;color:#ffeac4;min-height:44px;padding:10px 14px;font:bold 16px Georgia;cursor:pointer;border-radius:3px;white-space:normal;overflow-wrap:anywhere}
+#drafts button:hover,#scribe button:hover,#riddle button:hover{background:#31432d}
+#scribe button:disabled{opacity:.5;cursor:default}
+#scribe{padding:0;width:min(760px,96vw);max-width:96vw;max-height:92dvh;overscroll-behavior:contain}
+#scribe::backdrop{background:#130701cf}
+#scribe header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;background:#351709;color:#ffe5af;padding:8px 18px}
+#scribe header h2{font-size:26px}
+.quill-page{padding:clamp(15px,4vw,32px)}
+.quill-bar{margin:10px 0}
+.quill-bar span{flex:1;min-width:105px}
+#scribe details{border-top:1px solid #91572d88;padding:5px 0}
+#scribe summary{color:#5d2411;font-size:20px}
+#scribe label{display:block;color:#412511;font-weight:bold;margin:14px 0}
+#scribe [hidden],#calion-print,#riddle[hidden]{display:none!important}
+#scribe input,#scribe textarea,#riddle select{display:block;width:100%;margin-top:5px;max-width:100%;background:#fff5da;border:1px solid #95643b;color:#2c160c;border-radius:2px;padding:10px;min-height:44px;font:normal 17px/1.4 Georgia;box-sizing:border-box}
+#riddle select{width:auto;margin:0}
+#scribe textarea{resize:vertical}
+#scribe img,.quill-sheet img{max-width:155px;max-height:180px;border:3px double #815335}
+.quill-sheet p{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:720px){
+  #town,#riddle article{grid-template-columns:minmax(0,1fr)}
+  #town-latest a,#town-archive a{grid-template-columns:1fr auto;gap:4px}
+  #town a strong{grid-row:1;grid-column:1/-1}
+  .riddle-art{width:126px;margin:auto}
+  #riddle form button{flex-grow:1}
+}
+@media print{
+  body:has(#calion-print)>*:not(#calion-print),body:has(#calion-print)::before,body:has(#calion-print)::after,dialog::backdrop{display:none!important}
+  html:has(#calion-print),body:has(#calion-print){background:white!important;overflow:visible!important;height:auto!important;display:block!important}
+  #calion-print{display:block!important;color:#211307;background:white;font:12pt/1.35 Georgia,serif}
+  #calion-print h2,#calion-print h3{break-after:avoid;color:#592b18}
+  #calion-print img{float:right;margin:0 0 12px 24px}
+}
