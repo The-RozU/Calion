@@ -99,7 +99,13 @@ form?.addEventListener("submit",async event=>{
    takeTokens(response);const user=response.user||{};
    account={id:user.id,email:user.email||email};updateUI();changed();await loadProfile();
    form.reset();notify("Witaj w Calionie! Możesz teraz zapisywać wyniki wypraw.");
-  }else notify("Konto utworzone. Sprawdź pocztę i potwierdź adres e-mail, a potem zaloguj się.");
+  }else{
+   mode="login";
+   $("#calion-auth-password").value="";
+   $("#calion-confirm-password").value="";
+   updateUI();
+   notify("Masz już konto? Zaloguj się dotychczasowym hasłem. Ponowna rejestracja nie zmienia hasła. Jeśli zakładasz nowe konto, sprawdź pocztę i spam, a po potwierdzeniu adresu zaloguj się.");
+  }
  }catch(e){notify(e.message||"Nie udało się połączyć.",true);}
  finally{submit.disabled=false;}
 });
