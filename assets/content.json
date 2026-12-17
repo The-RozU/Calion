@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.129",
+  "version": "0.0.130",
   "entries": [
     {
       "id": "miasto-calion",
@@ -1083,15 +1083,16 @@
       "title": "Riven Wistlow",
       "sub": "„Riwi” · Dowódca i wojownik",
       "tag": "Biały Kieł Północy",
-      "characterGroup": "najemnicy",
       "teaser": "Pochodzi z posiadłości Karmon pod Cywerią. Na skórze nosi znak rodu Wistlowów, białego wilka.",
       "body": [
         "### **Dane z rejestru.**\nRiven Wistlow, pseudonim *Riwi*. Dowódca i wojownik. Przynależność — **Biały Kieł Północy**.",
         "### **Charakterystyka.**\nPochodzi z posiadłości Karmon pod Cywerią. Na skórze nosi znak rodu Wistlowów, białego wilka. Pięćdziesięcioletni wojownik w walce bywa gwałtowny i nieprzewidywalny. Poza nią chętnie opowiada o swoich dokonaniach. Szczegóły tych opowieści warto sprawdzić u pozostałych członków drużyny."
       ],
+      "characterGroup": "najemnicy",
       "related": [
         "bialy-kiel"
-      ]
+      ],
+      "portrait": "assets/images/portraits/riven-wistlow-d71c413722a5b262.webp"
     },
     {
       "id": "thoren-jarven",
@@ -1271,7 +1272,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "fa1ef56b-40a3-46f7-b3ce-33747783fc74",
-    "entryId": "lokar"
+    "requestId": "e73ba7c4-9d45-4152-85e5-3be0982b8edd",
+    "entryId": "riven-wistlow"
   }
 }
