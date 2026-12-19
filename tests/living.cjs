@@ -1,7 +1,7 @@
 const assert=require("node:assert/strict"),vm=require("node:vm"),fs=require("node:fs");
 const code=name=>fs.readFileSync(__dirname+"/../assets/"+name+".js","utf8");
 const {clean,blank,total}=require("../assets/creator.js");
-const {day,changes,snapshot,clues,result,stats,target}=require("../assets/living.js");
+const {day,week,nextReset,changes,snapshot,clues,result,stats,target}=require("../assets/living.js");
 const data=require("../assets/content.json"),ids=Object.keys(clues);
 const games=vm.runInNewContext(code("app").match(/const games=(\[[\s\S]*?\n  \]);/)[1]);
 const base=JSON.parse(code("living").match(/const baseline=(.*);/)[1]);
@@ -17,6 +17,11 @@ for(const id of ids)assert.equal(clues[id].length,3);
 for(const midnight of ["2026-12-16T23:00:00Z","2026-06-16T22:00:00Z"]){
   const n=Date.parse(midnight);
   assert.equal(day(new Date(n))-day(new Date(n-1)),1);
+}
+for(const iso of ["2026-12-21T00:00:00Z","2026-03-29T23:00:00Z","2026-10-26T00:00:00Z"]){
+ const t=Date.parse(iso);
+ assert.equal(week(new Date(t-1))+1,week(new Date(t)));
+ assert.equal(nextReset(new Date(t-86400000)),t);
 }
 const weather=vm.runInNewContext(code("hearth").split("  const townTime=")[1].split("  let lastBell")[0].replace(/^/,"const townTime=")+";weather");
 for(let h=0;h<24;h++){
@@ -61,7 +66,7 @@ vm.runInContext(code("living"),context);
 vm.runInContext(code("creator"),context);
 window.CalionTown.init(data,games);window.CalionTown.play();
 assert.equal($("#town-latest").children.length,3);
-const active=ids.filter(id=>data.entries.some(e=>e.id===id)),answer=target(day(),active);
+const active=ids.filter(id=>data.entries.some(e=>e.id===id)),answer=target(week(),active);
 function guess(id){
   const form=$("#riddle").querySelector("form");
   form.querySelector("select").value=id;form.onsubmit({preventDefault(){}});
@@ -84,4 +89,4 @@ assert.ok(store.get("calion-drafts-v1-one").includes("sekret"));
 user=null;events["calion:authchange"]();assert.ok(!box.open);assert.equal(host.children.length,0);
 user={id:"two"};events["calion:authchange"]();assert.ok(!host.find("Testowa"));
 user={id:"one"};events["calion:authchange"]();assert.ok(host.find("Testowa"));
-console.log("OK · news, Warsaw time, bells, daily quiz, scoring, import, editor, drafts, logout");
+console.log("OK · news, Warsaw time, bells, weekly quiz, scoring, import, editor, drafts, logout");

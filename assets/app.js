@@ -6,6 +6,7 @@
     postacie:{kicker:"KSIĘGA POSZUKIWACZY",title:"Postacie <em>Calionu</em>",desc:"Od stołów Gildii po zaułki portu. Poznaj tych, którzy tworzą historię miasta."},
     bestiariusz:{kicker:"DZIENNIK ŁOWCY",title:"Bestiariusz <em>Calionu</em>",desc:"Dzikie zwierzęta, potwory i niepokojące osobliwości, jakie można napotkać poza miejskimi murami."},
     frakcje:{kicker:"WŁADZA / GILDIE / TAJEMNICE",title:"Frakcje i <em>drużyny</em>",desc:"Kto strzeże miasta, kto szuka przygód, a kto działa w cieniu? Poznaj siły kształtujące oblicze królestwa."},
+    biblioteka:{kicker:"CZYTELNIA / GILDIA POSZUKIWACZY",title:"Biblioteka <em>Gildii</em>",desc:"Wybierz księgę lub zwój. Historie i legendy zawierają wydarzenia fabularne. Zakładka pamięta miejsce lektury na tym urządzeniu."},
     rasy:{kicker:"LUDY ŚWIATA / KOMPENDIUM",title:"Rasy i <em>ludy</em>",desc:"Calion zamieszkują przedstawiciele różnych ludów, których historie splatają się na ulicach miast i szlakach przygód."},
     gry:{kicker:"KARCZEMNY STÓŁ GIER",title:"Gry <em>Calionu</em>",desc:"Wybierz grę, rozegraj partię w przeglądarce i zajrzyj na tablicę chwały."}
   };
@@ -68,7 +69,7 @@
   const locationMap=(entry)=>'./assets/images/mapa-'+(mapNames.includes(entry.map)?entry.map:'calion')+'.webp';
   let entries=[],contentReady=false;
   const games=[
-    {id:"zagadka",name:"Kto siedzi w karczmie?",type:"Zgadnij postać",desc:"Pięć wskazówek, jeden tajemniczy gość. Nowa zagadka o północy.",version:"Codziennie · wyniki lokalne",available:true,local:true,icon:"i-crown",cover:"riddle",coverText:"ZAGADKA DNIA"},
+    {id:"zagadka",name:"Kto siedzi w karczmie?",type:"Zgadnij postać",desc:"Pięć wskazówek, jeden tajemniczy gość. Nowa zagadka w poniedziałek o 01:00.",version:"Co tydzień · wyniki lokalne",available:true,local:true,icon:"i-crown",cover:"riddle",coverText:"ZAGADKA TYGODNIA"},
     {id:"kalon",name:"Kalon",type:"Karcianka / roguelike PvE",desc:"Karciana wyprawa przez labirynt 7×10. Starcia, zdarzenia, sklepy i kolejne wyzwania w karczemnym świecie Calionu.",version:"0.5.6",available:true,rankingAvailable:true,url:"https://raw.githack.com/The-RozU/Karcianka/dev-mode/index.html",icon:"i-game",cover:"kalon",coverText:"WYPRAWA KART"},
     {id:"survivors",name:"Calion Survivors",type:"Akcja / roguelite",desc:"Walka z falami przeciwników na Zapomnianym Trakcie. Projekt nie jest jeszcze podłączony do portalu.",version:"w przygotowaniu",available:false,icon:"i-sword",cover:"survivors",coverText:"ZAPOMNIANY TRAKT"},
     {"id":"td","name":"Calion Tower Defence","type":"Strategia / tower defense","desc":"Broń traktów Calionu, buduj i ulepszaj wieże oraz odpieraj fale przeciwników w dwóch misjach.","version":"0.0.2","available":true,"rankingAvailable":false,"url":"https://the-rozu.github.io/Calion-TD/","icon":"i-shield","cover":"td","coverText":"OBRONA KRÓLESTWA","help":"Buduj wieże na wyznaczonych miejscach. Rozgrywkę możesz powiększyć na pełny ekran."},
@@ -174,7 +175,7 @@
   const entryText=e=>normalize([e.title,e.sub,e.category,e.tag,e.teaser,...e.body,...(e.rumors||[])].join(" "));
   const gameText=g=>normalize([g.name,g.type,g.desc,g.version].join(" "));
   const indexDialog=$("#world-index"),query=$("#index-query"),results=$("#index-results");
-  const labels={swiat:"Atlas",historia:"Kroniki",postacie:"Postacie",bestiariusz:"Bestiariusz",frakcje:"Frakcje",rasy:"Rasy",gry:"Gry"};
+  const labels={swiat:"Atlas",historia:"Kroniki",postacie:"Postacie",bestiariusz:"Bestiariusz",frakcje:"Frakcje",rasy:"Rasy",biblioteka:"Biblioteka",gry:"Gry"};
   let catalog=[];
   function renderIndex(){
     const term=normalize(query.value);
@@ -227,7 +228,8 @@
       $("#empty-message").hidden=narrowed.length!==0;
       return;
     }
-    for(const e of filtered)grid.append(createArchiveCard(e));
+    if(["frakcje","biblioteka"].includes(currentSection))window.Registry.shelves(grid,filtered,currentSection,createArchiveCard);
+    else for(const e of filtered)grid.append(createArchiveCard(e));
     $("#archive-count").textContent=filtered.length+" "+(filtered.length===1?"WPIS":"WPISÓW");
     $("#empty-message").hidden=filtered.length!==0;
   }
@@ -315,14 +317,17 @@
     panel.append(note);return panel;
   }
   function openEntry(entry){
+    window.Registry.stop();
     if(entry.cat==="postacie"&&window.CalionCharacterSheet){window.CalionCharacterSheet.open(entry);
-      window.CalionBook?.decorate(entry,$(".cs-content"));return;}
+      const content=$(".cs-content");content.querySelector(".reg-notes")?.remove();
+      window.CalionBook?.decorate(entry,content);window.Registry.annotate(entry,content,entries);return;}
     $("#dialog-tag").textContent=(entry.category||entry.tag)+" / ARCHIWUM CALIONU";
     $("#dialog-title").textContent=entry.title;
     $("#dialog-subtitle").textContent=entry.sub;
     const body=$("#dialog-body");body.replaceChildren();
     window.CalionRichText.blocks(body,entry.body);
     window.CalionBook?.decorate(entry,body);
+    if(["frakcje","rasy","biblioteka"].includes(entry.cat))window.Registry.annotate(entry,body,entries);
     const notes=fieldNotes(entry);
     if(notes)body.prepend(notes);
     const dialog=$("#lore-dialog");
@@ -360,7 +365,7 @@
     collection.classList.toggle("guild-page",section!=="swiat");
     collection.classList.toggle("world-atlas",section==="swiat");
     collection.classList.toggle("history-chronicles",section==="historia");
-    collection.classList.toggle("lore-collection",["postacie","bestiariusz","frakcje","rasy"].includes(section));
+    collection.classList.toggle("lore-collection",["postacie","bestiariusz","frakcje","rasy","biblioteka"].includes(section));
     collection.classList.toggle("character-roster",section==="postacie");
     $("#collection-eyebrow").textContent=s.kicker;
     $("#collection-title").innerHTML=s.title;
@@ -455,7 +460,7 @@
   for(const dialog of [$("#lore-dialog"),$("#character-sheet-dialog")]){
     dialog?.addEventListener("close",()=>{
       if(!dialog.open&&location.hash.startsWith("#/"+currentSection+"/")&&
-         ["postacie","bestiariusz","frakcje","rasy"].includes(currentSection)&&!$("dialog[open]")){
+         ["postacie","bestiariusz","frakcje","rasy","biblioteka"].includes(currentSection)&&!$("dialog[open]")){
         history.replaceState(null,"","#/"+currentSection);
         document.title=sections[currentSection].kicker.split("/")[0].trim()+" | Calion";
       }
@@ -492,7 +497,7 @@
       window.CalionBook?.init(entries);
       window.CalionTown.init(data,games);
       window.CalionCreator.init(entries);
-      const icons={swiat:"i-map",historia:"i-book",postacie:"i-crown",frakcje:"i-shield",bestiariusz:"i-skull",rasy:"i-book"};
+      const icons={swiat:"i-map",historia:"i-book",postacie:"i-crown",frakcje:"i-shield",bestiariusz:"i-skull",rasy:"i-book",biblioteka:"i-book"};
       catalog=entries.map(e=>({id:e.id,title:e.title,cat:e.cat,icon:icons[e.cat],text:entryText(e)}))
         .concat(games.filter(g=>g.available).map(g=>({id:g.id,title:g.name,cat:"gry",icon:g.icon,text:gameText(g)})));
       $("#index-open").disabled=false;

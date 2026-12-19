@@ -4,25 +4,7 @@
   // W aktach znajdują się wyłącznie informacje fabularne dostępne w kronikach.
   // Nie przedstawiamy mechaniki rozgrywki, rang ani inwentarza jako wiedzy gildii.
   const profiles={
-    "daren-velk":{
-      portrait:"./assets/images/daren-velk.webp",
-      facts:[
-        ["Rasa","Bestiolud (czarny lis)"],["Wiek","27 lat"],
-        ["Znany jako","Czarny Lis"],["Miejsce pochodzenia","Slumsy Calionu"],
-        ["Zajęcie","Złodziej"],["Dawne powiązania","Noktus"]
-      ],
-      quote:"„Jeśli nie widzisz pułapki, to znaczy, że już w niej stoisz.”",
-      mentions:[
-        ["Śledztwo w sprawie Noktusa","Współpracował z Loranem Daskiem i Thanem Runehartem. Podczas zawalenia domu ocalił Thane'a, po czym zniknął."],
-        ["Sytuacja obecna","Noktus uważa go za zdrajcę. Straż Calionu rozpoczęła poszukiwania."]
-      ],
-      relations:[
-        ["Kanarek","Mentorka i przybrana matka; zniknęła w tajemniczych okolicznościach."],
-        ["Ralfor Żelaznobrody","Przyjaciel, mistrz kowalstwa z Calionu."],
-        ["Olshia Thornclaw","Znajoma z dzieciństwa."],
-        ["Noktus","Dawna organizacja, obecnie uznająca go za zdrajcę."]
-      ]
-    },
+    "daren-velk":{facts:[["Rasa","Bestiolud (lis)"],["Przydomek","Czarny Lis"],["Przynależność","Niepotwierdzona"]]},
     "ralfor":{
       portrait:"./assets/images/ralfor.webp",
       facts:[
@@ -72,7 +54,7 @@
       mentions:[["Zatrzymanie","W przeszłości zatrzymany przez Rendala Korra; zwolniony wobec niewystarczających dowodów."]]
     },
     "dorian-flinch":{
-      facts:[["Znany jako","Mr. Fox"],["Powiązania","Noktus"],["Dziedzina","Magia krwi"],["Stan akt","Niepełne"]]
+      facts:[["Znany jako","Mr. Fox"],["Stan akt","Niepełne"]]
     },
     "lusianne-aerinvale":{
       facts:[["Rasa","Elfka"],["Zajęcie","Zielarka i pomoc szpitalna"],["Miejsce pracy","Szpital Calionu"],["Miejsce pochodzenia","Nieustalone w miejskich aktach"]],
@@ -110,7 +92,7 @@
         <div id="cs-details" class="cs-details">
           <section class="cs-story-section">
             <span class="cs-section-no">II / NOTATKI ARCHIWISTY</span>
-            <h3>Ustalenia i przebieg sprawy</h3>
+            <h3>Z dziennika Gildii</h3>
             <div id="cs-story" class="cs-story"></div>
           </section>
           <aside id="cs-sidebar" class="cs-sidebar" aria-label="Dodatkowe zapiski z archiwum">
@@ -166,8 +148,8 @@
     if(window.CalionRichText?.blocks)window.CalionRichText.blocks(story,entry.body||[]);
     else for(const line of entry.body||[]){const p=document.createElement("p");p.textContent=line;story.append(p);}
     addItems("#cs-mentions-section","#cs-mentions",profile.mentions);
-    addItems("#cs-relations-section","#cs-relations",profile.relations);
-    $("#cs-sidebar").hidden=!(profile.mentions?.length||profile.relations?.length);
+    addItems("#cs-relations-section","#cs-relations",entry.folio?.people?[]:profile.relations);
+    $("#cs-sidebar").hidden=!(profile.mentions?.length||(!entry.folio?.people&&profile.relations?.length));
     $("#cs-details").classList.toggle("cs-details-no-sidebar",$("#cs-sidebar").hidden);
     const rumorSection=$("#cs-rumors-section"),rumorList=$("#cs-rumors");
     rumorList.replaceChildren();

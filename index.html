@@ -16,14 +16,15 @@
   <link rel="stylesheet" href="./assets/games-hub.css?v=0.0.82">
   <script src="./assets/portraits.js?v=0.0.82" defer></script>
   <script src="./assets/rich-text.js?v=0.0.82" defer></script>
-  <script src="./assets/character-sheet.js?v=0.0.84" defer></script>
+  <script src="./assets/character-sheet.js?v=0.0.85" defer></script>
   <link rel="stylesheet" href="./assets/book.css?v=0.0.88">
   <script src="./assets/ambience.js?v=0.0.86" defer></script>
   <script src="./assets/book.js?v=0.0.127" defer></script>
-  <script defer src="./assets/living.js?v=1"></script>
+  <script defer src="./assets/living.js?v=2"></script>
   <script defer src="./assets/creator.js?v=1"></script>
   <script src="./assets/calion-auth.js?v=0.0.88" defer></script>
-  <script src="./assets/app.js?v=0.1.1" defer></script>
+  <script defer src="./assets/registry.js?v=1"></script>
+  <script src="./assets/app.js?v=0.1.2" defer></script>
   <script src="./assets/game-hub.js?v=0.0.82" defer></script>
   <link rel="stylesheet" href="./assets/indeks.css?v=0.0.83">
   <link rel="stylesheet" href="./assets/hearth.css?v=1">
@@ -31,6 +32,7 @@
   <link rel="stylesheet" href="./assets/collections.css?v=0.0.85">
   <link rel="stylesheet" href="./assets/living.css?v=1">
   <link rel="stylesheet" href="./assets/bestiary.css?v=1">
+  <link rel="stylesheet" href="./assets/registry.css?v=1">
 </head>
 <body class="tavern-theme">
 <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -63,6 +65,7 @@
       <a href="#/postacie" data-nav="postacie">Postacie</a>
       <a href="#/bestiariusz" data-nav="bestiariusz">Bestiariusz</a>
       <a href="#/frakcje" data-nav="frakcje">Frakcje</a>
+      <a href="#/biblioteka" data-nav="biblioteka">Biblioteka</a>
       <a href="#/rasy" data-nav="rasy">Rasy</a>
       <a href="#/gry" data-nav="gry">Gry</a>
     </nav>
@@ -111,7 +114,7 @@
       <p id="town-visit"></p><div id="town-latest"></div>
       <details id="town-archive"><summary>Starsze wieści</summary><div></div></details>
     </div>
-    <a class="town-invite" href="#/gry/zagadka"><span class="town-label">ZAGADKA DNIA</span><b>Kto siedzi w karczmie?</b><span id="town-play">Odkryj pierwszą wskazówkę →</span></a>
+    <a class="town-invite" href="#/gry/zagadka"><span class="town-label">ZAGADKA TYGODNIA</span><b>Kto siedzi w karczmie?</b><span id="town-play">Odkryj pierwszą wskazówkę →</span></a>
   </section>
   <section class="tavern-board" aria-labelledby="board-title">
     <div class="tavern-board-head">
@@ -191,7 +194,7 @@
     </div>
   </section>
 </div>
-<section id="riddle" hidden aria-label="Zagadka dnia"></section>
+<section id="riddle" hidden aria-label="Zagadka tygodnia"></section>
 <section id="collection-view" class="inner-page" hidden aria-live="polite">
     <div class="inner-hero"><span id="collection-eyebrow" class="eyebrow"></span><h1 id="collection-title"></h1><p id="collection-desc"></p></div>
     <div class="collection-toolbar"><label class="search-field"><span aria-hidden="true">⌕</span><input aria-label="Szukaj w tym dziale" id="archive-search" type="search" placeholder="Szukaj w archiwum..." autocomplete="off"></label><span id="archive-count" class="archive-count"></span></div>

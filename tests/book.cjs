@@ -52,7 +52,7 @@ vm.runInNewContext(fs.readFileSync(__dirname+"/../assets/rich-text.js","utf8"),{
 const tick=()=>new Promise(r=>setImmediate(r));
 (async()=>{
  const api=window.CalionBook;api.init(data);
- function links(id,text,visible=text){
+ function links(id,text,visible=text.replace(/\[\[[a-z0-9_-]+\|([^\]]+)\]\]/g,"$1")){
    const el=node(),parts=[];
    el.textNodes=[{data:text,parentElement:{closest:()=>false},parts}];
    api.decorate(index.get(id),el,false);
@@ -87,7 +87,7 @@ const tick=()=>new Promise(r=>setImmediate(r));
  }
  const daren="Loranem Daskiem oraz Thanem Runehartem. Uratował Runeharta.";
  assert.deepEqual(links("daren-velk",daren),[["Loranem Daskiem","#/postacie/loran-dask"],["Thanem Runehartem",url],["Runeharta",url]]);
- assert.deepEqual(links("daren-velk","Daren Velk i Noktus. XThane Runehartowy"),[]);
+ assert.deepEqual(links("daren-velk","Daren Velk i Noktus. XThane Runehartowy"),[["Noktus","#/frakcje/noktus"]]);
  assert.deepEqual(links("thane-runehart","Darena Velka"),[["Darena Velka","#/postacie/daren-velk"]]);
  for(const e of data)for(const [,href] of links(e.id,e.body.join(" ")))assert.notEqual(href,"#/"+e.cat+"/"+e.id);
  const host=node();api.decorate(index.get("lokar"),host);

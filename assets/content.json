@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.130",
+  "version": "0.0.131",
   "entries": [
     {
       "id": "miasto-calion",
@@ -229,11 +229,10 @@
       "title": "Daren Velk",
       "sub": "Czarny Lis",
       "tag": "Postacie Calionu",
-      "teaser": "W aktach odnotowany w związku ze śledztwem dotyczącym Noktusa. Po zawaleniu jednego z domów zniknął.",
+      "teaser": "Bestiolud o lisich cechach. W zapisach z portu częściej występuje pod przydomkiem Czarny Lis.",
       "body": [
-        "### **Tożsamość.** \nDaren Velk, nazywany *Czarnym Lisem*, jest bestioludem o lisich cechach. Według posiadanych informacji należał wcześniej do organizacji zwanej **Noktusem**.",
-        "### **Przebieg sprawy.** \nPodczas dochodzenia dotyczącego Noktusa współpracował z sierżantem **Loranem Daskiem** oraz Poszukiwaczem **Thanem Runehartem**. Gdy w wyniku uruchomienia pułapki zawalił się dom, Daren uratował Runeharta. Sam zniknął po zdarzeniu.",
-        "### **Stan akt.** \nStraż Calionu rozpoczęła poszukiwania Darena Velka. Według dostępnych wiadomości Noktus uznał go za zdrajcę. Jego dalsze losy pozostają nieustalone."
+        "### **Rysopis.**\nCzarne lisie uszy i ogon. W aktach jako miejsce pochodzenia wskazano slumsy Calionu.",
+        "### **Wzmianki w dokumentach.**\nNazwisko Velka odnotowano w materiałach dotyczących [[noktus|Noktusa]]. Zeznania o dawnych kontaktach nie wystarczają do ustalenia jego obecnej przynależności."
       ],
       "characterGroup": "polswiatek",
       "portrait": "assets/images/portraits/daren-velk-abe915455f110e09.webp",
@@ -249,7 +248,13 @@
         "thane-runehart",
         "puste-maski",
         "noktus"
-      ]
+      ],
+      "folio": {
+        "number": "0001",
+        "date": "Rok 825 · Calion",
+        "people": "thane-runehart | Wymieniony w tym samym dochodzeniu.\nloran-dask | Prowadził czynności w sprawie Velka.\nralfor | Kowal, któremu Velk powierzał broń.\nkanarek | W relacjach z młodości Velka występuje jako jego opiekunka.",
+        "note": "Wypisy sporządzono pod nazwiskiem i przydomkiem używanym w zeznaniach. Przy kwerendzie sprawdzić także hasło „Czarny Lis”."
+      }
     },
     {
       "id": "ralfor",
@@ -271,7 +276,13 @@
       ],
       "rumors": [
         "Wśród Poszukiwaczy krążą opowieści o wyjątkowej jakości broni wykonywanej przez Ralfora."
-      ]
+      ],
+      "folio": {
+        "number": "0002",
+        "date": "Rok 825 · Calion",
+        "people": "daren-velk | Wieloletni klient kuźni.",
+        "reputation": "Warsztat od lat przyjmuje do naprawy broń Poszukiwaczy."
+      }
     },
     {
       "id": "leoryk",
@@ -291,7 +302,12 @@
         "daren-velk",
         "geran-voss",
         "straz-miejska"
-      ]
+      ],
+      "folio": {
+        "number": "0003",
+        "date": "Rok 825 · Calion",
+        "people": "geran-voss | Wspólna służba · Porucznik Straży Portowej\nelmera-valen | Wspólna służba · Porucznik Straży Szlacheckiej\nloran-dask | Wspólna służba · Sierżant Straży Portowej\nrenar-orek | Wspólna służba · Dowódca więzienia i nadzoru przesłuchań\nrendal-korr | Wspólna służba · Sierżant\nharl-daven | Wspólna służba · Porucznik Straży Miejskiej"
+      }
     },
     {
       "id": "elmera-valen",
@@ -308,7 +324,12 @@
       "portrait": "assets/images/portraits/elmera-valen-13e43c9c6a1a34dc.webp",
       "related": [
         "straz-miejska"
-      ]
+      ],
+      "folio": {
+        "number": "0004",
+        "date": "Rok 825 · Calion",
+        "people": "geran-voss | Wspólna służba · Porucznik Straży Portowej\nleoryk | Wspólna służba · Dowódca Straży Miejskiej\nloran-dask | Wspólna służba · Sierżant Straży Portowej\nrenar-orek | Wspólna służba · Dowódca więzienia i nadzoru przesłuchań\nrendal-korr | Wspólna służba · Sierżant\nharl-daven | Wspólna służba · Porucznik Straży Miejskiej"
+      }
     },
     {
       "id": "geran-voss",
@@ -328,7 +349,12 @@
         "leoryk",
         "loran-dask",
         "straz-miejska"
-      ]
+      ],
+      "folio": {
+        "number": "0005",
+        "date": "Rok 825 · Calion",
+        "people": "loran-dask | Sierżant podlegający dowódcy portu.\nlusianne-aerinvale | Zaopatruje strażników w zioła na rany."
+      }
     },
     {
       "id": "loran-dask",
@@ -339,8 +365,7 @@
       "teaser": "Sierżant Straży Portowej, prowadzący działania terenowe i śledztwa w Calionie.",
       "body": [
         "### **Pełniona funkcja.** \nLoran Dask jest sierżantem Straży Miejskiej Calionu, przydzielonym do służby w porcie. Podlega porucznikowi **Geranowi Vossowi**.",
-        "### **Zakres służby.** \nProwadzi działania terenowe i śledztwa na obszarze portu. Sporządzone raporty przekazuje dowódcy.",
-        "### **Odnotowany udział.** \nJego nazwisko pojawia się także w materiałach dotyczących śledztwa w sprawie Noktusa, prowadzonego z udziałem Darena Velka i Thane'a Runeharta."
+        "### **Zakres służby.** \nProwadzi działania terenowe i śledztwa na obszarze portu. Sporządzone raporty przekazuje dowódcy."
       ],
       "characterGroup": "straz",
       "portrait": "assets/images/portraits/loran-dask-45c2ca729cab1678.webp",
@@ -348,7 +373,12 @@
         "daren-velk",
         "geran-voss",
         "straz-miejska"
-      ]
+      ],
+      "folio": {
+        "number": "0006",
+        "date": "Rok 825 · Calion",
+        "people": "geran-voss | Bezpośredni przełożony.\nthane-runehart | Poszukiwacz współpracujący ze strażą."
+      }
     },
     {
       "id": "lokar",
@@ -366,7 +396,11 @@
         "daren-velk",
         "orki",
         "cienie-orklag"
-      ]
+      ],
+      "folio": {
+        "number": "0007",
+        "date": "Rok 825 · Calion"
+      }
     },
     {
       "id": "wargi",
@@ -433,7 +467,7 @@
       "cat": "frakcje",
       "title": "Gildia Poszukiwaczy",
       "sub": "Królewska Gildia Poszukiwaczy Calionu",
-      "tag": "Gildie",
+      "tag": "Instytucje publiczne",
       "teaser": "Uznana przez koronę organizacja przyjmująca zlecenia i organizująca wyprawy.",
       "body": [
         "Królewska Gildia Poszukiwaczy Calionu działa na mocy dekretu Arthela IV.",
@@ -444,14 +478,20 @@
         "ralfor",
         "gildyjna-karczma",
         "miasto-calion"
-      ]
+      ],
+      "folio": {
+        "seat": "Calion",
+        "trade": "Zlecenia, eskorty i wyprawy badawcze",
+        "status": "Działa",
+        "date": "Rok 825"
+      }
     },
     {
       "id": "straz-miejska",
       "cat": "frakcje",
       "title": "Straż Miejska Calionu",
       "sub": "Miecz i prawo królestwa",
-      "tag": "Straż",
+      "tag": "Instytucje publiczne",
       "teaser": "Około sześciuset żołnierzy w kilku formacjach, pod dowództwem kapitana Leoryka.",
       "body": [
         "Straż Miejska Calionu ma zapewniać bezpieczeństwo w mieście, porcie, przy murach i w strefach objętych kontrolą korony.",
@@ -467,56 +507,82 @@
         "rendal-korr",
         "miasto-calion",
         "harl-daven"
-      ]
+      ],
+      "folio": {
+        "seat": "Calion",
+        "trade": "Patrole i ochrona bram",
+        "status": "Działa",
+        "date": "Rok 825",
+        "people": "geran-voss | Porucznik Straży Portowej\nleoryk | Dowódca Straży Miejskiej\nelmera-valen | Porucznik Straży Szlacheckiej\nloran-dask | Sierżant Straży Portowej\nrenar-orek | Dowódca więzienia i nadzoru przesłuchań\nrendal-korr | Sierżant\nharl-daven | Porucznik Straży Miejskiej",
+        "leader": "Leoryk Thalborn",
+        "note": "Około 600 żołnierzy. W wykazie ujęto wyłącznie znanych z nazwiska."
+      }
     },
     {
       "id": "srebrne-skrzydla",
       "cat": "frakcje",
       "title": "Srebrne Skrzydła",
       "sub": "Elitarna Straż Królewska",
-      "tag": "Korona",
+      "tag": "Instytucje publiczne",
       "teaser": "Wybrana formacja odpowiedzialna za ochronę zamku i rodziny królewskiej.",
       "body": [
         "Srebrne Skrzydła są elitarną częścią sił chroniących strefę zamkową i rodzinę królewską.",
         "To jedna z najbardziej prestiżowych i najmniej dostępnych dla zwykłych mieszkańców formacji Calionu."
-      ]
+      ],
+      "folio": {
+        "seat": "Strefa zamkowa",
+        "trade": "Ochrona rodziny królewskiej",
+        "status": "Działa",
+        "date": "Rok 825"
+      }
     },
     {
       "id": "kosciol",
       "cat": "frakcje",
       "title": "Kościół Światła",
       "sub": "Wiara w Atherosa",
-      "tag": "Religia",
+      "tag": "Wspólnoty wiary",
       "teaser": "Oficjalna religia miasta, związana z prawem, uzdrowieniem i porządkiem.",
       "body": [
         "Kościół Światła jest główną religią Calionu. Jego patronem jest Atheros, Pan Światła, kojarzony z prawem, nadzieją, uzdrowieniem i równowagą.",
         "Kościół wspiera duchowo mieszkańców, a także współpracuje z władzą świecką, strażnikami i wojskiem.",
         "W jego nauczaniu cień nie jest sam w sobie złem; stanowi również ostrzeżenie i przestrzeń refleksji."
-      ]
+      ],
+      "folio": {
+        "seat": "Calion",
+        "trade": "Kult Atherosa i uzdrawianie",
+        "status": "Działa",
+        "date": "Rok 825"
+      }
     },
     {
       "id": "siewcy",
       "cat": "frakcje",
       "title": "Siewcy Mory",
       "sub": "Ci z Kości i Nici",
-      "tag": "Sekty",
+      "tag": "Akta śledcze",
       "teaser": "Tajemnicza górska sekta związana z Morą Krośniarzem i świętym grzybem Kośniakiem.",
       "body": [
         "Siewcy Mory działają w górzystych rejonach północy, zwłaszcza w okolicach Durnhollow.",
         "Czczą Morę Krośniarza i budują kamienne świątynie na platformach osadzonych w stromych ścianach skalnych.",
         "Ich rytuały są związane z Kośniakiem, grzybem uprawianym w zimnych, wilgotnych i ciemnych jaskiniach. Kościół Światła uważa ich poglądy za herezję."
-      ]
+      ],
+      "folio": {
+        "seat": "Góry w okolicach Durnhollow",
+        "trade": "Kult Mory",
+        "status": "Materiały dochodzeniowe",
+        "date": "Rok 825"
+      }
     },
     {
       "id": "the-boss",
       "cat": "frakcje",
       "title": "The Boss",
       "sub": "Znana drużyna Najemników",
-      "tag": "Drużyny",
+      "tag": "Najemnicy",
       "teaser": "Najemnicy Matthew Corvena. Obok wojowników w składzie figurują między innymi kapłan, alchemik i dwóch zwiadowców.",
       "body": [
-        "### **Zapis z rejestru.**\nNajemnicy Matthew Corvena. Obok wojowników w składzie figurują między innymi kapłan, alchemik i dwóch zwiadowców.",
-        "### **Skład drużyny.**\n- **Thane Runehart** — Szym\n- **Matthew Corven** — Szef drużyny The Boss\n- **Markus Hrodar** — „Graclaw” · Zastępca dowódcy\n- **Eryk Solven** — „Skolss” · Alchemik i kronikarz\n- **Owen Drast** — „Dziku” · Zwiadowca i kucharz\n- **Elias Crowell** — „Raven” · Zwiadowca i informator\n- **Alaric Mendrell** — „Duchowny” · Kapłan i uzdrowiciel\n- **Eddard Stann** — „Szacun” · Mag wsparcia"
+        "Drużynę założył Matthew Corven, zwany Awisem. Kiedy dowódca przekazuje prowadzenie oddziału, zastępuje go Markus Hrodar. W marszu Owen Drast rozpoznaje drogę, a Eryk Solven prowadzi kronikę."
       ],
       "related": [
         "thane-runehart",
@@ -527,18 +593,26 @@
         "elias-crowell",
         "alaric-mendrell",
         "eddard-stann"
-      ]
+      ],
+      "folio": {
+        "seat": "Brak wpisu",
+        "trade": "Zlecenia najemne i rozpoznanie",
+        "status": "Działa",
+        "date": "Rok 825",
+        "people": "thane-runehart | Szym\nmatthew-corven | Szef drużyny The Boss\nmarkus-hrodar | „Graclaw” · Zastępca dowódcy\neryk-solven | „Skolss” · Alchemik i kronikarz\nowen-drast | „Dziku” · Zwiadowca i kucharz\nelias-crowell | „Raven” · Zwiadowca i informator\nalaric-mendrell | „Duchowny” · Kapłan i uzdrowiciel\neddard-stann | „Szacun” · Mag wsparcia",
+        "leader": "Matthew Corven",
+        "deputy": "Markus Hrodar"
+      }
     },
     {
       "id": "bialy-kiel",
       "cat": "frakcje",
       "title": "Biały Kieł Północy",
       "sub": "Drużyna Poszukiwaczy",
-      "tag": "Drużyny",
+      "tag": "Drużyny Poszukiwaczy",
       "teaser": "Pięcioro Poszukiwaczy z północnych szlaków. Każde z nich ma własny sposób na przejście przez zamknięte drzwi.",
       "body": [
-        "### **Zapis z rejestru.**\nPięcioro Poszukiwaczy z północnych szlaków. Każde z nich ma własny sposób na przejście przez zamknięte drzwi.",
-        "### **Skład drużyny.**\n- **Riven Wistlow** — „Riwi” · Dowódca i wojownik\n- **Thoren Jarven** — „Śliski” · Zwiadowca i tropiciel\n- **Branna Røsmir** — „Młotka” · Wojowniczka i specjalistka od pułapek\n- **Sylven Arkaelis** — „Cień z Fogspire” · Łucznik i obserwator\n- **Tamm Veln** — „Półkart” · Skryba terenowy i włamywacz"
+        "W okolicach Cywerii mówią o nich „Białe Kły”. Zwiadowca Thoren sprawdza drogę, Sylven obserwuje teren z dystansu, a przy przeszkodach do pracy przystępują Branna i Tamm."
       ],
       "related": [
         "riven-wistlow",
@@ -546,7 +620,16 @@
         "branna-rosmir",
         "sylven-arkaelis",
         "tamm-veln"
-      ]
+      ],
+      "folio": {
+        "seat": "Szlaki północy · okolice Cywerii",
+        "trade": "Tropienie i walka w terenie",
+        "status": "Działa",
+        "date": "Rok 825",
+        "people": "riven-wistlow | „Riwi” · Dowódca i wojownik\nthoren-jarven | „Śliski” · Zwiadowca i tropiciel\nbranna-rosmir | „Młotka” · Wojowniczka i specjalistka od pułapek\nsylven-arkaelis | „Cień z Fogspire” · Łucznik i obserwator\ntamm-veln | „Półkart” · Skryba terenowy i włamywacz",
+        "leader": "Riven Wistlow",
+        "reputation": "We wsiach wokół Cywerii dobrze pamiętają, jak drużyna odbijała dzieci z rąk bandytów."
+      }
     },
     {
       "id": "ludzie",
@@ -554,11 +637,15 @@
       "title": "Ludzie",
       "sub": "Powszechny lud Calionu",
       "tag": "Rasy",
-      "teaser": "Najbardziej obecni w codziennym życiu miast i portowych traktów.",
+      "teaser": "Kupcy, strażnicy i uczeni spotykani od nabrzeża po dwór królewski.",
       "body": [
-        "Ludzie są jednym z ludów zamieszkujących świat Calionu.",
-        "Występują we wszystkich warstwach społeczeństwa, wśród kupców, rzemieślników, strażników i Poszukiwaczy. Ich zalety i ograniczenia są opisane w księdze ras."
-      ]
+        "### **Z obserwacji Gildii**\nUrzędnicy Gildii spotykają ludzi w niemal każdym fachu. Krótkie życie daje im mniej czasu na opanowanie jednego kunsztu niż elfom. Łatwo za to zmieniają fach, miejsce zamieszkania i sposób zarobku."
+      ],
+      "folio": {
+        "life": "około 75 lat",
+        "date": "Rok 825",
+        "people": "thane-runehart | Szym\nriven-wistlow | „Riwi” · Dowódca i wojownik\nmatthew-corven | Szef drużyny The Boss"
+      }
     },
     {
       "id": "elfy",
@@ -566,14 +653,18 @@
       "title": "Elfy",
       "sub": "Lud o odmiennej tradycji",
       "tag": "Rasy",
-      "teaser": "Jedna z ras opisywanych w kompendium, obok elfów nocnych.",
+      "teaser": "Łucznicy, zielarze i badacze żywiołów, którzy potrafią poświęcić jednemu rzemiosłu całe ludzkie życie.",
       "body": [
-        "Elfy są osobnym ludem świata Calionu. Kroniki ras przedstawiają ich zalety, wady i relacje z innymi mieszkańcami krainy.",
-        "W uniwersum istnieją również Nocne Elfy, opisane jako odrębna grupa."
+        "### **Z obserwacji Gildii**\nBystrym zmysłom i cierpliwości zawdzięczają sławę łuczników. Ludzie czasem biorą długi namysł elfów za wyniosłość. W Calionie elfia magia natury przydaje się zarówno przy szpitalu, jak i w służbie przy bramach."
       ],
       "related": [
         "lusianne-aerinvale"
-      ]
+      ],
+      "folio": {
+        "life": "do około 300 lat",
+        "date": "Rok 825",
+        "people": "harl-daven | Porucznik Straży Miejskiej\nlusianne-aerinvale | Lusia\nsylven-arkaelis | „Cień z Fogspire” · Łucznik i obserwator\nsith-ravel | „Cień” · Zwiadowca"
+      }
     },
     {
       "id": "nocne-elfy",
@@ -581,11 +672,14 @@
       "title": "Nocne Elfy",
       "sub": "Odrębna grupa elfów",
       "tag": "Rasy",
-      "teaser": "Lud opisany w kronikach ras jako osobna społeczność o własnych cechach.",
+      "teaser": "W kronikach zielarzy wyróżnia je odporność na wiele trucizn i chorób.",
       "body": [
-        "Nocne Elfy mają osobny rozdział w kompendium ras świata Calionu.",
-        "Szczegółowy opis ich społeczności, zalet i wad zostanie przeniesiony do portalu w następnych wersjach."
-      ]
+        "### **Z obserwacji Gildii**\nZnajomość klątw i zaklęć osłabiających budzi nieufność. Wielu żyje na uboczu. Gildia przestrzega przed przypisywaniem każdemu spotkanemu nocnemu elfowi praktyk opisanych w aktach magów."
+      ],
+      "folio": {
+        "life": "do około 300 lat",
+        "date": "Rok 825"
+      }
     },
     {
       "id": "krasnoludy",
@@ -593,14 +687,18 @@
       "title": "Krasnoludy",
       "sub": "Rzemieślnicy i mistrzowie run",
       "tag": "Rasy",
-      "teaser": "Szczególnie cenione są ich umiejętności kowalskie i obróbka metalu.",
+      "teaser": "Mistrzowie stopów i run wiążących magię z przedmiotem.",
       "body": [
-        "Krasnoludy zamieszkują świat Calionu i są związane m.in. z rzemiosłem oraz kowalstwem.",
-        "Krasnoludzcy rzemieślnicy nadzorują czystość stopów przy produkcji królewskich monet. Mistrz Ralfor jest jednym z najbardziej znanych kowali miasta."
+        "### **Z obserwacji Gildii**\nW mieście nadzorują między innymi czystość stopów. Kowal potrafi zamknąć działanie runy w orężu. Ciężka budowa daje oparcie w zwarciu, utrudnia jednak szybki pościg."
       ],
       "related": [
         "ralfor"
-      ]
+      ],
+      "folio": {
+        "life": "około 150 lat",
+        "date": "Rok 825",
+        "people": "ralfor | Krasnoludzki mistrz kowali\nbranna-rosmir | „Młotka” · Wojowniczka i specjalistka od pułapek"
+      }
     },
     {
       "id": "orki",
@@ -608,14 +706,18 @@
       "title": "Orki",
       "sub": "Lud obecny w kronikach ras",
       "tag": "Rasy",
-      "teaser": "Jedna z ras świata Calionu, z własnym rozdziałem w kompendium.",
+      "teaser": "Siła i wytrzymałość orków są dobrze znane wśród najemników.",
       "body": [
-        "Orki są jednym z opisanych ludów uniwersum Calionu.",
-        "Materiały świata zawierają osobne omówienie ich mocnych i słabych stron. Szczegółową charakterystykę dodamy w kolejnych odsłonach archiwum."
+        "### **Z obserwacji Gildii**\nW zwarciu polegają na sile i instynkcie. W ciasnym przejściu tarczownik potrafi zatrzymać kilku napastników. O porywczości orków krąży wiele opowieści, lecz Borga Hald słynie właśnie z opanowania."
       ],
       "related": [
         "lokar"
-      ]
+      ],
+      "folio": {
+        "life": "około 60–70 lat",
+        "date": "Rok 825",
+        "people": "lokar | Ork z pobliskich lasów\nborga-hald | „Mur” · Obrońca\ngarr-hald | „Młot” · Wojownik"
+      }
     },
     {
       "id": "bestioludzie",
@@ -623,15 +725,26 @@
       "title": "Bestioludzie",
       "sub": "Lisy, koty, wilki, niedźwiedzie i ptaki",
       "tag": "Rasy",
-      "teaser": "Rozmaite społeczności bestioludzi, mające swoje cechy i tradycje.",
+      "teaser": "Wśród tropicieli, strażników i mieszkańców portu spotyka się przedstawicieli wielu odmian.",
       "body": [
-        "Bestioludzie obejmują w świecie Calionu różne grupy, w tym lisy, koty, wilki, niedźwiedzie i ptaki.",
-        "Każda grupa ma własny rozdział w kronikach ras i odmienną charakterystykę."
+        "### **Z obserwacji Gildii**\nWyostrzone zmysły pomagają w zwiadzie. W mieście bestioludzie często spotykają się z nieufnością. Zapiski o zwyczajach poszczególnych grup oddają obserwacje podróżnych, a nie usposobienie każdej osoby.",
+        "### Lisy\nCicho stawiają kroki. W negocjacjach polegają na sprycie, a w starciu na zwinności. Ustępują siłą większym odmianom.",
+        "### Koty\nSłyną ze zręczności i łatwości w nawiązywaniu znajomości. Ciekawość potrafi zaprowadzić je w kłopoty.",
+        "### Wilki\nW walce używają pazurów i zębów. Dobrze współdziałają w grupie. Relacje o ich dumie często pochodzą od rywali.",
+        "### Niedźwiedzie\nCiężkie i powolne, wyjątkowo silne w zwarciu. W opisach podróżnych powtarza się ich spokój.",
+        "### Ptaki\nDoskonały wzrok sprzyja obserwacji z góry. Lot lub szybowanie wymagają przestrzeni i lekkiego ekwipunku.",
+        "### Rysie\nIlan Vor dobrze widzi w półmroku, a ślady rozpoznaje także po zapachu. To zapis pojedynczej obserwacji.",
+        "### Szopy\nTamm Veln potrafi równie sprawnie prowadzić zapiski i otwierać zamki. Gildia zna zbyt mało przykładów, by uogólniać."
       ],
       "related": [
         "daren-velk",
         "olshia-thornclaw"
-      ]
+      ],
+      "folio": {
+        "life": "około 60 lat",
+        "date": "Rok 825",
+        "people": "daren-velk | Czarny Lis\nolshia-thornclaw | Kocia złodziejka\nrenar-orek | Dowódca więzienia i nadzoru przesłuchań\nilan-vor | „Szepty” · Tropiciel\ntamm-veln | „Półkart” · Skryba terenowy i włamywacz"
+      }
     },
     {
       "id": "poltdemony",
@@ -639,11 +752,14 @@
       "title": "Półdemony",
       "sub": "Potomkowie demonów",
       "tag": "Rasy",
-      "teaser": "Ich pochodzenie wciąż budzi obawy po Wielkiej Wojnie z Demonami.",
+      "teaser": "Rogi i ogon bywają ukryte pod iluzją. Kolor skóry zależy od pochodzenia rodziny.",
       "body": [
-        "Półdemony są obecne w uniwersum Calionu. Ich pochodzenie budzi lęk i nieufność części mieszkańców świata.",
-        "Ślady Wielkiej Wojny z Demonami nadal wpływają na to, jak inne rasy postrzegają istoty mające demoniczne cechy."
-      ]
+        "### **Z obserwacji Gildii**\nOd czasu wojny z demonami mieszkańcy nieufnie patrzą na półdemony. Krążą opowieści o cieniach spóźnionych o krok za właścicielem. Pojedyncza taka relacja nie wystarcza do ustalenia czyjegoś pochodzenia."
+      ],
+      "folio": {
+        "life": "nieustalona",
+        "date": "Rok 825"
+      }
     },
     {
       "id": "olshia-thornclaw",
@@ -663,7 +779,11 @@
       ],
       "rumors": [
         "W mieście opowiada się, że Olshia zdobywa żywność kradzieżą, aby pomagać osieroconym dzieciom z portu."
-      ]
+      ],
+      "folio": {
+        "number": "0008",
+        "date": "Rok 825 · Calion"
+      }
     },
     {
       "id": "kanarek",
@@ -682,7 +802,11 @@
       "related": [
         "daren-velk",
         "noktus"
-      ]
+      ],
+      "folio": {
+        "number": "0009",
+        "date": "Rok 825 · Calion"
+      }
     },
     {
       "id": "kael-dravos",
@@ -700,7 +824,11 @@
       "rumors": [
         "Niektórzy łączą Kaela Dravosa z dawną legendą o **Niebieskim Wilku**. Charakter tego powiązania pozostaje niejasny.",
         "Według krążących opowieści w pobliżu Razora bywa widywana zjawa wilka. Doniesień tych nie potwierdzono."
-      ]
+      ],
+      "folio": {
+        "number": "0010",
+        "date": "Rok 825 · Calion"
+      }
     },
     {
       "id": "thane-runehart",
@@ -711,8 +839,7 @@
       "teaser": "Poszukiwacz pochodzący z Durnhollow. Członek drużyny The Boss, odnotowany w zadaniach Gildii.",
       "body": [
         "### **Tożsamość i przynależność.**\nThane Runehart, zwany *Szymem*, pochodzi z **Durnhollow**. Od kilku lat należy do drużyny **The Boss**.",
-        "### **Współpraca z Gildią.**\nNiejednokrotnie pomagał Poszukiwaczom w działaniach przeciw potworom w okolicach Calionu. Walczy dwoma krótkimi mieczami ozdobionymi runami.",
-        "### **Odnotowane zadanie.**\nPodczas dochodzenia dotyczącego spisku Noktusa powierzono mu, wspólnie z sierżantem **Loranem Daskiem**, nadzorowanie **Darena Velka**."
+        "### **Współpraca z Gildią.**\nNiejednokrotnie pomagał Poszukiwaczom w działaniach przeciw potworom w okolicach Calionu. Walczy dwoma krótkimi mieczami ozdobionymi runami."
       ],
       "characterGroup": "najemnicy",
       "portrait": "assets/images/portraits/thane-runehart-c4d178bac521f64a.webp",
@@ -724,7 +851,12 @@
       ],
       "rumors": [
         "Wśród członków Gildii pojawia się przypuszczenie, że Runehart nie ujawnił dotąd pełni swoich możliwości. Nie ma na to potwierdzonych zapisów."
-      ]
+      ],
+      "folio": {
+        "number": "0011",
+        "date": "Rok 825 · Calion",
+        "people": "matthew-corven | Dowódca The Boss.\nmarkus-hrodar | Zastępca dowódcy.\nloran-dask | Wspólne działania ze Strażą Portową.\ndaren-velk | Wzmianka w aktach dochodzenia."
+      }
     },
     {
       "id": "renar-orek",
@@ -745,7 +877,12 @@
       ],
       "rumors": [
         "Wśród strażników powtarza się powiedzenie, że Renar nie chodzi na patrol, lecz po prostu pojawia się tam, gdzie jest potrzebny."
-      ]
+      ],
+      "folio": {
+        "number": "0012",
+        "date": "Rok 825 · Calion",
+        "people": "geran-voss | Wspólna służba · Porucznik Straży Portowej\nleoryk | Wspólna służba · Dowódca Straży Miejskiej\nelmera-valen | Wspólna służba · Porucznik Straży Szlacheckiej\nloran-dask | Wspólna służba · Sierżant Straży Portowej\nrendal-korr | Wspólna służba · Sierżant\nharl-daven | Wspólna służba · Porucznik Straży Miejskiej"
+      }
     },
     {
       "id": "rendal-korr",
@@ -764,7 +901,13 @@
       "related": [
         "straz-miejska",
         "harl-daven"
-      ]
+      ],
+      "folio": {
+        "number": "0013",
+        "date": "Rok 825 · Calion",
+        "reputation": "Ceniony za stanowczość. Część strażników zgłasza zastrzeżenia do jego przesłuchań.",
+        "people": "geran-voss | Wspólna służba · Porucznik Straży Portowej\nleoryk | Wspólna służba · Dowódca Straży Miejskiej\nelmera-valen | Wspólna służba · Porucznik Straży Szlacheckiej\nloran-dask | Wspólna służba · Sierżant Straży Portowej\nrenar-orek | Wspólna służba · Dowódca więzienia i nadzoru przesłuchań\nharl-daven | Wspólna służba · Porucznik Straży Miejskiej"
+      }
     },
     {
       "id": "matthew-corven",
@@ -783,7 +926,12 @@
       "related": [
         "thane-runehart",
         "the-boss"
-      ]
+      ],
+      "folio": {
+        "number": "0014",
+        "date": "Rok 825 · Calion",
+        "people": "thane-runehart | Szym\nmarkus-hrodar | „Graclaw” · Zastępca dowódcy\neryk-solven | „Skolss” · Alchemik i kronikarz\nowen-drast | „Dziku” · Zwiadowca i kucharz\nelias-crowell | „Raven” · Zwiadowca i informator\nalaric-mendrell | „Duchowny” · Kapłan i uzdrowiciel\neddard-stann | „Szacun” · Mag wsparcia"
+      }
     },
     {
       "id": "varek-czysty",
@@ -805,7 +953,11 @@
       ],
       "rumors": [
         "W półświatku przypisuje mu się udział w brutalnych zleceniach Noktusa. Wiele z tych relacji nie zostało potwierdzonych."
-      ]
+      ],
+      "folio": {
+        "number": "0015",
+        "date": "Rok 825 · Calion"
+      }
     },
     {
       "id": "dorian-flinch",
@@ -815,15 +967,17 @@
       "tag": "Noktus",
       "teaser": "Dorian Flinch, nazywany Mr. Foxem, jest magiem związanym z Noktusem. Zachowało się niewiele pewnych wiadomości na jego temat.",
       "body": [
-        "### **Tożsamość.** \nDorian Flinch występuje w aktach również pod pseudonimem *Mr. Fox*. Dostępne informacje wiążą go z **Noktusem** oraz praktykami magicznymi określanymi mianem magii krwi.",
-        "### **Ustalenia dotyczące przeszłości.** \nWedług skąpych materiałów, jakie dotarły do Gildii, w dzieciństwie przebywał jako niewolnik w kopalni kryształów niedaleko **Durnhollow**.",
-        "### **Stan akt.** \nDalszy przebieg jego losów jest niedostatecznie udokumentowany. Kartoteka wymaga uzupełnienia na podstawie wiarygodnych relacji."
+        "### **Stan akt.**\nW materiałach dotyczących [[noktus|Noktusa]] pojawia się mag używający imienia Mr. Fox. Brakuje zgodnych zeznań o jego pochodzeniu i zakresie obowiązków."
       ],
       "characterGroup": "polswiatek",
       "portrait": "assets/images/portraits/dorian-flinch-ad08468eab93a3b8.webp",
       "related": [
         "noktus"
-      ]
+      ],
+      "folio": {
+        "number": "0016",
+        "date": "Rok 825 · Calion"
+      }
     },
     {
       "id": "lusianne-aerinvale",
@@ -845,7 +999,13 @@
       "rumors": [
         "Wśród mieszkańców portu Lusianne nazywana bywa *dobrym duchem portu* albo *zieloną czarownicą*.",
         "Na targu można usłyszeć, że elfka rozumie mowę drzew. Doniesień tych nie potwierdzono."
-      ]
+      ],
+      "folio": {
+        "number": "0017",
+        "date": "Rok 825 · Calion",
+        "people": "geran-voss | Kupuje zioła dla podkomendnych.",
+        "reputation": "W porcie nazywana dobrym duchem. Znana z pracy przy szpitalu."
+      }
     },
     {
       "id": "harl-daven",
@@ -863,7 +1023,12 @@
         "rendal-korr",
         "varek-czysty",
         "straz-miejska"
-      ]
+      ],
+      "folio": {
+        "number": "0018",
+        "date": "Rok 825 · Calion",
+        "people": "geran-voss | Wspólna służba · Porucznik Straży Portowej\nleoryk | Wspólna służba · Dowódca Straży Miejskiej\nelmera-valen | Wspólna służba · Porucznik Straży Szlacheckiej\nloran-dask | Wspólna służba · Sierżant Straży Portowej\nrenar-orek | Wspólna służba · Dowódca więzienia i nadzoru przesłuchań\nrendal-korr | Wspólna służba · Sierżant"
+      }
     },
     {
       "id": "varen-kell",
@@ -880,7 +1045,12 @@
       "related": [
         "puste-maski",
         "selian-maro"
-      ]
+      ],
+      "folio": {
+        "number": "0019",
+        "date": "Rok 825 · Calion",
+        "people": "selian-maro | „Run” · Zastępca dowódcy\nborga-hald | „Mur” · Obrońca\ngarr-hald | „Młot” · Wojownik\nsith-ravel | „Cień” · Zwiadowca\nilan-vor | „Szepty” · Tropiciel"
+      }
     },
     {
       "id": "selian-maro",
@@ -897,7 +1067,12 @@
       "related": [
         "puste-maski",
         "varen-kell"
-      ]
+      ],
+      "folio": {
+        "number": "0020",
+        "date": "Rok 825 · Calion",
+        "people": "varen-kell | „Mowa” · Dowódca Pustych Masek\nborga-hald | „Mur” · Obrońca\ngarr-hald | „Młot” · Wojownik\nsith-ravel | „Cień” · Zwiadowca\nilan-vor | „Szepty” · Tropiciel"
+      }
     },
     {
       "id": "borga-hald",
@@ -914,7 +1089,12 @@
       "related": [
         "puste-maski",
         "garr-hald"
-      ]
+      ],
+      "folio": {
+        "number": "0021",
+        "date": "Rok 825 · Calion",
+        "people": "varen-kell | „Mowa” · Dowódca Pustych Masek\nselian-maro | „Run” · Zastępca dowódcy\ngarr-hald | „Młot” · Wojownik\nsith-ravel | „Cień” · Zwiadowca\nilan-vor | „Szepty” · Tropiciel"
+      }
     },
     {
       "id": "garr-hald",
@@ -931,7 +1111,12 @@
       "related": [
         "puste-maski",
         "borga-hald"
-      ]
+      ],
+      "folio": {
+        "number": "0022",
+        "date": "Rok 825 · Calion",
+        "people": "varen-kell | „Mowa” · Dowódca Pustych Masek\nselian-maro | „Run” · Zastępca dowódcy\nborga-hald | „Mur” · Obrońca\nsith-ravel | „Cień” · Zwiadowca\nilan-vor | „Szepty” · Tropiciel"
+      }
     },
     {
       "id": "sith-ravel",
@@ -947,7 +1132,12 @@
       "characterGroup": "najemnicy",
       "related": [
         "puste-maski"
-      ]
+      ],
+      "folio": {
+        "number": "0023",
+        "date": "Rok 825 · Calion",
+        "people": "varen-kell | „Mowa” · Dowódca Pustych Masek\nselian-maro | „Run” · Zastępca dowódcy\nborga-hald | „Mur” · Obrońca\ngarr-hald | „Młot” · Wojownik\nilan-vor | „Szepty” · Tropiciel"
+      }
     },
     {
       "id": "ilan-vor",
@@ -963,19 +1153,22 @@
       "characterGroup": "najemnicy",
       "related": [
         "puste-maski"
-      ]
+      ],
+      "folio": {
+        "number": "0024",
+        "date": "Rok 825 · Calion",
+        "people": "varen-kell | „Mowa” · Dowódca Pustych Masek\nselian-maro | „Run” · Zastępca dowódcy\nborga-hald | „Mur” · Obrońca\ngarr-hald | „Młot” · Wojownik\nsith-ravel | „Cień” · Zwiadowca"
+      }
     },
     {
       "id": "puste-maski",
       "cat": "frakcje",
       "title": "Puste Maski",
       "sub": "Drużyna najemników",
-      "tag": "Drużyny",
+      "tag": "Najemnicy",
       "teaser": "Sześć masek, jeden głos przy ustalaniu warunków. Gildia kieruje do nich zlecenia wymagające szczególnej dyskrecji.",
       "body": [
-        "### **Warunki zlecenia.**\nZleceniodawca może spotkać się z drużyną, omówić zapłatę i rozejść się z najemnikami, nie poznawszy ani jednej twarzy. Ich tożsamość zna wąskie grono osób w Gildii i wśród miejskich władz.",
-        "### **Skład drużyny.**\n- **Varen Kell** — „Mowa” · Dowódca Pustych Masek\n- **Selian Maro** — „Run” · Zastępca dowódcy\n- **Borga Hald** — „Mur” · Obrońca\n- **Garr Hald** — „Młot” · Wojownik\n- **Sith Ravel** — „Cień” · Zwiadowca\n- **Ilan Vor** — „Szepty” · Tropiciel",
-        "### **List gończy.**\nDo siedziby w slumsach dotarł posłaniec z imiennym pismem w sprawie [[daren-velk|Czarnego Lisa]]. W zleceniu zastrzeżono, że poszukiwany ma wrócić żywy."
+        "### **Warunki zlecenia.**\nZleceniodawca może spotkać się z drużyną, omówić zapłatę i rozejść się z najemnikami, nie poznawszy ani jednej twarzy. Ich tożsamość zna wąskie grono osób w Gildii i wśród miejskich władz."
       ],
       "related": [
         "varen-kell",
@@ -986,7 +1179,17 @@
         "ilan-vor",
         "slumsy",
         "daren-velk"
-      ]
+      ],
+      "folio": {
+        "seat": "Slumsy Calionu",
+        "trade": "Poufne zlecenia",
+        "status": "Działa",
+        "date": "Rok 825",
+        "people": "varen-kell | „Mowa” · Dowódca Pustych Masek\nselian-maro | „Run” · Zastępca dowódcy\nborga-hald | „Mur” · Obrońca\ngarr-hald | „Młot” · Wojownik\nsith-ravel | „Cień” · Zwiadowca\nilan-vor | „Szepty” · Tropiciel",
+        "leader": "Varen Kell",
+        "deputy": "Selian Maro",
+        "note": "Przed podpisaniem umowy uzgodnić z dowódcą, kto może poznać nazwisko zleceniodawcy."
+      }
     },
     {
       "id": "cienie-orklag",
@@ -1062,7 +1265,7 @@
       "id": "noktus",
       "title": "Noktus",
       "cat": "frakcje",
-      "tag": "Półświatek",
+      "tag": "Akta śledcze",
       "sub": "Organizacja przestępcza",
       "related": [
         "varek-czysty",
@@ -1073,9 +1276,16 @@
       ],
       "teaser": "W aktach Straży przewijają się nazwiska złodziei, magów i specjalistów od pułapek powiązanych z tą organizacją.",
       "body": [
-        "### **Ustalenia Straży.**\nWśród złodziei Noktusa krąży przysięga „Niech Cień widzi i milczy”. W aktach śledztwa odnotowano także dział Operacji Milczących. Poniższe nazwiska obejmują również osoby zaginione i dawnych członków.",
-        "### **Osoby powiązane.**\n- **Varek Czysty** — Członek Noktusa\n- **Dorian Flinch** — Mr.Fox\n- **Kanarek** — Zaginiona złodziejka\n- **Daren Velk** — Czarny Lis\n- **Nail Silkbind** — „Pająk” · Specjalista od pułapek"
-      ]
+        "Wśród złodziei krąży przysięga „Niech Cień widzi i milczy”. W aktach powtarza się określenie Operacje Milczące. Struktura dowodzenia pozostaje nieustalona."
+      ],
+      "folio": {
+        "seat": "Nieustalona",
+        "trade": "Działalność w półświatku",
+        "status": "Materiały dochodzeniowe",
+        "date": "Rok 825",
+        "people": "varek-czysty | Członek Noktusa\ndorian-flinch | Mr.Fox\nkanarek | Zaginiona złodziejka\nnail-silkbind | „Pająk” · Specjalista od pułapek",
+        "note": "Obecność nazwiska w aktach nie stanowi dowodu członkostwa. Obowiązuje wyciąg jawny."
+      }
     },
     {
       "id": "riven-wistlow",
@@ -1092,7 +1302,12 @@
       "related": [
         "bialy-kiel"
       ],
-      "portrait": "assets/images/portraits/riven-wistlow-d71c413722a5b262.webp"
+      "portrait": "assets/images/portraits/riven-wistlow-d71c413722a5b262.webp",
+      "folio": {
+        "number": "0025",
+        "date": "Rok 825 · Calion",
+        "people": "thoren-jarven | „Śliski” · Zwiadowca i tropiciel\nbranna-rosmir | „Młotka” · Wojowniczka i specjalistka od pułapek\nsylven-arkaelis | „Cień z Fogspire” · Łucznik i obserwator\ntamm-veln | „Półkart” · Skryba terenowy i włamywacz"
+      }
     },
     {
       "id": "thoren-jarven",
@@ -1108,7 +1323,12 @@
       ],
       "related": [
         "bialy-kiel"
-      ]
+      ],
+      "folio": {
+        "number": "0026",
+        "date": "Rok 825 · Calion",
+        "people": "riven-wistlow | „Riwi” · Dowódca i wojownik\nbranna-rosmir | „Młotka” · Wojowniczka i specjalistka od pułapek\nsylven-arkaelis | „Cień z Fogspire” · Łucznik i obserwator\ntamm-veln | „Półkart” · Skryba terenowy i włamywacz"
+      }
     },
     {
       "id": "branna-rosmir",
@@ -1124,7 +1344,12 @@
       ],
       "related": [
         "bialy-kiel"
-      ]
+      ],
+      "folio": {
+        "number": "0027",
+        "date": "Rok 825 · Calion",
+        "people": "riven-wistlow | „Riwi” · Dowódca i wojownik\nthoren-jarven | „Śliski” · Zwiadowca i tropiciel\nsylven-arkaelis | „Cień z Fogspire” · Łucznik i obserwator\ntamm-veln | „Półkart” · Skryba terenowy i włamywacz"
+      }
     },
     {
       "id": "sylven-arkaelis",
@@ -1140,7 +1365,12 @@
       ],
       "related": [
         "bialy-kiel"
-      ]
+      ],
+      "folio": {
+        "number": "0028",
+        "date": "Rok 825 · Calion",
+        "people": "riven-wistlow | „Riwi” · Dowódca i wojownik\nthoren-jarven | „Śliski” · Zwiadowca i tropiciel\nbranna-rosmir | „Młotka” · Wojowniczka i specjalistka od pułapek\ntamm-veln | „Półkart” · Skryba terenowy i włamywacz"
+      }
     },
     {
       "id": "tamm-veln",
@@ -1156,7 +1386,12 @@
       ],
       "related": [
         "bialy-kiel"
-      ]
+      ],
+      "folio": {
+        "number": "0029",
+        "date": "Rok 825 · Calion",
+        "people": "riven-wistlow | „Riwi” · Dowódca i wojownik\nthoren-jarven | „Śliski” · Zwiadowca i tropiciel\nbranna-rosmir | „Młotka” · Wojowniczka i specjalistka od pułapek\nsylven-arkaelis | „Cień z Fogspire” · Łucznik i obserwator"
+      }
     },
     {
       "id": "markus-hrodar",
@@ -1172,7 +1407,12 @@
       ],
       "related": [
         "the-boss"
-      ]
+      ],
+      "folio": {
+        "number": "0030",
+        "date": "Rok 825 · Calion",
+        "people": "thane-runehart | Szym\nmatthew-corven | Szef drużyny The Boss\neryk-solven | „Skolss” · Alchemik i kronikarz\nowen-drast | „Dziku” · Zwiadowca i kucharz\nelias-crowell | „Raven” · Zwiadowca i informator\nalaric-mendrell | „Duchowny” · Kapłan i uzdrowiciel\neddard-stann | „Szacun” · Mag wsparcia"
+      }
     },
     {
       "id": "eryk-solven",
@@ -1188,7 +1428,12 @@
       ],
       "related": [
         "the-boss"
-      ]
+      ],
+      "folio": {
+        "number": "0031",
+        "date": "Rok 825 · Calion",
+        "people": "thane-runehart | Szym\nmatthew-corven | Szef drużyny The Boss\nmarkus-hrodar | „Graclaw” · Zastępca dowódcy\nowen-drast | „Dziku” · Zwiadowca i kucharz\nelias-crowell | „Raven” · Zwiadowca i informator\nalaric-mendrell | „Duchowny” · Kapłan i uzdrowiciel\neddard-stann | „Szacun” · Mag wsparcia"
+      }
     },
     {
       "id": "owen-drast",
@@ -1204,7 +1449,12 @@
       ],
       "related": [
         "the-boss"
-      ]
+      ],
+      "folio": {
+        "number": "0032",
+        "date": "Rok 825 · Calion",
+        "people": "thane-runehart | Szym\nmatthew-corven | Szef drużyny The Boss\nmarkus-hrodar | „Graclaw” · Zastępca dowódcy\neryk-solven | „Skolss” · Alchemik i kronikarz\nelias-crowell | „Raven” · Zwiadowca i informator\nalaric-mendrell | „Duchowny” · Kapłan i uzdrowiciel\neddard-stann | „Szacun” · Mag wsparcia"
+      }
     },
     {
       "id": "elias-crowell",
@@ -1220,7 +1470,12 @@
       ],
       "related": [
         "the-boss"
-      ]
+      ],
+      "folio": {
+        "number": "0033",
+        "date": "Rok 825 · Calion",
+        "people": "thane-runehart | Szym\nmatthew-corven | Szef drużyny The Boss\nmarkus-hrodar | „Graclaw” · Zastępca dowódcy\neryk-solven | „Skolss” · Alchemik i kronikarz\nowen-drast | „Dziku” · Zwiadowca i kucharz\nalaric-mendrell | „Duchowny” · Kapłan i uzdrowiciel\neddard-stann | „Szacun” · Mag wsparcia"
+      }
     },
     {
       "id": "alaric-mendrell",
@@ -1236,7 +1491,12 @@
       ],
       "related": [
         "the-boss"
-      ]
+      ],
+      "folio": {
+        "number": "0034",
+        "date": "Rok 825 · Calion",
+        "people": "thane-runehart | Szym\nmatthew-corven | Szef drużyny The Boss\nmarkus-hrodar | „Graclaw” · Zastępca dowódcy\neryk-solven | „Skolss” · Alchemik i kronikarz\nowen-drast | „Dziku” · Zwiadowca i kucharz\nelias-crowell | „Raven” · Zwiadowca i informator\neddard-stann | „Szacun” · Mag wsparcia"
+      }
     },
     {
       "id": "eddard-stann",
@@ -1252,7 +1512,12 @@
       ],
       "related": [
         "the-boss"
-      ]
+      ],
+      "folio": {
+        "number": "0035",
+        "date": "Rok 825 · Calion",
+        "people": "thane-runehart | Szym\nmatthew-corven | Szef drużyny The Boss\nmarkus-hrodar | „Graclaw” · Zastępca dowódcy\neryk-solven | „Skolss” · Alchemik i kronikarz\nowen-drast | „Dziku” · Zwiadowca i kucharz\nelias-crowell | „Raven” · Zwiadowca i informator\nalaric-mendrell | „Duchowny” · Kapłan i uzdrowiciel"
+      }
     },
     {
       "id": "nail-silkbind",
@@ -1261,13 +1526,271 @@
       "sub": "„Pająk” · Specjalista od pułapek",
       "tag": "Noktus",
       "characterGroup": "polswiatek",
-      "teaser": "W dziale Operacji Milczących Noktusa zajmuje się przygotowaniem terenu do zasadzki.",
+      "teaser": "W półświatku znany jako Pająk. Wzmianki o nim powtarzają się w doniesieniach o pułapkach.",
       "body": [
-        "### **Dane z rejestru.**\nNail Silkbind, pseudonim *Pająk*. Specjalista od pułapek. Przynależność — **Noktus**.",
-        "### **Charakterystyka.**\nW dziale Operacji Milczących Noktusa zajmuje się przygotowaniem terenu do zasadzki. Około trzydziestodwuletni człowiek o manierach arystokraty. Rozpina niemal niewidoczne, magicznie wzmocnione włókna. Wystarczy dotknięcie jednej nici, by wiedział, którędy ktoś nadchodzi."
+        "### **Z zeznań.**\nŚwiadkowie opisują człowieka o spokojnym obejściu i starannych manierach. W doniesieniach o miejscu jego działań powraca szczegół niemal niewidocznych nici.",
+        "### **Stan akt.**\nPodejrzewany o związki z organizacją [[noktus|Noktus]]. Zakres jego obowiązków pozostaje nieustalony."
       ],
       "related": [
         "noktus"
+      ],
+      "folio": {
+        "number": "0036",
+        "date": "Rok 825 · Calion"
+      }
+    },
+    {
+      "id": "zakon-blasku",
+      "cat": "frakcje",
+      "title": "Zakon Złotego Blasku",
+      "sub": "Paladyni Atherosa",
+      "tag": "Wspólnoty wiary",
+      "teaser": "Zbrojne ramię Kościoła Światła.",
+      "body": [
+        "Paladyni odpowiadają bezpośrednio przed Kościołem Światła. Straż Miejska i król nie wydają im rozkazów. Zakon ściga między innymi [[siewcy|Siewców Mory]]."
+      ],
+      "folio": {
+        "seat": "Calion",
+        "trade": "Ochrona Kościoła",
+        "status": "Działa",
+        "date": "Rok 825"
+      }
+    },
+    {
+      "id": "impostorzy",
+      "cat": "frakcje",
+      "title": "Impostorzy",
+      "sub": "Drużyna Razora",
+      "tag": "Najemnicy",
+      "teaser": "Jedna z największych drużyn najemników wymienianych w rejestrach.",
+      "body": [
+        "Dowodzi nimi **Kael Dravos**. Zachowany wykaz nazwisk jest niepełny.",
+        "### Pogłoska\nW karczmach łączy się imię Razora z legendą Niebieskiego Wilka. Gildia nie potwierdza tych opowieści."
+      ],
+      "folio": {
+        "seat": "Brak wpisu",
+        "trade": "Zlecenia najemne",
+        "status": "Działa",
+        "date": "Rok 825",
+        "leader": "Kael Dravos",
+        "people": "kael-dravos | Razor"
+      }
+    },
+    {
+      "id": "lis-ork-1",
+      "cat": "biblioteka",
+      "title": "Zając, Lis i Ork",
+      "sub": "Biblioteka Gildii",
+      "tag": "Historie i legendy",
+      "teaser": "Daren wraca z trzydniowego zlecenia. Huk między drzewami przerywa spokojny marsz.",
+      "body": [
+        "Słońce chyliło się ku zachodowi, a las wokół Calionu tonął w pomarańczowym blasku.\nŚwiatło przesiąkało przez liście niczym krew przez bandaż — ciepłe, ale zwiastujące nadchodzącą noc.\nCzarny Lis, szedł cicho między drzewami, wracając z trzydniowego zlecenia.\nZmęczony, głodny, ale zadowolony — wystarczyło dojść do miasta, oddać raport i wreszcie odpocząć.",
+        "Wtedy usłyszał huk.\nNie odległy, nie przypadkowy — jakby coś potężnego uderzyło o ziemię.",
+        "Daren zatrzymał się, przykucnął i nasłuchiwał.\nLas był zaskakująco cichy. Tylko echo tego dźwięku gdzieś w oddali i szum wiatru.\nPo chwili ruszył w stronę źródła, krok po kroku, cicho jak cień.",
+        "Jego uszy poruszały się lekko przy każdym dźwięku.\nWyczuł zapach potu, ziemi i… żelaza.\nPo kilkunastu metrach zobaczył go.",
+        "Ork.\nOgromny, zielonoskóry, z toporem przewieszonym przez plecy, wymachujący wielkim kijem nad ziemią.\nWidać było, że próbował coś trafić — i robił to z pasją, w której nie było ani krzty gracji.\nLiście leciały w powietrze, ziemia pryskała, a echo jego pomruku niosło się po lesie.",
+        "Daren uniósł brew.\n„Albo szaleniec, albo głodny.”\nPrzez chwilę rozważał, czy to zignorować, ale coś w nim mówiło: jeśli to zostawi, ktoś inny może nie mieć tyle szczęścia.",
+        "Zacisnął dłonie na sztyletach i już miał podejść bliżej, kiedy...\nZ krzaków wyskoczył zając.\nPrzerażony, odbił się od jego nogi i pobiegł dalej.",
+        "Daren nie zdążył nawet przekląć, gdy usłyszał głośne, przeciągłe:",
+        "„HEJ!”",
+        "Podniósł wzrok — i zamarł.\nOrk stał wyprostowany, odwrócony w jego stronę, z twarzą wykrzywioną gniewem.\nIch spojrzenia skrzyżowały się na krótką chwilę, wystarczającą, by Daren zrozumiał jedno:\nbył teraz celem.",
+        "„Kurwa...” — zdążył pomyśleć.",
+        "Odwrócił się i ruszył biegiem między drzewa.\nGałęzie smagały go po ramionach, liście szeleściły za plecami, serce waliło jak dzwon.\nAle nie zdążył uciec daleko — coś uderzyło go w tył głowy z potężną siłą.",
+        "Świat zawirował.\nZiemia stała się miękka, a powietrze ciężkie.\nDaren padł na kolana, potem twarzą w mchy.\nCzuł, jak krew pulsuje mu w skroniach, jakby cały las kręcił się wokół niego.",
+        "Za plecami słychać było ciężkie kroki.",
+        "Lokar:\n(ze złością, pomrukując)\n„Przez ciebie uciekła mi kolacja... Lokar teraz głodny.”",
+        "Daren jęknął, próbując wstać.\nWidział tylko zarys ogromnej sylwetki, gdy ork podchodził bliżej, w słońcu wyglądając jak ruszający się cień.",
+        "Daren:\n„Kurwa... trafił mnie tym?”",
+        "Przetarł czoło, powoli prostując się.\nNogi chwiały się jak u pijaka, ale ręce już instynktownie sięgnęły po sztylety.\nStal błysnęła w półmroku.\nCzarny Lis, mimo bólu, stanął w pozycji obronnej.",
+        "Ork roześmiał się głośno — surowo, donośnie, z nutą dumy.",
+        "Lokar:\n„Mały lisek myśli, że wygra? Ha! Lokar nie lubi lisów.”",
+        "Daren oparł się o drzewo, oddychając ciężko.\nGłos miał chłodny, ale pewny.",
+        "Daren:\n„Nie muszę wygrać. Wystarczy, że przeżyję, a ty nie zjesz tej kolacji.”",
+        "Przez krótką chwilę obaj milczeli.\nTylko szum wiatru i trzask drewna w dłoniach Lokara, który ścisnął kij jeszcze mocniej.",
+        "Lis przeciwko Orkowi.\nCień przeciwko sile.\nW zapachu żywicy i krwi, przy zachodzącym słońcu, zaczynał się ich pierwszy pojedynek.",
+        "Zachód słońca przygasł, a światło rozlało się po lesie jak miód po szkle.\nPowietrze było ciężkie i ciepłe, pełne zapachu żywicy i potu.\nDaren czuł, że świat wokół niego zaczyna się stabilizować — zawroty głowy powoli ustępowały, słuch wracał, serce biło równo.\nAle naprzeciw niego stał Ork.\nWielki, zielony, z toporem większym niż sam Daren i miną, jakby cały świat był mu coś winien.",
+        "Daren uniósł dłoń lekko, próbując zyskać na czasie.",
+        "Daren:\n„Co tu robisz, Orku?”",
+        "Lokar:\n(marszczy brwi, wymachując kijem)\n„Lokar poluje! Królik uciekł… Lis też dobry!”",
+        "Daren:\n„Czyli rozumiem, że chcesz mnie zjeść?”",
+        "Lokar:\n(uśmiechając się szeroko, z wystającymi kłami)\n„Lokar zjeść Lisa!”",
+        "Daren przytaknął, jakby rozmawiał z dzieckiem.\nW głowie już układał plan — kilka sekund rozmowy, dystans, cień, potem może dymna bomba, ucieczka.",
+        "Daren:\n„A gdybym pomógł ci złapać coś innego? Puściłbyś mnie wolno?”",
+        "Lokar:\n(patrząc niepewnie)\n„Lokar nie lubić zabijać gadający Lis... ale Lokar głodny!”",
+        "Daren:\n„Jesteś Lokar, tak? Poczekaj tu, Lokar, a ja ci coś upoluję i wtedy zjesz sobie w spokoju.”",
+        "Lokar:\n„Lokar nie ufać Lis! Lis zawsze oszukiwać Lokar!”",
+        "Daren uniósł brew.\nLis zawsze oszukiwać.\nNo tak — mądrość ludowa w wydaniu orka.",
+        "Daren:\n„Nigdy wcześniej się nie spotkaliśmy, więc nie mogłem cię oszukać.”",
+        "Lokar:\n(kręci głową, z uporem dziecka)\n„Lokar puścić Lisa, a Lis ucieknie!”",
+        "Daren westchnął cicho.\nJuż wiedział, że Orka nie przekona słowami. Ale kupił kilka cennych sekund, wystarczających, by odzyskać równowagę i ustawić się tak, by mógł zrobić unik w każdą stronę.",
+        "Daren:\n„Nie ucieknę. Naprawdę. Też jestem głodny — upoluję więcej i zjemy razem.”",
+        "Lokar:\n(oczy mu się rozświetlają)\n„Lokar i Lis? Zjeść razem? Lokar lubi dużo jeść!”",
+        "Daren uśmiechnął się lekko, robiąc powolny krok w tył.\nMiękko, bezszelestnie, jak cień przesuwający się po ziemi.",
+        "Daren:\n„To upoluję coś dużego. Może jakiegoś dzika? Lubisz dziki, Lokarze?”",
+        "Lokar:\n(rozpromieniony, z uśmiechem od ucha do ucha)\n„O tak! Dzik! Lokar lubić dzik!”",
+        "Zrobił krok naprzód, ale potknął się o wystający korzeń.\nWielkie ciało zachwiało się i runęło z impetem, a jego głowa uderzyła w pień pobliskiego drzewa.\nEcho tego uderzenia rozniosło się po lesie jak grzmot.",
+        "Lokar:\n(ściszonym, wściekłym tonem)\n„Lis oszukać! Zastawiać pułapkę na Lokar! Lokar nie daruje!”",
+        "Daren:\n„Nie, ja naprawdę nie—”",
+        "Nie zdążył dokończyć.\nLokar już sięgnął po siekierę, a ziemia zadrżała, gdy ostrze przecięło powietrze z rykiem jak piorun.\nDrzewo, o które Daren się opierał, pękło jak zapałka i runęło z łoskotem.",
+        "Daren rzucił się w bok w ostatniej chwili, przetaczając się po ziemi.\nSiekiera przecięła powietrze tam, gdzie sekundę wcześniej była jego klatka piersiowa.",
+        "Cień lisa zniknął między drzewami.\nLokar ryknął i zamachnął się ponownie, ale Daren już był za jego plecami — cichy, szybki, z dwoma błyszczącymi ostrzami w dłoniach.",
+        "Daren:\n(cicho, sam do siebie)\n„No to jednak... bez kolacji.”",
+        "Drzewo runęło z trzaskiem, zasypując Daren gałęziami i pyłem.\nLis nie czekał. Rzucił się w bok, tocząc się po ziemi i od razu podnosząc do pozycji bojowej.\nW dłoniach błyszczały dwa sztylety, odbijając ostatnie promienie zachodzącego słońca.",
+        "Lokar ryknął jak rozwścieczony niedźwiedź.\nWielka siekiera uniosła się nad jego głową, odbijając się w świetle jak stalowy piorun.",
+        "Lokar:\n„Lis oszukać! Lokar zgnieść!”",
+        "Siekiera spadła z hukiem.\nZiemia pękła, mech rozprysnął się w powietrzu, a rozbiegające się echo wystraszyło ptaki na pobliskich drzewach.\nDaren był już z boku — jego ruch był tak szybki, że cień nie nadążył za ciałem.",
+        "Przemknął za plecy Orka i zadał dwa błyskawiczne cięcia — jedno w bok, drugie w udo.\nStal syknęła, a skóra Lokara pękła jak gruba skóra dzika.",
+        "Krew popłynęła… ale nie tak, jak Daren się spodziewał.\nOrk spojrzał na rany, parsknął, a potem się zaśmiał.",
+        "Lokar:\n„Mały lisek drapie! Lokar prawie poczuć!”",
+        "Daren cofnął się, szukając lepszej pozycji. Wiedział, że bez magii i trucizn to nie będzie łatwa walka.\nKażdy jego ruch był precyzyjny, wyważony — cięcia, uniki, skoki.\nAle Lokar był jak żywioł.",
+        "Ork szarżował na oślep, z siekierą wijącą się w powietrzu niczym tornado.\nKażdy cios mógł go przeciąć na pół, ale trafiał tylko w drzewa i kamienie.",
+        "Jeden pień rozpadł się na pół.\nKolejny odłamek drzewca przeleciał tuż obok Daren, który wślizgnął się pod ostrzem, przetoczył po ziemi i uderzył sztyletem w kolano Lokara.",
+        "Tym razem ork zawył z bólu, ale zamiast się cofnąć – zamachnął się z wściekłością.\nDaren ledwo uskoczył, a powietrze po ostrzu rozdarło jego płaszcz.",
+        "Cichy syk.\nLis spojrzał na przecięty materiał, potem na Orka i z westchnieniem powiedział:",
+        "Daren:\n„Wiesz, że ten płaszcz był drogi?”",
+        "Lokar:\n„Lokar nie kupować płaszcz. Lokar robić z lisa!”",
+        "Ork ruszył naprzód jak taran, a Daren — jak cień.\nIch taniec był pełen kontrastów:\nlokalne błyski ostrza, pył, ziemia unosząca się w słońcu i rytmiczny dźwięk metalu uderzającego o drewno.",
+        "Daren skakał z korzeni na kamienie, przemykał między drzewami, zostawiając za sobą tylko ślady cięć i odgłosy krótkiego oddechu.\nKażdy jego cios był precyzyjny — ale zbyt płytki, by powalić olbrzyma.",
+        "Lokar za to niszczył wszystko, co stanęło mu na drodze.\nDrzewa łamały się jak patyki, kamienie pękały, a jego ryk odbijał się echem po całym lesie.",
+        "W pewnym momencie Daren wskoczył na powalone drzewo, a Lokar ruszył w jego stronę, trzymając siekierę w obu dłoniach.\nLis czekał.\nW ostatnim momencie zrobił unik w bok — a siekiera wbiła się w pień tak głęboko, że Ork nie mógł jej od razu wyciągnąć.",
+        "Daren wykorzystał chwilę.\nZamach, cięcie po dłoni, kopnięcie w brzuch.\nLokar warknął, chwiejny, z wściekłością w oczach.",
+        "Daren:\n„Nie zrozum mnie źle, nic osobistego… ale jak masz wybierać między dzikiem a mną — wybierz dzika.”",
+        "Lokar:\n(ryczy, szarpiąc siekierę)\n„Lokar wybiera LISA!”",
+        "Ork wyrwał broń z pnia, drzazgi posypały się jak deszcz.\nDaren już wiedział, że to nie walka do końca — to próba przetrwania.",
+        "W tym momencie słońce schowało się całkowicie.\nCienie w lesie zgęstniały, a Daren zniknął w mroku.\nLokar stał sam, dysząc ciężko.\nZ lasu słychać było tylko echo szeptu, ledwie słyszalne, ale wystarczająco wyraźne:",
+        "Daren (z ciemności):\n„Kiedyś się jeszcze spotkamy, Lokarze. Ale wtedy to ja wybiorę teren.”",
+        "Lokar zamrugał, obracając się w stronę głosu, ale był już za późno.\nLis zniknął.",
+        "Został tylko zapach dymu, lekki ślad stóp i śmiech odbijający się echem między drzewami."
+      ],
+      "folio": {
+        "chapter": "1",
+        "date": "Lato 825 · Prolog"
+      }
+    },
+    {
+      "id": "lis-ork-2",
+      "cat": "biblioteka",
+      "title": "Po bitwie",
+      "sub": "Biblioteka Gildii",
+      "tag": "Historie i legendy",
+      "teaser": "Las cichnie. Do wieczora trzeba jeszcze znaleźć miejsce na odpoczynek.",
+      "body": [
+        "Las ucichł.\nNiebo zdążyło już zgasnąć, a ostatnie światło dnia zniknęło za linią drzew.\nDaren szedł długo, kierując się instynktem — byle dalej od tego potwora i od miejsca, gdzie ziemia wciąż pachniała krwią i potem.",
+        "Dopiero gdy był pewien, że Lokar go nie ściga, zatrzymał się.\nUklęknął przy pniu powalonego drzewa i oparł się o jego chropowatą korę.",
+        "Dopiero teraz poczuł ból.\nGłowa pulsowała, krew sączyła się z rozcięcia, a noga drżała przy każdym ruchu.\nNie wiedział nawet, kiedy się zranił — może dostał odłamkiem, może sam źle stanął w pośpiechu.\nNie miało to już znaczenia.",
+        "Zsunął torbę z ramienia i wyjął bandaż, brudny od poprzednich wypraw.\nZacisnął zęby, gdy materiał dotknął rany.\nCiepła krew przesiąkła tkaninę, ale przynajmniej nie lała się już po twarzy.",
+        "Z torby wyjął małą fiolkę — ostatnią miksturę leczniczą.\nSpojrzał na nią chwilę, jakby rozważał, czy warto.\nW końcu wzruszył ramionami i wypił wszystko jednym tchem.\nCiecz była gorzka, pachniała metalem i ziołami.",
+        "Po chwili mięśnie rozluźniły się, a oddech się uspokoił.",
+        "Daren spojrzał w górę — korony drzew zasłaniały większość nieba, ale między nimi widać było kilka gwiazd.\nWdrapał się na najbliższe drzewo, wykorzystując grube gałęzie jak schody.\nNa jednej z nich, wystarczająco szerokiej, by utrzymała jego ciężar, usiadł i oparł się plecami o pień.",
+        "Z wysokości las wyglądał spokojnie — jakby cała walka nigdy się nie wydarzyła.\nCisza, przerywana jedynie szelestem liści i dalekim pohukiwaniem sowy.",
+        "Daren westchnął.\nCzuł, jak sen wdziera się w jego ciało, powoli, nie pytając o pozwolenie.\nJeszcze przez chwilę obserwował las, nasłuchując odgłosów.",
+        "Żadnych kroków.\nŻadnych wrzasków.\nTylko noc.",
+        "Zamknął oczy.\n„Dzik, zając, ork… Ciekawe, co jutro jeszcze mnie pogoni.” — mruknął półgłosem.\nPotem zasnął, z dłonią wciąż opartą o rękojeść sztyletu."
+      ],
+      "folio": {
+        "chapter": "2",
+        "date": "Lato 825 · Prolog"
+      }
+    },
+    {
+      "id": "lis-ork-3",
+      "cat": "biblioteka",
+      "title": "Ork i karczma",
+      "sub": "Biblioteka Gildii",
+      "tag": "Historie i legendy",
+      "teaser": "Lokar dociera do karczmy, ale wciąż myśli o spotkaniu w lesie.",
+      "body": [
+        "Lokar był zraniony, choć bardziej ucierpiała jego duma niż ciało.\nRany po cięciach lisa nie robiły na nim większego wrażenia, ale pusty żołądek już tak.\nWędrował przez las, próbując coś upolować, jednak każdy jego krok niósł się echem — robił tyle hałasu, że nawet ślepy zając by uciekł.",
+        "Lokar:\n„Głupi lis... nie dać mi upolować kolacji.”",
+        "Mruczał pod nosem, wściekły i głodny.\nA gdy gniew się w nim zbierał, zawsze robił to samo — rąbał drzewa.\nWalił w pnie z całą siłą, aż iskry leciały z siekiery, a echo niosło się daleko po lesie.\nTo był jego sposób na odreagowanie.\nNie przestawał, póki mięśnie nie odmawiały posłuszeństwa.",
+        "Kiedy wreszcie się zatrzymał, spocony, z oddechem jak piec, spojrzał na stos drewna.\nNie miał pojęcia, po co to robił.\nAle wiedział jedno — w karczmie zawsze chętnie przyjmą drwa w zamian za jedzenie i nocleg.",
+        "---",
+        "🍺 Karczma „Pod Złotym Mewem”",
+        "Gdy Lokar wszedł do środka, karczma aż zadrżała pod jego ciężarem.\nZostawił drewno przy wejściu i ruszył do lady, stawiając siekierę obok siebie.",
+        "Lokar:\n„Ja mieć drewno... do waszego palenia. Chcieć nocleg. I jeść.”",
+        "Barman — stary, łysy człowiek z brzuchem większym niż beczka — spojrzał na niego i westchnął.\nZnał Lokara. Wiedział, że ten ork rąbie tylko wtedy, gdy coś poszło źle.\nKiwnął głową i bez słowa nalał mu piwo.",
+        "Niedługo potem przed Lokarem pojawiła się misa gorącej zupy, pajda chleba i kufel taniego, lokalnego piwa.\nOrk jadł powoli, cicho, jakby każda łyżka była częścią rytuału.\nGdy skończył, przyniósł drwa do wskazanego miejsca za kuchnią.",
+        "Dziewka karczemna, drobna i z włosami w kolorze miodu, zabrała jego naczynia i skinęła, by poszedł za nią.\nPoprowadziła go po schodach na górę do wspólnej sali, gdzie stało kilka łóżek dla podróżnych.",
+        "Lokar:\n(mruczy, kładąc się z toporem obok)\n„Durny lis...”",
+        "Zamknął oczy, ale jeszcze przez chwilę widział przed sobą tamten cień w lesie.\nCzarny Lis, szybki jak błysk, cichy jak oddech w nocy.",
+        "Wbił wzrok w sufit.\nNie z nienawiści — z uporu.\nBo Lokar nigdy nie zapominał tych, z którymi przegrał.",
+        "Zasnął z ręką na rękojeści topora, a w mroku blizny na jego ciele zajaśniały słabo, jakby ktoś dotknął ich magią.\nBłogosławieństwo Szamanki działało – jego rany zaczęły się zasklepiać, a oddech uspokoił.",
+        "Na zewnątrz zawył wiatr.\nLokar odwrócił się na bok i mruknął sennie:\n„Następnym razem… Lis nie ucieknie.”"
+      ],
+      "folio": {
+        "chapter": "3",
+        "date": "Lato 825 · Prolog"
+      }
+    },
+    {
+      "id": "zielnik-kosniak",
+      "cat": "biblioteka",
+      "title": "Kośniak w świetle pochodni",
+      "sub": "Biblioteka Gildii",
+      "tag": "Zielnik",
+      "teaser": "Gdzie szukać mlecznej poświaty i dlaczego bywa niewidoczna?",
+      "body": [
+        "W zimnych, mokrych jaskiniach szukaj bladych wachlarzy przypominających żebra. Światło pochodni zagłusza ich delikatną poświatę.",
+        "[[kosniak|Kośniak]] pojawia się w opisach obrzędów Siewców Mory. Spożycie grzyba może wywołać omamy."
+      ]
+    },
+    {
+      "id": "runy-swiatla",
+      "cat": "biblioteka",
+      "title": "Światło w Orklagu",
+      "sub": "Biblioteka Gildii",
+      "tag": "Grimuar",
+      "teaser": "Zapis o runicznych iskrach i klejnotach płomienia.",
+      "body": [
+        "W gęstwinie Orklagu iskra potrafi zdziałać więcej niż miecz. Płomień rozprasza [[cienie-orklag|Cienie]], choć stal przechodzi przez nie bez oporu.",
+        "W jaskiniach światło działa inaczej. Rozjaśnia kamuflaż łusek, a ostre światło run spowalnia reakcje [[lizardy|Lizardów]]."
+      ]
+    },
+    {
+      "id": "luk-davena",
+      "cat": "biblioteka",
+      "title": "Łuk z runicznego dębu",
+      "sub": "Biblioteka Gildii",
+      "tag": "Zbrojownia",
+      "teaser": "Wypis z oględzin wyposażenia dowódcy patroli.",
+      "body": [
+        "**Harl Daven** nosi łuk z runicznego dębu. Strzały w jego kołczanie można poznać po zielonych lotkach z piór ptaków północnych lasów.",
+        "W opisie broni nie odnotowano działania żadnej konkretnej runy."
+      ]
+    },
+    {
+      "id": "ostrzezenie-majki",
+      "cat": "biblioteka",
+      "title": "Ostrzeżenie dla żniwiarzy",
+      "sub": "Biblioteka Gildii",
+      "tag": "Archiwum dokumentów",
+      "teaser": "O spotkaniach na miedzach o świcie i zmierzchu.",
+      "body": [
+        "Kto usłyszy śmiech na pustym polu, niech spojrzy na ziemię. Jeżeli źdźbła się kładą, a w miękkiej ziemi nie ma odcisków stóp, zawróćcie.",
+        "Na [[majki|Majki]] działa dźwięk dzwonów. Same kocie uszy nie są powodem do podejrzeń."
+      ]
+    },
+    {
+      "id": "dzwony",
+      "cat": "biblioteka",
+      "title": "Cztery pory dzwonów",
+      "sub": "Biblioteka Gildii",
+      "tag": "Podręcznik podróżnika",
+      "teaser": "Jak rozpoznać początek dnia pracy bez własnego zegara.",
+      "body": [
+        "Zegary widuje się w siedzibach gildii, karczmach i domach szlachty. Dla większości miasta godzinę wybija dzwonnica.",
+        "- Północ · 00:00\n- Poranek · 06:00, pobudka w dzielnicy handlowej\n- Południe · 12:00\n- Wieczór · 18:00, koniec dnia pracy"
+      ]
+    },
+    {
+      "id": "droga-durnhollow",
+      "cat": "biblioteka",
+      "title": "Północnym traktem",
+      "sub": "Biblioteka Gildii",
+      "tag": "Podręcznik podróżnika",
+      "teaser": "Ile czasu przeznaczyć na drogę do Durnhollow?",
+      "body": [
+        "Z Calionu kieruj się na północ. Na dojście do **Durnhollow** przeznacz od trzech do pięciu dni. Konno przy dobrej pogodzie droga zajmuje dwa lub trzy dni."
       ]
     }
   ],
