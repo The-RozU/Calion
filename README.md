@@ -1,52 +1,71 @@
-# Calion · portal uniwersum
+# Karczma Calionu
 
-**Aktualny motyw: Karczma Calionu v0.0.79.**
+[Otwórz portal](https://the-rozu.github.io/Calion/) · [Atlas](https://the-rozu.github.io/Calion/#/swiat) · [Akta postaci](https://the-rozu.github.io/Calion/#/postacie) · [Biblioteka Gildii](https://the-rozu.github.io/Calion/#/biblioteka) · [Gry](https://the-rozu.github.io/Calion/#/gry)
 
-Strona internetowa poświęcona uniwersum Calionu, jego krainom, historii, postaciom, bestiariuszowi, rasom, frakcjom i przyszłym grom. Motyw wizualny łączy średniowieczną karczmę Gildii Poszukiwaczy, pikselowe ilustracje dark fantasy, miedziane i srebrne okucia, skórzane dodatki oraz pergaminowe kroniki.
+Przy ogniu jest jeszcze miejsce. Jeśli pierwszy raz zaglądasz do Calionu, wpisz w wyszukiwarce **Durnhollow**, odszukaj wioskę na mapie i sprawdź, jak daleko trzeba wędrować na północ od miasta. Jeśli znasz już mieszkańców, spróbuj rozpoznać jednego z nich po pięciu wskazówkach w zagadce tygodnia **„Kto siedzi w karczmie?”**.
 
-## Zobacz stronę
+## Co znajdziesz w karczmie
 
-Publikacja GitHub Pages: https://the-rozu.github.io/Calion/
+| Dział | Od czego zacząć |
+| --- | --- |
+| Strona główna | Sprawdź wieści z miasta, posłuchaj odgłosów karczmy lub wyszukaj wpis po nazwie. |
+| Świat i Kroniki | Powiększ mapę okolic Calionu albo wybierz wydarzenie na osi czasu. Odstępy między wydarzeniami są umowne. |
+| Postacie | Przejrzyj akta Gildii. Zwróć uwagę, które informacje trafiły do urzędowych notatek, a które krążą jako plotki. |
+| Bestiariusz, Frakcje i Rasy | Poznaj stworzenia, organizacje i ludy świata. |
+| Biblioteka Gildii | Otwórz księgę lub zwój, dopasuj wielkość tekstu i włącz tryb nocny. Przeglądarka zapamiętuje miejsce lektury. |
+| Gry | Zagraj w [Kalona](https://the-rozu.github.io/Calion/#/gry/kalon), karciankę PvE z labiryntem 7 × 10, albo zajrzyj na Tablicę chwały. Dostępność rankingów zależy od gry. |
 
-Repozytorium: https://github.com/The-RozU/Calion
+## Jak przygotować postać na sesję
 
-## Gałęzie
+1. Zaloguj się i otwórz **Moje postacie**.
+2. Uzupełnij dane bohatera, pochodzenie, przynależność i sześć cech.
+3. Wybierz **Podgląd i PDF**, żeby wydrukować kartę lub zapisać ją jako PDF w oknie drukowania.
 
-- **main** — publiczna wersja witryny.
-- **dev-mode** — rozwój głównej wersji, zmiany testowane przed przeniesieniem na `main`.
-- **karczma** — zachowany wariant testowy, z którego wybrano nowy layout (v0.0.24).
-
-Wersję v0.0.25 wdrożono do `dev-mode` i `main`, zachowując w historii `main` osobny commit usuwający poprzednie pliki Survivors. W repozytorium są obecnie wyłącznie pliki strony i jej zasoby. Gry pozostają zapowiedziami, dopóki nie zostaną świadomie dodane.
-
-## Zawartość
-
-- Strona główna w stylu karczmy z pixelartowym wnętrzem, drewnianą tablicą ogłoszeń i oprawionymi w skórę księgami.
-- Atlas świata z mapą okolic Calionu w formacie WebP i możliwością powiększenia.
-- Kroniki, opisy postaci, bestiariusz, frakcje i rasy.
-- Wyszukiwanie artykułów i szczegóły wpisów w oknach dialogowych.
-- Katalog zapowiadanych gier, bez niedziałających linków do usuniętych projektów.
-- Układ responsywny, dopasowany do szerokich ekranów i urządzeń mobilnych.
-
-## Pliki
-
-- `index.html` — struktura portalu.
-- `assets/style.css` — wspólne style i elementy encyklopedii.
-- `assets/karczma.css` — aktualny motyw karczemny, nadpisujący style bazowe.
-- `assets/app.js` — nawigacja, wpisy kronik, wyszukiwanie, biblioteka gier i obsługa mapy.
-- `assets/images/` — lokalne ilustracje pixelartowe WebP, mapa, bezszwowa tekstura desek i materiały źródłowe.
-- `.github/workflows/` — narzędzia do regenerowania zoptymalizowanych ilustracji WebP.
-
-### Tekstura drewna
-
-Tło witryny wykorzystuje `assets/images/drewno-bezszwowe.webp`, przygotowane do płynnego powtarzania na obu osiach. Na komputerze i telefonie deski są zakotwiczone w stronie i przewijają się razem z jej zawartością, bez efektu podążania za oknem przeglądarki.
+**Szkice są zapisywane lokalnie** w przeglądarce, osobno dla każdego konta. Przed wyczyszczeniem danych witryny lub zmianą urządzenia wybierz **Eksport JSON**, żeby zachować kopię danych postaci.
 
 ## Uruchomienie lokalne
 
-W katalogu repozytorium uruchom serwer statyczny, np. `python -m http.server 8080`, i otwórz `http://localhost:8080`. Projekt nie wymaga instalacji zależności ani procesu kompilacji.
+W katalogu głównym repozytorium uruchom serwer statyczny, np. za pomocą Pythona 3.
 
-## Dalsze prace
+```sh
+python -m http.server 8080
+```
 
-Rozbudowa kanonu na podstawie dokumentów świata Calionu, ilustracji postaci i potworów, szczegółowych artykułów i interaktywnej mapy. Gry zostaną włączone dopiero po dopracowaniu witryny.
+Otwórz [localhost:8080](http://localhost:8080). Portal pobiera treść przez HTTP, więc bezpośrednie otwarcie pliku `index.html` może uniemożliwić wczytanie opisów. Strona działa bez kompilacji. Logowanie przez Supabase, rankingi i zewnętrzne gry wymagają połączenia z odpowiednimi usługami.
+
+### Testy
+
+Do uruchomienia testów potrzebujesz Node.js i npm. W katalogu głównym wykonaj kolejno
+
+```sh
+npm ci
+npm test
+```
+
+Skrypt z [package.json](package.json) uruchamia pliki `tests/*.test.cjs` za pomocą wbudowanego mechanizmu testów Node.js. Zależność `linkedom` służy do testowania kodu korzystającego z DOM.
+
+## Gdzie wprowadzać zmiany
+
+Prace prowadzimy na `dev-mode`. Gałąź `main` zawiera publiczną wersję portalu. Powyższe linki do strony prowadzą do wersji publicznej, która może różnić się od bieżącej gałęzi.
+
+| Obszar | Pliki |
+| --- | --- |
+| Układ strony i menu | [index.html](index.html) |
+| Wpisy świata | [content.json](assets/content.json) |
+| Nawigacja, wyszukiwanie i katalog gier | [app.js](assets/app.js) |
+| Akta Gildii i portrety | [character-sheet.js](assets/character-sheet.js), [portraits.js](assets/portraits.js) |
+| Prywatne szkice postaci | [creator.js](assets/creator.js) |
+| Czytelnia i zapis miejsca lektury | [registry.js](assets/registry.js) |
+| Wieści, dzwonnica i zagadka tygodnia | [living.js](assets/living.js) |
+| Dźwięk i animacja paleniska | [ambience.js](assets/ambience.js), [hearth.js](assets/hearth.js) |
+| Konta, gry i rankingi | [calion-auth.js](assets/calion-auth.js), [game-hub.js](assets/game-hub.js) |
+
+## Archiwum zmian
+
+<details>
+<summary>Wersje 0.0.26–0.0.82</summary>
+
+Poniższe wpisy opisują stan projektu w chwili wydania poszczególnych wersji.
 
 ## 0.0.26 — Lżejsze pergaminy i tablica
 
@@ -247,3 +266,5 @@ Rozbudowa kanonu na podstawie dokumentów świata Calionu, ilustracji postaci i 
 - Dodano grywalne CalioBonk, Endless Horde i Calion Tower Defence, z oficjalnych adresów GitHub Pages. Każda uruchamia się w ramce lub w nowej karcie.
 - Usunięto Idle RPG z katalogu i zakładek rankingów. Calion Survivors pozostaje zapowiedzią.
 - Rankingi nowych gier oznaczono jako niepodłączone; przekazywanie sesji ograniczono do Kalona.
+
+</details>
