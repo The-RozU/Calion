@@ -138,6 +138,7 @@
         '<span class="roster-name"></span><span class="roster-role"></span>'+
         '<p></p><span class="roster-read">Otwórz kartę '+icon("i-arrow")+'</span>';
       card.querySelector(".roster-name").textContent=e.title;
+      if(e.folio?.number)card.querySelector(".roster-read").firstChild.textContent="Otwórz akta nr "+e.folio.number+" ";
       card.querySelector(".roster-role").textContent=e.sub;
       const art=card.querySelector(".roster-art");
       const portrait=window.CalionPortraits.source(e);
@@ -316,11 +317,53 @@
     note.textContent="k20 · W nawiasie modyfikator cechy. HP wyliczone według zasad v2 (5 + CON).";
     panel.append(note);return panel;
   }
+  // Keep the filtered list mounted while following links between dossiers.
+  const sheet=$("#character-sheet-dialog");
+  const rail=document.createElement("nav");
+  rail.className="folio-rail";
+  rail.setAttribute("aria-label","Nawigacja po aktach");
+  const previous=document.createElement("button"),putAway=sheet.querySelector(".cs-close");
+  const connections=document.createElement("button");
+  connections.type="button";
+  connections.textContent="Powiązania ↓";
+  connections.onclick=()=>{
+    const roster=sheet.querySelector(".reg-roster");
+    roster?.scrollIntoView({block:"start"});
+    roster?.querySelector("a")?.focus({preventScroll:true});
+  };
+  previous.type=putAway.type="button";
+  previous.onclick=()=>history.back();
+  putAway.textContent="Odłóż kartę ×";
+  const seal=document.createElement("span");
+  seal.className="guild-seal";
+  seal.setAttribute("aria-hidden","true");
+  seal.innerHTML='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="24" cy="24" r="20"/><path d="M24 7l3 6-3 17-3-17zM17 25q7 4 14 0m-7 4v9M11 20l5 14 8 4 8-4 5-14-7 4m-12 0-7-4M14 15h4m12 0h4"/></svg>';
+  sheet.querySelector(".cs-header").append(seal);
+  rail.append(previous,connections,putAway);
+  sheet.querySelector(".cs-header").after(rail);
+  sheet.addEventListener("click",event=>{
+    const a=event.target.closest('a[href^="#/postacie/"]');
+    if(!a||event.defaultPrevented||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||a.hash===location.hash)return;
+    const target=entries.find(x=>x.cat==="postacie"&&a.hash==="#/postacie/"+encodeURIComponent(x.id));
+    if(!target)return;
+    event.preventDefault();
+    history.replaceState({...history.state,offset:sheet.scrollTop,link:a.hash},"");
+    history.pushState({from:$("#cs-name").textContent},"",a.hash);
+    openEntry(target);
+  });
   function openEntry(entry){
     window.Registry.stop();
     if(entry.cat==="postacie"&&window.CalionCharacterSheet){window.CalionCharacterSheet.open(entry);
       const content=$(".cs-content");content.querySelector(".reg-notes")?.remove();
-      window.CalionBook?.decorate(entry,content);window.Registry.annotate(entry,content,entries);return;}
+      window.CalionBook?.decorate(entry,content);window.Registry.annotate(entry,content,entries);
+      document.title=entry.title+" | Calion";
+      previous.hidden=!history.state?.from;
+      connections.hidden=!previous.hidden||!content.querySelector(".reg-roster");
+      previous.textContent="← "+(history.state?.from||"");
+      const link=[...sheet.querySelectorAll("a")].find(a=>a.hash===history.state?.link);
+      (link||sheet.querySelector(".cs-close")).focus({preventScroll:true});
+      sheet.scrollTop=history.state?.offset||0;
+      return;}
     $("#dialog-tag").textContent=(entry.category||entry.tag)+" / ARCHIWUM CALIONU";
     $("#dialog-title").textContent=entry.title;
     $("#dialog-subtitle").textContent=entry.sub;
@@ -431,6 +474,7 @@
     const gameAvailable=route==="gry" && sub && games.some(g=>g.id===sub && g.available);
     const valid=route==="start"||Object.hasOwn(sections,route);
     if(!valid){location.hash="#/";return;}
+    const keepRoster=route==="postacie"&&currentSection===route&&!collection.hidden;
     home.hidden=route!=="start";collection.hidden=route==="start"||Boolean(gameAvailable)||Boolean(locationEntry);player.hidden=!gameAvailable||daily;
     if(!gameAvailable||daily)$("#game-iframe").removeAttribute("src");
     if(locationEntry){renderLocation(locationEntry);}
@@ -438,13 +482,17 @@
     else if(gameAvailable){launchGame(sub);document.title=games.find(g=>g.id===sub).name+" | Calion";}
     else{
 
-      if(route!=="start"){loadCollection(route);document.title=sections[route].kicker.split("/")[0].trim()+" | Calion";}
+      if(route!=="start"){if(!keepRoster)loadCollection(route);document.title=sections[route].kicker.split("/")[0].trim()+" | Calion";}
       else document.title="Karczma Calionu | Kroniki świata";
+    }
+    if(keepRoster&&sheet.open&&sub){
+      const person=entries.find(x=>x.cat===route&&x.id===sub);
+      if(person){openEntry(person);return;}
     }
     const loreDialog=$("#lore-dialog");if(loreDialog.open)loreDialog.close();
     window.CalionCharacterSheet?.close();
     if(mapDialog.open)mapDialog.close();
-    setActiveNav(route);closeMenu();window.scrollTo(0,0);
+    setActiveNav(route);closeMenu();if(!keepRoster)window.scrollTo(0,0);
     if(locationEntry)$("#location-title").focus({preventScroll:true});
     const target=sub&&entries.find(e=>e.cat===route&&e.id===sub);
     if(!target||locationEntry)return;
@@ -469,6 +517,10 @@
   $("#map-expand").addEventListener("click",()=>mapDialog.showModal());
   $("#map-close").addEventListener("click",()=>mapDialog.close());
   mapDialog.addEventListener("click",event=>{if(event.target===mapDialog)mapDialog.close()});
+  menu.addEventListener("click",event=>{if(event.target.closest("a"))closeMenu();});
+  document.addEventListener("click",event=>{
+    if(menu.classList.contains("open")&&!event.target.closest(".header-inner"))closeMenu();
+  });
   $("#menu-toggle").addEventListener("click",()=>{const open=menu.classList.toggle("open");$("#menu-toggle").setAttribute("aria-expanded",String(open));});
   $("#history-prev").addEventListener("click",()=>stepHistory(-1));
   $("#history-next").addEventListener("click",()=>stepHistory(1));

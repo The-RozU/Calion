@@ -90,7 +90,7 @@ function paintHearth(p,t){
     const day=Date.UTC(t.year,t.month-1,t.day)/86400000,slot=day*8+Math.floor(t.hour/3);
     const seed=Math.imul(slot^(slot>>>3),0x9e3779b1)>>>0;
     const wet=t.month<=2||t.month===12?"snow":"rain";
-    return {period:Math.floor(t.hour/6),bell:t.hour%6===0&&t.minute===0?day*24+t.hour:null,
+    return {hour:t.hour,period:Math.floor(t.hour/6),bell:t.hour%6===0&&t.minute===0?day*24+t.hour:null,
       sky:["clear","fog",wet,"clear",wet,"storm","clear"][seed%7]};
   }
   let lastBell;
@@ -108,7 +108,10 @@ function paintHearth(p,t){
     }
   }
   function atmosphere(){
-    const {period,sky,bell}=weather(new Date());
+    const {hour,period,sky,bell}=weather(new Date());
+    const next=["06:00","12:00","18:00","00:00"][period];
+    const clock=document.querySelector("#bell-time");
+    if(clock)clock.textContent=(bell!==null?"Biją dzwony":"Następny dzwon o "+next)+" · "+["noc","poranek","popołudnie","wieczór"][Math.floor(hour/6)];
     art.dataset.time=["night","morning","day","dusk"][period];
     art.dataset.sky=sky;
     art.dataset.wind=String(moving&&visible&&!document.hidden);

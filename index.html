@@ -24,15 +24,16 @@
   <script defer src="./assets/creator.js?v=1"></script>
   <script src="./assets/calion-auth.js?v=0.0.88" defer></script>
   <script defer src="./assets/registry.js?v=1"></script>
-  <script src="./assets/app.js?v=0.1.2" defer></script>
+  <script src="./assets/app.js?v=0.1.3" defer></script>
   <script src="./assets/game-hub.js?v=0.0.82" defer></script>
   <link rel="stylesheet" href="./assets/indeks.css?v=0.0.83">
   <link rel="stylesheet" href="./assets/hearth.css?v=1">
-  <script defer src="./assets/hearth.js?v=3"></script>
+  <script defer src="./assets/hearth.js?v=4"></script>
   <link rel="stylesheet" href="./assets/collections.css?v=0.0.85">
   <link rel="stylesheet" href="./assets/living.css?v=1">
   <link rel="stylesheet" href="./assets/bestiary.css?v=1">
   <link rel="stylesheet" href="./assets/registry.css?v=1">
+  <link rel="stylesheet" href="./assets/guild.css?v=1">
 </head>
 <body class="tavern-theme">
 <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -50,6 +51,7 @@
 </defs></svg>
 
 
+<button class="skip-guild" onclick="document.getElementById('main-content').focus()">Przejdź do treści</button>
 <div class="tavern-topline"><span>✦ &nbsp; KRONIKI ŚWIATA CALIONU</span><span data-content-version>OTWARTA KSIĘGA · WERSJA 0.0.82</span></div>
 <header class="site-header">
   <div class="header-inner">
@@ -57,7 +59,7 @@
       <span class="guild-standard" aria-hidden="true"><span>♜</span><span>≋</span></span>
       <span class="brand-sign"><span class="brand-name">CALION</span><small>KARCZMA POSZUKIWACZY</small></span>
     </a>
-    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Rozwiń menu" aria-expanded="false">☰ <span>MENU</span></button>
+    <button id="menu-toggle" aria-controls="main-nav" class="menu-toggle" type="button" aria-label="Rozwiń menu" aria-expanded="false">☰ <span>MENU</span></button>
     <nav id="main-nav" class="main-nav" aria-label="Nawigacja główna">
       <a href="#/" data-nav="start">Główna</a>
       <a href="#/swiat" data-nav="swiat">Świat</a>
@@ -74,7 +76,7 @@
     <button class="calion-account-button" id="calion-account-open" type="button">♜ Zaloguj / Załóż konto</button></div>
   </div>
 </header>
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 <div id="content-load-error" class="content-load-error" hidden role="alert"><p>Nie udało się pobrać opisów. Sprawdź połączenie i spróbuj ponownie.</p><button id="content-retry" type="button">Pobierz opisy ponownie</button></div>
   
 
@@ -86,10 +88,10 @@
       <button type="button" id="hearth-sound" aria-label="Dźwięk kominka i dzwonów" aria-pressed="false">♪  Włącz dźwięk</button>
     </div>
     <div class="tavern-hero-copy">
-      <span class="tavern-overline">✦ &nbsp; Z KRONIK ZAPOMNIANEGO ŚWIATA</span>
+      <span class="tavern-overline">KARCZMA POD ZNAKIEM MIECZA</span>
       <h1 id="hero-title">CALION</h1>
       <div class="tavern-rule" aria-hidden="true"><span>✥</span></div>
-      <p>Przy stole Poszukiwaczy każdy ma historię. Jedne zapisano w kronikach, inne dopiero czekają na odkrycie.</p>
+      <p>Przysuń krzesło. Przy ogniu jest jeszcze miejsce. Kogo szukasz w Calionie?</p>
       <div class="tavern-actions">
       <a class="tavern-cta" href="#/swiat"><svg aria-hidden="true"><use href="#i-book"/></svg> Otwórz księgę świata <span aria-hidden="true">→</span></a>
       <button type="button" id="index-open" aria-haspopup="dialog" disabled>
@@ -98,13 +100,13 @@
       </button>
       </div>
     </div>
-    <div class="tavern-hero-caption"><span aria-hidden="true">✥</span> POD ZNAKIEM MIECZA · GILDIA POSZUKIWACZY</div>
+    <div class="tavern-hero-caption"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18h18c-6-4 0-13-9-14-9 1-3 10-9 14ZM12 1v3m-2 16q2 4 4 0"/></svg><span id="bell-time">Dzwonnica miejska</span></div>
   </section>
 
   <nav class="tavern-shortcuts" aria-label="Szybkie przejścia do kronik">
     <a href="#/swiat"><svg aria-hidden="true"><use href="#i-map"/></svg><span>Atlas krain</span></a>
     <a href="#/historia"><svg aria-hidden="true"><use href="#i-book"/></svg><span>Dawne kroniki</span></a>
-    <a href="#/postacie"><svg aria-hidden="true"><use href="#i-crown"/></svg><span>Znane postacie</span></a>
+    <a href="#/postacie"><svg aria-hidden="true"><use href="#i-crown"/></svg><span>Akta postaci</span></a>
     <a href="#/bestiariusz"><svg aria-hidden="true"><use href="#i-skull"/></svg><span>Bestiariusz</span></a>
   </nav>
 

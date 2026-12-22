@@ -1,0 +1,64 @@
+/* Oak lintel, brass fittings and the Guild's green ledger cloth. */
+.skip-guild{position:fixed;top:-10rem;left:1rem;z-index:9999;background:#fff0c8;color:#321b0d;padding:14px}
+.skip-guild:focus{top:12px}
+.tavern-theme :is(a,button,input,summary):focus-visible{outline:3px solid #ffdc8c;outline-offset:2px;box-shadow:0 0 0 6px #392010}
+.tavern-theme .header-inner{justify-content:space-between;gap:8px 14px}
+.tavern-theme .main-nav a{min-height:44px;display:flex;align-items:center;justify-content:center}
+.tavern-theme .main-nav a[aria-current]{background:#21392f;color:#fff0bf;box-shadow:inset 0 -3px #d5ab62}
+.tavern-theme :is(.menu-toggle,.calion-account-button,.character-filter-list button){min-height:44px}
+@media(min-width:961px) and (max-width:1450px){
+  .tavern-theme .main-nav{order:3;flex:1 0 100%;justify-content:center;border-top:1px solid #bf905547}
+  .tavern-theme .header-inner{padding-top:8px}
+}
+@media(max-width:960px){
+  .tavern-theme #main-nav.open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));order:5;gap:4px;padding-block:6px 12px}
+  .tavern-theme #main-nav a{padding:10px 2px;background-color:#190e08a6}
+  .tavern-theme .header-inner{padding-inline:clamp(10px,4vw,27px)}
+}
+@media(max-width:390px){
+  .tavern-theme #main-nav a{font-size:14px}
+  .tavern-theme .guild-standard{display:none}
+  .tavern-theme .menu-toggle{padding-inline:9px}
+}
+.tavern-home .tavern-hero{height:auto;min-height:clamp(525px,38vw,695px);padding-bottom:75px}
+.tavern-home .tavern-hero-copy{padding-top:clamp(94px,8vw,147px)}
+.tavern-hero-copy p{color:#fff0d3;max-width:39ch;text-wrap:pretty}
+.tavern-home .tavern-hero-caption{display:flex;align-items:center;gap:9px;font:16px/1.35 Georgia,serif;letter-spacing:normal;color:#ffe1a6;background:#170c08de;padding:8px 14px;border-block:1px solid #bc894e99}
+.tavern-hero-caption svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.tavern-hero-art[data-wind=true]~.tavern-hero-copy .tavern-rule{animation:coal 5s ease-in-out infinite alternate}
+@keyframes coal{to{filter:drop-shadow(0 1px 5px #ff9e38);color:#ffe59d}}
+.tavern-home .tavern-shortcuts a{border-block:2px solid #ac7840;background:linear-gradient(#48261455,#170c08aa),url("./images/drewno-bezszwowe.webp") center/460px,#4c2816}
+.tavern-home .tavern-shortcuts a:hover{border-color:#ffe0a0;box-shadow:inset 0 0 24px #e58b3533}
+#town{position:relative;box-shadow:inset 0 0 36px #76471355,0 8px 18px #090300ab;outline:1px solid #96673988;outline-offset:-8px}
+#town:before,#town:after{content:"";position:absolute;top:7px;left:8px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffe4a1,#945524 47%,#301507);box-shadow:1px 2px 3px #46200b}
+#town:after{left:auto;right:8px}
+#town-latest a,#town-archive a{min-height:48px}
+.character-group-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,395px),1fr))}
+.roster-card{border-left:6px solid var(--wax)}
+.roster-card .roster-art{outline:1px solid #865326;outline-offset:3px}
+.roster-card .roster-read{color:#682c15;letter-spacing:.03em}
+.cs-paper .cs-header,.folio-rail{background:linear-gradient(105deg,#132920,#284739 65%,#142b23);color:#fff0be}
+.folio-rail{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:5px;border-block:1px solid #bb9456;padding-inline:12px;box-shadow:0 3px 7px #44200944}
+.folio-rail button{font:16px Georgia,serif;color:inherit;background:none;border:0;min-height:44px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folio-rail button:last-child{margin-left:auto;flex:none}
+.folio-rail button:hover{text-decoration:underline}
+.cs-paper .cs-portrait{outline:3px double #85532c;outline-offset:3px}
+.cs-content .reg-ink{font:italic 19px/1.65 Georgia,serif;color:#3e3421;padding:9px 16px;border-left:3px double #935226;background:repeating-linear-gradient(transparent 0 30px,#88623a26 30px 31.35px)}
+.cs-content .reg-sign .wax{transform:rotate(-11deg);outline:3px double #a36036;outline-offset:3px}
+@media(max-width:670px){
+ .tavern-home .tavern-hero-caption{font-size:14px;left:12px;right:auto;bottom:15px;padding:7px 10px}
+ .tavern-home .tavern-hero{min-height:0}
+ .tavern-home .tavern-hero-copy{padding-inline:16px}
+ .cs-content .reg-ink{padding-inline:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .character-sheet-dialog[open] .cs-content{animation:unfold .22s ease-out}
+ .roster-card{transition:transform .18s ease}
+ .roster-card:hover{transform:translateY(-3px)}
+}
+@keyframes unfold{from{transform:translateY(7px);opacity:.65}}
+@media(prefers-reduced-motion:reduce){.tavern-home .tavern-hero-copy .tavern-rule{animation:none!important}}
+.cs-header .guild-seal{flex:0 0 clamp(46px,6vw,72px);aspect-ratio:1;align-self:center;transform:rotate(9deg);color:#ffc991;background:radial-gradient(circle at 38% 30%,#ac3824,#69180d 75%);border-radius:49% 45% 51% 46%;box-shadow:0 3px 4px #0007,inset 0 0 0 2px #c45433}
+.cs-header .guild-seal svg{display:block;width:100%;height:auto;aspect-ratio:1}
+.folio-rail .cs-close{width:auto;height:auto;flex:0 0 auto;padding:0 5px}
+.cs-content .reg-roster{scroll-margin-top:90px}
