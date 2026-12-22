@@ -300,7 +300,18 @@
     const ribbon=document.createElement("strong");ribbon.className="beast-rank";
     ribbon.textContent=rank?"Zagrożenie "+rank:"Osobliwość";
     panel.append(ribbon,document.createTextNode(place));
+    const books={majki:"ostrzezenie-majki",kosniak:"zielnik-kosniak","cienie-orklag":"runy-swiatla"};
+    const book=entries.find(x=>x.cat==="biblioteka"&&x.id===books[entry.id]);
+    if(book){
+      const link=document.createElement("a");
+      link.className="field-source";link.href="#/biblioteka/"+book.id;
+      link.textContent="Z Biblioteki · "+book.title+" →";
+      panel.append(link);
+    }
     if(!rank)return panel;
+    const rules=document.createElement("details"),label=document.createElement("summary");
+    label.textContent="Mechanika RPG · k20";
+    rules.append(label);
     const names=["STR · Siła","DEX · Zręczność","CON · Wytrzymałość","INT · Inteligencja","WIS · Mądrość","CHA · Charyzma"];
     for(const [name,...values] of variants){
       const row=document.createElement("details");row.open=variants.length===1;
@@ -311,11 +322,11 @@
         value.textContent=v+" ("+(v>=10?"+":"")+(v-10)+")";
         cell.append(names[i],value);grid.append(cell);
       });
-      row.append(title,grid);panel.append(row);
+      row.append(title,grid);rules.append(row);
     }
     const note=document.createElement("small");
     note.textContent="k20 · W nawiasie modyfikator cechy. HP wyliczone według zasad v2 (5 + CON).";
-    panel.append(note);return panel;
+    rules.append(note);panel.append(rules);return panel;
   }
   // Keep the filtered list mounted while following links between dossiers.
   const sheet=$("#character-sheet-dialog");
@@ -372,7 +383,18 @@
     window.CalionBook?.decorate(entry,body);
     if(["frakcje","rasy","biblioteka"].includes(entry.cat))window.Registry.annotate(entry,body,entries);
     const notes=fieldNotes(entry);
-    if(notes)body.prepend(notes);
+    if(notes){
+      const tip=body.querySelector("h4:last-of-type");
+      if(tip?.textContent.includes("Wskazówki")){
+        const advice=document.createElement("aside");
+        advice.className="field-tip";
+        tip.before(advice);
+        const paragraph=tip.nextElementSibling;
+        advice.append(tip);
+        if(paragraph?.matches("p"))advice.append(paragraph);
+      }
+      body.prepend(notes);
+    }
     const dialog=$("#lore-dialog");
     dialog.dataset.section=entry.cat;
     if(!dialog.open)dialog.showModal();

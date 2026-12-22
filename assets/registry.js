@@ -45,21 +45,62 @@
    if(index>0)nav.append(anchor(parts[index-1],"← "+parts[index-1].title));
    if(index+1<parts.length)nav.append(anchor(parts[index+1],parts[index+1].title+" →"));
    body.append(nav);
-   const blocks=Array.from(body.querySelectorAll(":scope > p,:scope > h4"));
-   const last=saved(),pos=last.id===e.id?last.pos:0;
-   let ready=false;
+   const blocks=Array.from(body.children).filter(el=>el.matches("p,h3,h4,h5,ol,ul"));
+   if(!blocks.length)return;
+   const tools=make("div",null,"reading-tools");
+   const smaller=make("button","A−"),larger=make("button","A+"),night=make("button","Wieczór");
+   smaller.setAttribute("aria-label","Zmniejsz tekst");
+   larger.setAttribute("aria-label","Powiększ tekst");
+   const marker=make("span",null,"reading-mark");
+   tools.append(smaller,larger,night,marker);
+   blocks[0].before(tools);
+   const pages=[];
+   let length=0,spread;
+   for(const block of blocks){
+     if(!pages.length||length>=650){
+       const page=make("div",null,"leaf");
+       if(pages.length%2===0){spread=make("div",null,"spread");if(pages.length)pages.at(-1).parentNode.after(spread);else tools.after(spread);}
+       spread.append(page);
+       pages.push(page);length=0;
+     }
+     pages.at(-1).append(block);
+     length+=block.textContent.length+32;
+   }
+   blocks[0].classList.add("initial");
+   let settings={};
+   try{settings=JSON.parse(localStorage.getItem("calion-print"))||{};}catch{}
+   let size=[16,18,20,22,24,26].includes(settings.size)?settings.size:20;
+   function apply(){
+     body.style.setProperty("--print",size+"px");
+     dialog.classList.toggle("evening",!!settings.night);
+     night.setAttribute("aria-pressed",String(!!settings.night));
+     smaller.disabled=size===16;larger.disabled=size===26;
+     try{localStorage.setItem("calion-print",JSON.stringify({size,night:!!settings.night}));}catch{}
+   }
+   apply();
+   const last=saved();
+   let pos=last.id===e.id&&blocks[last.pos]?last.pos:0,ready=false;
+   function restore(){
+     if(pos>0)dialog.scrollTop+=blocks[pos].getBoundingClientRect().top-dialog.getBoundingClientRect().top-tools.offsetHeight-18;
+   }
+   function resize(delta){size+=delta;apply();restore();}
+   smaller.onclick=()=>resize(-2);larger.onclick=()=>resize(2);
+   night.onclick=()=>{settings.night=!settings.night;apply();};
    function remember(){
      if(!ready||!dialog.open)return;
-     const top=dialog.getBoundingClientRect().top+85;
+     const top=dialog.getBoundingClientRect().top+tools.offsetHeight+16;
      const i=blocks.findIndex(p=>p.getBoundingClientRect().bottom>=top);
-     try{localStorage.setItem(bookmark,JSON.stringify({id:e.id,pos:Math.max(0,i)}));}catch{}
+     pos=i<0?blocks.length-1:i;
+     marker.textContent=(pos+1)+" / "+blocks.length;
+     marker.title="Akapit w tekście";
+     try{localStorage.setItem(bookmark,JSON.stringify({id:e.id,pos}));}catch{}
    }
-   const frame=requestAnimationFrame(()=>{
-     if(pos>0&&blocks[pos])dialog.scrollTop+=blocks[pos].getBoundingClientRect().top-dialog.getBoundingClientRect().top-80;
-     ready=true;remember();
-   });
+   const frame=requestAnimationFrame(()=>{restore();ready=true;remember();});
    dialog.addEventListener("scroll",remember,{passive:true});
-   stopReading=()=>{cancelAnimationFrame(frame);dialog.removeEventListener("scroll",remember);};
+   stopReading=()=>{
+     cancelAnimationFrame(frame);dialog.removeEventListener("scroll",remember);
+     dialog.classList.remove("evening");
+   };
  }
  function annotate(e,body,entries){
    stopReading();

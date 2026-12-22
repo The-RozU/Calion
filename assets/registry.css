@@ -24,3 +24,34 @@ a.reg-band{font-size:18px;background:#213629}
 .cs-portrait:not([hidden])::after{content:"";position:absolute;top:3px;left:48%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff3c7,#9a6434 40%,#412012);box-shadow:1px 3px 3px #150b06aa}
 @media(min-width:1000px){#main-nav a{padding-inline:clamp(5px,.8vw,14px)}}
 .reg-volume>.wax{grid-row:1/4;align-self:center}
+
+/* Czytelnia */
+#lore-dialog[data-section=biblioteka]{
+ --paper:#f5e2bb;--type:#362519;--ruby:#842f1e;--line:#ab804e;
+ background:var(--paper);color:var(--type);padding:clamp(12px,3vw,34px);scrollbar-color:var(--line) var(--paper)
+}
+#lore-dialog[data-section=biblioteka].evening{--paper:#241d18;--type:#f4dfbb;--ruby:#efb884;--line:#92704e}
+#lore-dialog[data-section=biblioteka] :is(h2,h3,h4,h5,p,small,.eyebrow,.dialog-bottom span,.reg-ink,.leaf){color:var(--type);text-shadow:none}
+#lore-dialog[data-section=biblioteka] a{color:var(--ruby)}
+#lore-dialog .reading-tools{display:flex;align-items:center;gap:4px;position:sticky;top:0;z-index:4;background:var(--paper);border-block:3px double var(--line);margin:0 0 16px;padding:4px 0}
+#lore-dialog .reading-tools button{min-width:42px;min-height:44px;padding:4px 7px;font:16px Georgia;color:var(--type);background:var(--paper);border:1px solid var(--line);box-shadow:none;text-transform:none;letter-spacing:0}
+#lore-dialog .reading-tools button:is(:hover,[aria-pressed=true]){background:#633021;color:#ffedc7}
+#lore-dialog .reading-tools button:disabled{opacity:.5}
+.reading-mark{margin-left:auto;align-self:start;margin-bottom:-19px;background:#782819;color:#ffedca;padding:9px 5px 22px;min-width:54px;text-align:center;font:14px Georgia;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+#lore-dialog .spread .leaf{min-width:0;padding:0 3px;font:var(--print)/1.7 Georgia,serif}
+#lore-dialog .spread .leaf p{margin:0 0 .95em;font:inherit;white-space:pre-line}
+#lore-dialog .leaf p.initial::first-letter{float:left;font:3.3em/.9 Georgia;color:var(--ruby);padding:5px 7px 0 0}
+@media(min-width:1050px){
+ #lore-dialog[data-section=biblioteka]:has(.leaf+.leaf){width:min(1250px,95vw)}
+ .spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line);margin-bottom:20px;background:linear-gradient(90deg,transparent 45%,#66370910 49%,#47220838 50%,#6637090f 51%,transparent 55%)}
+ #lore-dialog .spread .leaf{padding:24px clamp(24px,3vw,46px) 8px}
+ .spread:has(.leaf:only-child){display:block;background:none;max-width:67ch;margin-inline:auto}
+}
+/* Dziennik łowcy */
+#lore-dialog[data-section=bestiariusz]{width:min(760px,95vw);padding:clamp(14px,3vw,34px)}
+#lore-dialog[data-section=bestiariusz] #dialog-title{border-bottom:3px double #976433;padding-bottom:12px}
+#lore-dialog .field-source{display:block;color:#542b18;text-decoration:underline;padding:10px 0}
+#lore-dialog .field-tip{background:#f9e5b7;padding:14px 18px;margin-block:22px;border-left:5px solid #783522;box-shadow:0 3px 6px #31180236}
+#lore-dialog .field-tip h4{margin:0;color:#752d17}
+#lore-dialog .field-tip p{font:italic 18px/1.6 Georgia;margin:6px 0}
+.beast-record details details{margin-left:10px}
