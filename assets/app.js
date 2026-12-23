@@ -94,10 +94,46 @@
       if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
   }
+  const plan = $("#city-plan");
+  const planImage = plan.querySelector("img");
+  const zoom = $("#plan-zoom");
+  function setPlanZoom(active) {
+    plan.classList.toggle("zoomed",active);
+    zoom.textContent = active ? "Dopasuj" : "Powiększ";
+    planImage.parentElement.scrollTo(0,0);
+  }
+  function openPlan(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!planImage.hasAttribute("src")) planImage.src="./assets/images/plan-calion.webp";
+    plan.showModal();
+    setPlanZoom(false);
+  }
+  function bindPlan(image,entry) {
+    if (entry.id==="miasto-calion") {
+      image.dataset.cityPlan="";
+      image.tabIndex=0;
+      image.setAttribute("role","button");
+      image.setAttribute("aria-label","Otwórz plan miasta Calion");
+      image.title="Otwórz plan miasta Calion";
+      image.onclick=openPlan;
+      image.onkeydown=event=>{
+        if(event.key==="Enter" || event.key===" ") openPlan(event);
+      };
+    } else if (image.hasAttribute("data-city-plan")) {
+      for(const attr of ["data-city-plan","role","tabindex","aria-label","title"]) image.removeAttribute(attr);
+      image.onclick=image.onkeydown=null;
+    }
+  }
+  zoom.onclick=planImage.onclick=()=>setPlanZoom(!plan.classList.contains("zoomed"));
+  $("#plan-close").onclick=()=>plan.close();
+  plan.onclick=event=>{if(event.target===plan)plan.close()};
+  window.addEventListener("hashchange",()=>plan.close());
   function createLocationCard(entry){
     const card=document.createElement("a");
     card.className="entry-card world-card";card.href="#/swiat/"+entry.id;
     card.innerHTML='<img class="world-card-map" src="'+locationMap(entry)+'" alt="" width="640" height="400" loading="lazy"><div class="world-card-copy"><span class="entry-tag">'+escapeHTML(entry.tag)+'</span><h3>'+escapeHTML(entry.title)+'</h3><span class="entry-subtitle">'+escapeHTML(entry.sub)+'</span><p>'+escapeHTML(entry.teaser)+'</p><span class="entry-more">POZNAJ MIEJSCE '+icon("i-arrow")+'</span></div>';
+    bindPlan(card.querySelector(".world-card-map"),entry);
     const teaser=card.querySelector("p");teaser.replaceChildren();window.CalionRichText.inline(teaser,entry.teaser,true);
     window.CalionTown?.mark(card,entry);
     return card;
@@ -442,7 +478,18 @@
     $("#location-tag").textContent=entry.category||entry.tag;
     $("#location-subtitle").textContent=entry.sub;
     const map=$("#location-map");map.src=locationMap(entry);
-    map.alt="Fragment mapy okolic "+(entry.map==="calion"?"Calionu":entry.title);
+    bindPlan(map,entry);
+    const caption=map.parentElement.querySelector("figcaption");
+    caption.textContent="Fragment mapy okolic Calionu";
+    if(entry.id==="miasto-calion"){
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="atlas-paper-button";
+      button.textContent="Otwórz plan miasta Calion ↗";
+      button.onclick=openPlan;
+      caption.replaceChildren(button);
+    }
+    map.alt="Fragment mapy okolic "+(entry.id==="miasto-calion"?"Calionu":entry.title);
     const body=$("#location-body");body.replaceChildren();
     window.CalionRichText.blocks(body,entry.body);
     window.CalionBook?.decorate(entry,body);
