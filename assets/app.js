@@ -288,6 +288,8 @@
   function renderGames(){
     const term=normalize(search.value);
     const filtered=games.filter(g=>gameText(g).includes(term));
+    const showMc=!!window.CalionMinecraft&&normalize("Minecraft Calion Better MC BMC6 serwer prywatny").includes(term);
+    window.CalionMinecraft?.list(showMc);
     const library=$("#game-library");library.replaceChildren();
     for(const g of filtered){
       const card=document.createElement("article");card.className="game-card";card.dataset.game=g.id;
@@ -304,8 +306,9 @@
       }
       library.append(card);
     }
-    $("#archive-count").textContent=filtered.length+" "+(filtered.length===1?"TYTUŁ":"TYTUŁÓW");
-    $("#empty-message").hidden=filtered.length!==0;
+    const total=filtered.length+Number(showMc);
+    $("#archive-count").textContent=total+" "+(total===1?"TYTUŁ":total>=2&&total<=4?"TYTUŁY":"TYTUŁÓW");
+    $("#empty-message").hidden=total!==0;
   }
   function loadCollection(section){
     const s=sections[section];
@@ -379,9 +382,12 @@
     const gameAvailable=route==="gry" && sub && games.some(g=>g.id===sub && g.available);
     const valid=route==="start"||Object.hasOwn(sections,route);
     if(!valid){location.hash="#/";return;}
-    home.hidden=route!=="start";collection.hidden=route==="start"||Boolean(gameAvailable)||Boolean(locationEntry);player.hidden=!gameAvailable;
+    const mcPage=!!window.CalionMinecraft&&route==="gry"&&sub==="minecraft";
+    window.CalionMinecraft?.route(mcPage);
+    home.hidden=route!=="start";collection.hidden=mcPage||route==="start"||Boolean(gameAvailable)||Boolean(locationEntry);player.hidden=!gameAvailable;
     if(!gameAvailable)$("#game-iframe").removeAttribute("src");
-    if(locationEntry){renderLocation(locationEntry);}
+    if(mcPage){document.title="Minecraft | Calion";}
+    else if(locationEntry){renderLocation(locationEntry);}
     else if(gameAvailable){launchGame(sub);document.title=games.find(g=>g.id===sub).name+" | Calion";}
     else{
 
