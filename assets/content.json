@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.0.131",
+  "version": "0.0.132",
   "entries": [
     {
       "id": "miasto-calion",
@@ -1556,7 +1556,9 @@
         "number": "0037",
         "date": "Rok 825 · Calion",
         "note": "Stałego adresu nie podano. O nocleg zwykł pytać w karczmach, zawsze o osobną izbę."
-      }
+      },
+      "related": [],
+      "portrait": "assets/images/portraits/veron-drakhar-9356e153ed84a109.webp"
     },
     {
       "id": "zakon-blasku",
@@ -1814,7 +1816,7 @@
     }
   ],
   "lastSave": {
-    "requestId": "e73ba7c4-9d45-4152-85e5-3be0982b8edd",
-    "entryId": "riven-wistlow"
+    "requestId": "e783f307-417d-4228-a875-e50497f457d1",
+    "entryId": "veron-drakhar"
   }
 }
