@@ -1540,6 +1540,25 @@
       }
     },
     {
+      "id": "veron-drakhar",
+      "cat": "postacie",
+      "title": "Veron Drakhar",
+      "sub": "Niezależny najemnik",
+      "tag": "Czarny Drakon",
+      "teaser": "Na szlaku pilnuje bezpieczeństwa całej drużyny. Po rozliczeniu kontraktu zwykle odchodzi, zanim ktoś zdąży zaproponować mu kolejną wyprawę.",
+      "body": [
+        "### **Rysopis.**\nCzarny Drakon, lat 46, wzrostu 192 cm. Wysoki i smukły. W świetle dnia na czarnych łuskach widać grafitowy połysk. Oczy czerwone, źrenice pionowe. Masywne rogi zakrzywiają się ku tyłowi.",
+        "Zwykle nosi długą czarną szatę z bordowymi rękawami i wysokim kołnierzem. Mówi spokojnie, niskim, lekko chropowatym głosem.",
+        "### **Służba na wyprawach.**\nDo żadnej drużyny na stałe nie przystał. Gdy podejmuje się wspólnego zlecenia, zostaje do końca. Towarzysze wspominają, że po walce sam opatruje rannych."
+      ],
+      "characterGroup": "najemnicy",
+      "folio": {
+        "number": "0037",
+        "date": "Rok 825 · Calion",
+        "note": "Stałego adresu nie podano. O nocleg zwykł pytać w karczmach, zawsze o osobną izbę."
+      }
+    },
+    {
       "id": "zakon-blasku",
       "cat": "frakcje",
       "title": "Zakon Złotego Blasku",
