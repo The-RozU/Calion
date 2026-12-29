@@ -46,7 +46,7 @@
   async function load(request) {
     status.textContent = 'Wczytywanie listy…';
     try {
-      const rows = await rpc('members', {}, owner);
+      const rows = await rpc('member_cards', {}, owner);
       if (request !== sequence) return;
       status.textContent = rows.length ? '' : 'Nie ma jeszcze innych graczy.';
       const date = value => value ? new Date(value).toLocaleDateString('pl-PL') : 'Nigdy';
@@ -55,7 +55,14 @@
         const name = document.createElement('strong');
         name.textContent = row.nickname;
         card.append(name);
-        for (const line of ['Konto od ' + date(row.created_at), 'Przypisane postacie: ' + row.characters,
+        const names = row.character_ids.map(id =>
+          window.CalionBook?.characterTitle?.(id) ||
+          id.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
+        );
+        const assigned = names.length
+          ? 'Przypisane postacie (' + names.length + '): ' + names.join(', ')
+          : 'Brak przypisanych postaci';
+        for (const line of ['Konto od ' + date(row.created_at), assigned,
           'Ostatnie logowanie: ' + (row.last_login ? new Date(row.last_login).toLocaleString('pl-PL',{dateStyle:'short',timeStyle:'short'}) : 'Nigdy')]) {
           const field = document.createElement('div');
           field.textContent = line;
