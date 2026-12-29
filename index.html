@@ -44,6 +44,14 @@
   img[data-city-plan] {cursor:zoom-in;pointer-events:auto}
   img[data-city-plan]:focus-visible {outline:3px solid #deb575;outline-offset:-4px}
 </style>
+<style>
+  #community {max-height:85dvh;overflow:auto}
+  #community [hidden] {display:none!important}
+  #community-list {padding:0;list-style:none;line-height:1.55}
+  #community-list li {border-top:1px solid #bc915855;padding:12px 0;overflow-wrap:anywhere}
+  #community-list strong {color:#ebc786;font-size:1.15em}
+  #issue-description {box-sizing:border-box;width:100%;resize:vertical;background:#19120e;color:#ffe9ca;border:1px solid #976d42;border-radius:6px;padding:10px;font:inherit}
+</style>
 </head>
 <body class="tavern-theme">
 <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -322,6 +330,10 @@
  </div>
  <div id="calion-auth-member" hidden>
   <button type="button" id="book-member">Moje postacie</button>
+  <div class="calion-auth-modes">
+    <button type="button" id="community-members">Lista graczy</button>
+    <button type="button" id="community-report">Zgłoś błąd</button>
+  </div>
   <p>Witaj, <strong id="calion-member-name"></strong>!<br><small id="calion-member-email"></small></p>
   <form id="calion-name-form" class="calion-account-form">
    <label for="calion-name-input">Nick widoczny w rankingach</label>
@@ -354,5 +366,20 @@
   <button type="submit" id="calion-change-password">Zmień hasło</button>
  </form>
 </dialog>
+<dialog id="community" class="calion-account-dialog" aria-labelledby="community-title">
+  <div class="calion-account-header"><span>♜ GILDIA GRACZY CALIONU</span><button type="button" id="community-close" aria-label="Zamknij">✕</button></div>
+  <h2 id="community-title"></h2>
+  <p id="community-status" role="status"></p>
+  <ul id="community-list"></ul>
+  <form id="community-form" class="calion-account-form" hidden>
+    <label for="issue-page">Na której stronie jest błąd?</label>
+    <input id="issue-page" name="page" maxlength="300" required placeholder="Np. Postacie / Veron Drakhar">
+    <label for="issue-description">Opis błędu</label>
+    <textarea id="issue-description" name="description" rows="6" maxlength="3000" required placeholder="Wskaż literówkę lub opisz, co nie działa i jak powtórzyć problem."></textarea>
+    <small>Zgłoszenie trafi do administracji. Nie wpisuj haseł ani linków do logowania.</small>
+    <button type="submit">Wyślij zgłoszenie</button>
+  </form>
+</dialog>
+<script defer src="./assets/community.js?v=1"></script>
 </body>
 </html>
