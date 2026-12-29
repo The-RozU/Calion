@@ -208,6 +208,10 @@
   $("#book-close").onclick=()=>dialog.close();
   window.addEventListener("calion:authchange",switchAccount);
   window.CalionBook={
+    characterTitle(id){
+      const entry=index.get(id);
+      return entry?.cat==="postacie" ? entry.title : null;
+    },
     init(data){entries=data;index=new Map(data.map(e=>[e.id,e]));switchAccount();},
     decorate,route(){if(dialog.open)dialog.close();window.CalionAmbience?.stop();},
     atmosphere(section){window.CalionAmbience?.show(section);}
